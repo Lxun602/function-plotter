@@ -108,13 +108,107 @@ button:not(#grip):not(:disabled):is(:hover,:focus-visible){transform:translateY(
 button:not(#grip):not(:disabled):is(:hover,:focus-visible)::after{opacity:1;background-position:0 0,0 0}
 button:not(#grip):not(:disabled):active{transform:scale(.94,.91);transition-duration:.09s}
 }
+/* Adaptive workbench and touch controls */
+#deskBody{zoom:var(--scale,1);scrollbar-gutter:auto}
+#editor>h2{font-size:calc(16px * var(--scale,1))}
+#editor>h2 button:is(#fit,#clear,#hide){zoom:var(--scale,1)}
+#editor #grip{width:32px;height:29px}
+#editor #baseBtn{gap:5px}
+#baseBtn:before{content:"";order:2;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+#editor:has(#library:not([hidden])) #baseBtn:before{transform:translateY(2px) rotate(225deg)}
+#moreView{display:none}
+select{cursor:pointer;text-overflow:ellipsis}
+select:focus-visible,select:open{outline:2px solid #668eff80;outline-offset:2px;box-shadow:0 3px 16px #406fe328}
+@supports (appearance:base-select){
+select,select::picker(select){appearance:base-select}
+select{align-items:center;gap:7px;justify-content:space-between;white-space:nowrap;overflow:hidden}
+select::picker-icon{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+select:open::picker-icon{transform:translateY(2px) rotate(225deg)}
+select::picker(select){padding:5px;border:1px solid var(--rim);background:color-mix(in srgb,var(--tint) 60%,var(--wash));backdrop-filter:blur(22px) saturate(150%);border-radius:16px;color:inherit;box-shadow:0 10px 34px #162d552a,inset 0 1px #ffffff45;max-height:45dvh;max-width:calc(100vw - 16px);min-width:min(145px,95vw);margin-block:5px;overflow:auto}
+select option{padding:10px 12px;border-radius:11px;white-space:normal;overflow-wrap:anywhere;font:14px/1.4 system-ui}
+select option:checked{background:#567cff25;color:inherit;font-weight:600}
+select option:hover,select option:focus-visible{background:#638afa36}
+select option::checkmark{order:2;margin-left:auto;color:#608aff}
+}
+@media(max-width:720px){
+body #editor{left:8px;top:calc(var(--rail) + 4px);width:min(405px,100vw - 16px);max-height:calc(100dvh - var(--rail) - 76px - env(safe-area-inset-bottom));padding:11px 12px 20px}
+body #editor>h2{min-height:28px;margin-bottom:7px}
+#editor #hide{width:31px;height:28px;justify-content:center;font-size:20px}
+#editor input,dialog input{font-size:16px}
+#editor .tag .eye,#editor .tag button:last-child{width:34px;height:34px;justify-content:center}
+#editor #keys button,#editor #cats button{min-height:34px}
+#editor #actions button{min-height:38px}
+#editor #grip{height:32px;width:36px}
+header nav.island button,header nav.island #save{width:36px;height:36px}
+#editBtn{font-size:14px;padding:9px 13px}
+#editBtn[aria-expanded=true]{background:#345ef5;color:white}
+body footer{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(380px,100vw - 16px);max-width:none;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:6px;overflow:visible}
+body footer :is(button,select),body footer #ticks{font-size:12px;min-height:37px;justify-content:center;border-radius:14px;gap:5px;padding:6px 4px;width:100%;min-width:0}
+footer #paper{order:-3}footer #ticks{order:-2}
+footer #moreView{display:flex;order:-1}
+footer #moreView:before{display:none}
+footer:not(.expanded) :is(#marks,#asym,#values,#unpin){display:none}
+footer #unpin{grid-column:1/-1;order:2}
+body .tools{top:auto;bottom:calc(68px + env(safe-area-inset-bottom));right:9px;display:flex;padding:3px;gap:2px}
+body .tools button{width:37px;height:37px;border:none;border-radius:50%}
+article:has(.expanded) .tools{display:none}
+body dialog{max-height:calc(100dvh - 28px);max-width:calc(100vw - 20px);overflow:auto;padding:16px;border-radius:22px}
+.way>*{min-width:0}
+}
+@media(max-width:360px){#editBtn{padding:8px}header nav.island button,header nav.island #save{width:31px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes reveal{from{opacity:0;transform:translateY(-7px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes selectGlow{0%{box-shadow:0 0 0 0 #668cff70}100%{box-shadow:0 0 0 7px #668cff00}}
+#editor:not([hidden]),#library:not([hidden]),dialog[open],footer.expanded button:not(#moreView),#choices button:not([hidden]){animation:reveal .23s cubic-bezier(.2,.85,.25,1.08)}
+#editor,#library{transform-origin:top left}
+#baseBtn:before,select,select::picker-icon{transition:transform .24s ease,box-shadow .2s,background .2s}
+select.pulse{animation:selectGlow .4s ease-out}
+select:active{transform:scale(.96)}
+@supports (appearance:base-select){
+select::picker(select){opacity:0;transform:translateY(-4px) scale(.97);transition:opacity .17s,transform .2s,display .2s allow-discrete,overlay .2s allow-discrete}
+select:open::picker(select){opacity:1;transform:none}
+@starting-style{select:open::picker(select){opacity:0;transform:translateY(-6px) scale(.96)}}
+select option{transition:background .17s, padding .17s}
+select option:hover{padding-left:16px}
+}
+@media(hover:none){button:hover:not(:active){transform:none!important;box-shadow:none!important}button:not(:active)::after{opacity:0}}
+}
+
+#editor #choices button[aria-pressed=true]::after{inset:5px 5px auto auto;position:absolute;display:block;width:15px;height:15px;line-height:15px;opacity:1}
+#editor #choices button span{display:block;text-align:left}
+@media(prefers-reduced-motion:no-preference){
+#editor,#editor #library{transition:opacity .15s,display .15s allow-discrete}
+#editor[hidden],#editor #library[hidden]{opacity:0}
+#baseBtn:before{transition:transform .24s ease}
+select{transition:transform .24s ease,box-shadow .2s,background .2s}
+}
+@media(max-width:720px){
+#editor #choices button{padding:7px 10px}
+#editor #choices small{margin-top:3px}
+#editor #actions{gap:4px}
+#editor #cats button{font-size:12px}
+body #editor #deskBody input{font-size:max(16px,calc(16px / var(--scale,1)))}
+}
+@media(max-width:360px){
+#editor #cats button{font-size:11px}
+#editor #actions button{font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+body #editor{top:60px;max-height:calc(100dvh - 66px);width:min(365px,52vw)}
+body footer{left:auto;right:6px;transform:none;width:min(365px,45vw)}
+body footer :is(button,select),body footer #ticks{font-size:11px;padding-inline:2px}
+}
+@media(max-height:500px) and (min-width:721px) and (orientation:landscape){
+body #editor{top:72px;max-height:calc(100dvh - 78px)}
+body footer{width:max-content;max-width:calc(100vw - 398px)}
+}
 </style></head><body>
 <header><div class="island"><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg><strong>函数画板</strong><button id="editBtn">工作台</button></div><nav class="island"><select id="theme" aria-label="外观主题"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button id="rangeBtn" data-i="range" title="范围设置" aria-label="范围设置">范围设置</button><button id="help" data-i="help" title="使用说明" aria-label="使用说明">使用说明</button><button id="save" class="primary" data-i="save" title="导出图片" aria-label="导出图片">导出图片</button></nav></header>
 <main><aside>
-<section id="editor"><h2>工作台<button id="clear">清空画板</button><button id="fit" title="恢复工作台默认大小和位置">还原</button><button id="hide" title="收起">−</button></h2><div id="deskBody"><form><label>y = <input maxlength="180" aria-label="函数表达式" placeholder="例如 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">绘制</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="actions"><button id="baseBtn">基础函数 ▾</button><button id="limitBtn">求极限</button><button id="lookup">坐标查询</button></div><section id="library" hidden><h2 data-i="blocks">基础函数<button id="back">×</button></h2><div id="cats"></div><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>显示其他反解（浅色曲线）</label></section><div id="legend" aria-live="polite"></div></div><button id="grip" title="拖动调节工作台大小，双击还原" aria-label="调整工作台大小，可用方向键"><svg viewBox="0 0 24 24"><path d="M4 19 19 4M12 19l7-7"/></svg></button></section></aside>
-<article><div id="plane"><canvas aria-label="函数图像"></canvas><div id="dot" hidden></div><div class="tools"><button title="切换全屏" aria-label="切换全屏" id="fullscreen" data-i="full"></button><button id="plus" title="放大" data-i="plus"></button><button id="minus" title="缩小" data-i="minus"></button><button id="reset" title="恢复初始视图" data-i="reset"></button><button id="grid" class="on" title="显示或隐藏网格" data-i="grid"></button></div><div id="tip" hidden></div></div><footer><select id="paper" aria-label="画布颜色"><option value="sync">画布随主题</option><option value="dark">深色画布</option><option value="light">浅色画布</option></select><button id="unpin" hidden>清除固定点</button><button id="marks" aria-pressed="true">关键交点</button><button id="asym" aria-pressed="true">渐近线</button><button id="values">查看数值</button><select id="ticks" aria-label="坐标轴刻度" title="坐标轴刻度"><option value="auto">自动刻度</option><option value="x">横轴 π</option><option value="y">纵轴 π</option><option value="xy">双轴 π</option><option value="decimal">小数刻度</option></select><span id="count"></span></footer></article></main><dialog id="query"><h2>坐标查询<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><form id="queryForm"><select id="which" aria-label="选择函数"></select><div class="way"><select id="known"><option value="x">已知 x 求 y</option><option value="y">已知 y 求 x</option></select><label><input id="given" required maxlength="60" placeholder="数值或 π/2" aria-label="已知数值" value="0"></label></div><button class="primary">查找坐标</button><small>反查 x 在当前横轴范围内进行，可能有多个解。密集振荡时请放大后再查。</small></form><div id="found"></div></dialog>
+<section id="editor"><h2>工作台<button id="clear">清空画板</button><button id="fit" title="恢复工作台默认大小和位置">还原</button><button id="hide" title="收起">−</button></h2><div id="deskBody"><form><label>y = <input maxlength="180" aria-label="函数表达式" placeholder="例如 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">绘制</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="actions"><button id="baseBtn">基础函数</button><button id="limitBtn">求极限</button><button id="lookup">坐标查询</button></div><section id="library" hidden><h2 data-i="blocks">基础函数<button id="back">×</button></h2><div id="cats"></div><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>显示其他反解（浅色曲线）</label></section><div id="legend" aria-live="polite"></div></div><button id="grip" title="拖动调节工作台大小，双击还原" aria-label="调整工作台大小，可用方向键"><svg viewBox="0 0 24 24"><path d="M4 19 19 4M12 19l7-7"/></svg></button></section></aside>
+<article><div id="plane"><canvas aria-label="函数图像"></canvas><div id="dot" hidden></div><div class="tools"><button title="切换全屏" aria-label="切换全屏" id="fullscreen" data-i="full"></button><button id="plus" title="放大" data-i="plus"></button><button id="minus" title="缩小" data-i="minus"></button><button id="reset" title="恢复初始视图" data-i="reset"></button><button id="grid" class="on" title="显示或隐藏网格" data-i="grid"></button></div><div id="tip" hidden></div></div><footer><button id="moreView" aria-expanded="false">更多 ▴</button><select id="paper" aria-label="画布颜色"><option value="sync">画布随主题</option><option value="dark">深色画布</option><option value="light">浅色画布</option></select><button id="unpin" hidden>清除固定点</button><button id="marks" aria-pressed="true">关键交点</button><button id="asym" aria-pressed="true">渐近线</button><button id="values">查看数值</button><select id="ticks" aria-label="坐标轴刻度" title="坐标轴刻度"><option value="auto">自动刻度</option><option value="x">横轴 π</option><option value="y">纵轴 π</option><option value="xy">双轴 π</option><option value="decimal">小数刻度</option></select><span id="count"></span></footer></article></main><dialog id="query"><h2>坐标查询<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><form id="queryForm"><select id="which" aria-label="选择函数"></select><div class="way"><select id="known" aria-label="查询方向"><option value="x">已知 x 求 y</option><option value="y">已知 y 求 x</option></select><label><input id="given" required maxlength="60" placeholder="数值或 π/2" aria-label="已知数值" value="0"></label></div><button class="primary">查找坐标</button><small>反查 x 在当前横轴范围内进行，可能有多个解。密集振荡时请放大后再查。</small></form><div id="found"></div></dialog>
 
-<dialog id="guide"><h2>使用说明<button onclick="this.closest('dialog').close()">关闭 ×</button></h2>拖动工作台右下角调整大小，点击「还原」重置大小和位置。点击曲线旁的眼睛可以隐藏或显示曲线，原函数与导数可分别控制。点击工作台中的「基础函数」按分类选用函数。拖动工作台的标题栏可移动浮窗。每条函数右侧的「求导」可显示或隐藏一阶导数虚线和表达式。指向曲线查看坐标，双击固定点并向两轴作垂线，再双击可取消。坐标查询支持反查当前横轴内的多个解。底栏可独立设置画布颜色。点击基础函数即可绘制，再点一次隐藏。可以同时选中多条曲线。<p>输入以 x 为变量的表达式，按回车或点击「绘制」。例如 x^2 - 2x + 1、2sin(x)、1/(x-1)。乘法可以用 *，乘方用 ^。</p><p>支持 sin、cos、tan、cot、sec、csc、asin、acos、atan 和 arccot（弧度制）。余切也可写作 ctg，余割也可写作 cosec，反余切主值在 (0, π) 内。还支持 sqrt、abs、exp、ln、log（常用对数）、π 和 e。函数参数请加括号。</p>移动指针或轻触曲线可查看坐标。用十字定位按钮回到原点。若曲线超出画面，可缩小视图。<p>画板下方可切换刻度。自动模式下，三角函数横轴和反三角函数纵轴用 π 标注。常见的 π 分数会显示在交点和渐近线上。拖动平移，滚轮或双指缩放。深色点标注曲线交点和坐标轴截距，粉色虚线表示渐近线。点按「查看数值」可查看当前视野的结果。采用数值估算，复杂函数可能漏标或误判。</p><p>在「范围设置」中调整坐标轴或各条函数的 x 区间。反三角函数使用弧度制，支持 arcsin(x)、arccos(x)、arctan(x)，也可写成 asin、acos、atan。前两者的输入范围是 [−1, 1]。</p><p>勾选显示其他反解时，反三角预设额外绘制 x = sin(y)、x = cos(y) 或 x = tan(y) 的其他分支。交点、渐近线和求极限只分析主值。求极限时可输入新公式，也可选用画板上的函数。</p></dialog><dialog id="limitDialog"><h2>求极限<button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></h2>
+<dialog id="guide"><h2>使用说明<button onclick="this.closest('dialog').close()">关闭 ×</button></h2>手机上点击「工作台」展开编辑，点底部「更多」查看显示选项。拖动工作台右下角调整大小，内容会随窗口缩放，点击「还原」重置大小和位置。点击曲线旁的眼睛可以隐藏或显示曲线，原函数与导数可分别控制。点击工作台中的「基础函数」按分类选用函数。拖动工作台的标题栏可移动浮窗。每条函数右侧的「求导」可显示或隐藏一阶导数虚线和表达式。指向曲线查看坐标，双击固定点并向两轴作垂线，再双击可取消。坐标查询支持反查当前横轴内的多个解。底栏可独立设置画布颜色。点击基础函数即可绘制，再点一次隐藏。可以同时选中多条曲线。<p>输入以 x 为变量的表达式，按回车或点击「绘制」。例如 x^2 - 2x + 1、2sin(x)、1/(x-1)。乘法可以用 *，乘方用 ^。</p><p>支持 sin、cos、tan、cot、sec、csc、asin、acos、atan 和 arccot（弧度制）。余切也可写作 ctg，余割也可写作 cosec，反余切主值在 (0, π) 内。还支持 sqrt、abs、exp、ln、log（常用对数）、π 和 e。函数参数请加括号。</p>移动指针或轻触曲线可查看坐标。用十字定位按钮回到原点。若曲线超出画面，可缩小视图。<p>画板下方可切换刻度。自动模式下，三角函数横轴和反三角函数纵轴用 π 标注。常见的 π 分数会显示在交点和渐近线上。拖动平移，滚轮或双指缩放。深色点标注曲线交点和坐标轴截距，粉色虚线表示渐近线。点按「查看数值」可查看当前视野的结果。采用数值估算，复杂函数可能漏标或误判。</p><p>在「范围设置」中调整坐标轴或各条函数的 x 区间。反三角函数使用弧度制，支持 arcsin(x)、arccos(x)、arctan(x)，也可写成 asin、acos、atan。前两者的输入范围是 [−1, 1]。</p><p>勾选显示其他反解时，反三角预设额外绘制 x = sin(y)、x = cos(y) 或 x = tan(y) 的其他分支。交点、渐近线和求极限只分析主值。求极限时可输入新公式，也可选用画板上的函数。</p></dialog><dialog id="limitDialog"><h2>求极限<button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></h2>
 <form id="limitForm">
 <select id="pick" aria-label="从画板选择函数"></select>
 <label>f(x) = <input id="expression" maxlength="180" required value="sin(x)/x" aria-label="极限表达式"></label>
@@ -410,8 +504,8 @@ if(boxes.some(([l,t,r,b])=>x<r+4&&x+width>l-4&&y<b+4&&y+26>t-4)||showPoints&&nod
 boxes.push([x,y,x+width,y+26])
 c.fillStyle=color;c.beginPath();c.roundRect(x,y,width,26,7);c.fill();c.fillStyle='white';c.fillText(text,x+9,y+14);break}}
 if(!front){
-boxes=[[w-64,64,w,300],[0,h-66,w,h]]
-for(let island of document.querySelectorAll('.island')){let r=island.getBoundingClientRect();boxes.push([r.left,r.top,r.right,r.bottom])}
+boxes=[]
+for(let island of document.querySelectorAll('.island,footer,.tools')){let r=island.getBoundingClientRect();boxes.push([r.left,r.top,r.right,r.bottom])}
 if(!ed.hidden)boxes.push([ed.offsetLeft,ed.offsetTop-$("#plane").offsetTop,ed.offsetLeft+ed.offsetWidth,ed.offsetTop-$("#plane").offsetTop+ed.offsetHeight])
 if(showLines){c.setLineDash([8,6]);c.lineWidth=2.2;c.strokeStyle=dark?'#ff73b5':plum
 for(let g of guides){c.beginPath();if(g.x!=null){let u=X+s*g.x;c.moveTo(u,0);c.lineTo(u,h)}else{c.moveTo(0,g.v1);c.lineTo(w,g.v2)}c.stroke()}}}
@@ -844,11 +938,45 @@ $('#hide').onclick=()=>{ed.hidden=true;draw()}
 $('#back').onclick=()=>panel.hidden=true
 $('#choices').addEventListener('click',()=>{panel.hidden=true;ed.hidden=false;draw()})
 let drag
+function adaptDesk(){
+if(ed.hidden||!ed.offsetWidth)return
+const touch=innerWidth<=720
+const widthScale=(ed.offsetWidth-24)/341
+const heightScale=ed.style.height?(ed.offsetHeight-30)/290:1.45
+const scale=clamp(Math.min(widthScale,heightScale),touch?.94:.83,1.45)
+ed.style.setProperty('--scale',scale.toFixed(2))
+}
+function deskState(){
+$('#editBtn').setAttribute('aria-expanded',!ed.hidden)
+$('#baseBtn').setAttribute('aria-expanded',!panel.hidden)
+adaptDesk()
+}
+if(typeof matchMedia==='function'){
+if(matchMedia('(max-width:720px)').matches)ed.hidden=true
+deskState()
+new ResizeObserver(()=>{adaptDesk();requestAnimationFrame(draw)}).observe(ed)
+let stateObserver=new MutationObserver(deskState)
+for(let el of [ed,panel])stateObserver.observe(el,{attributes:true,attributeFilter:['hidden']})
+}
+const viewMore=$('#moreView'),bar=$('footer')
+function viewOptions(expanded){
+bar.classList.toggle('expanded',expanded)
+viewMore.textContent=expanded?'收起 ▾':'更多 ▴'
+viewMore.setAttribute('aria-expanded',expanded)
+draw()
+}
+viewMore.onclick=()=>viewOptions(!bar.classList.contains('expanded'))
+document.addEventListener('pointerdown',e=>{if(bar.classList.contains('expanded')&&!bar.contains(e.target))viewOptions(false)})
+document.addEventListener('change',e=>{
+if(e.target.tagName==='SELECT'){
+let el=e.target;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')
+}})
 handle.onpointerdown=e=>{if(e.target.closest('button'))return;handle.setPointerCapture(e.pointerId);drag=[e.clientX-ed.offsetLeft,e.clientY-ed.offsetTop]}
 function deskTop(){return $('header').offsetHeight+6}
 function sizeDesk(width,height){
 ed.style.width=clamp(width,Math.min(280,innerWidth-16),innerWidth-ed.offsetLeft-6)+'px'
-ed.style.height=clamp(height,Math.min(152,innerHeight-ed.offsetTop-6),innerHeight-ed.offsetTop-6)+'px'
+ed.style.height=clamp(height,Math.min(180,innerHeight-ed.offsetTop-6),innerHeight-ed.offsetTop-6)+'px'
+adaptDesk()
 }
 function fitDesk(){for(let k of ['left','top','width','height','maxHeight'])ed.style[k]='';draw()}
 $('#fit').onclick=fitDesk
