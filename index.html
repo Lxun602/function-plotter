@@ -1,0 +1,696 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>��������</title><style>
+*{box-sizing:border-box}body{margin:0;color:#19243a;background:#f5f7fb;font:14px Arial,"Microsoft YaHei",sans-serif}header,nav,button,h2,footer,label,.tag,form{display:flex;align-items:center}header{height:72px;padding:0 3%;background:white;border-bottom:1px solid #e3e8f0;gap:12px;font-size:21px;font-weight:bold}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}header>svg{width:38px;height:38px;background:#315df6;color:white;border-radius:11px;padding:5px;stroke-width:2.2}
+nav{margin-left:auto;gap:15px}button{font:500 14px Arial,"Microsoft YaHei",sans-serif;cursor:pointer;color:#445168;border:1px solid transparent;background:white;border-radius:9px;padding:10px 13px;justify-content:center;gap:8px}button:hover{background:#f0f4fa;color:#274ed0}.primary{background:#315df6;color:white;padding:11px 18px}.primary:hover{background:#2449cc;color:white}
+main{display:grid;grid-template-columns:clamp(338px,28vw,406px) 1fr;gap:22px;margin:24px 3%;height:calc(100dvh - 120px);min-height:635px}section,article,dialog{border:1px solid #e0e6ef;border-radius:16px;background:white;box-shadow:0 2px 5px #1c345005}aside{display:flex;flex-direction:column;gap:18px}section{padding:21px}h2{font-size:17px;margin:0 0 17px;gap:9px}h2 svg{color:#315df6}h2 button{margin-left:auto;font-size:13px;padding:3px;color:#718098}
+#library{flex:1;display:flex;flex-direction:column}#choices{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:10px;flex:1}
+#choices button{border-color:#e1e6ef;position:relative;justify-content:start;text-align:left;padding:9px 6%;gap:9px;border-radius:10px;min-height:60px;color:#202b41}
+#choices svg{width:33%;height:40px;stroke:var(--color);stroke-width:2.4}#choices small{display:block;margin-top:4px;font:italic 16px Georgia;color:#68758a}#choices [aria-pressed=true]{border-color:var(--color);background:color-mix(in srgb,var(--color) 6%,white)}
+#choices [aria-pressed=true]:after{content:'?';background:var(--color);color:white;border-radius:50%;position:absolute;top:5px;right:5px;font:bold 10px/14px Arial;text-align:center;width:14px}
+form{gap:9px}label{border:1px solid #d7deea;border-radius:9px;padding:0 12px;flex:1;min-width:0;height:44px;font:italic 20px Georgia}label:focus-within{border-color:#315df6}input{font:16px Georgia;min-width:0;flex:1;outline:none;border:0;margin-left:8px}input::placeholder{font:13px Arial;color:#94a0b4}#keys{display:flex;gap:6px;margin-top:12px}#keys button{flex:1;background:#f3f6fa;padding:6px 1px;font:16px Georgia;border-radius:6px}#keys button:hover{background:#e4ebff}#error{color:#bd3043;margin-top:9px}#error:empty{display:none}
+article{position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column}#plane{position:relative;flex:1;overflow:hidden}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}#legend{position:absolute;left:17px;top:17px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 90px);max-height:32%;overflow:auto}
+.tag,.tools{border-radius:10px;background:white;box-shadow:0 2px 8px #2436560c;border:1px solid #dfe5ef}.tag{padding:2px 3px 2px 12px;gap:8px;font:italic 17px Georgia;max-width:100%}.tag span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tag i{width:19px;height:3px;border-radius:5px;flex-shrink:0}.tag button{color:#79869b;font-size:18px;padding:3px 6px}.tools{position:absolute;right:17px;top:17px;overflow:hidden}.tools button{width:40px;height:41px;border-radius:0;padding:0}.tools button+button{border-top:1px solid #e6eaf1}button.on{color:#315df6;background:#eef3ff}footer{gap:9px;padding:15px 19px;border-top:1px solid #e6eaf1;font-size:13px;color:#738198}footer span{margin-left:auto}dialog{max-width:min(450px,94vw);line-height:1.9;color:inherit;padding:24px}dialog::backdrop{background:#17233b50}#tip{position:absolute;pointer-events:none;background:#1d2a43;color:white;padding:7px 10px;border-radius:7px}
+@media(max-height:800px){section{padding:15px}main{margin-block:15px;height:calc(100dvh - 102px);min-height:575px}h2{margin-bottom:12px}#choices button{min-height:54px;padding-block:6px}}
+@media(max-width:820px){header{height:60px;font-size:18px}header>svg{width:32px;height:32px}nav{gap:3px}nav button,nav .primary{padding:8px;font-size:12px}main{display:flex;flex-direction:column;height:auto;gap:12px;margin:12px 3%}article{order:-1;min-height:350px;height:49dvh}aside{gap:12px}section{padding:15px}#library{order:2}footer{font-size:11px;padding:10px}#legend{top:8px;left:8px;gap:4px}.tag{font-size:14px}.tools{right:8px;top:8px}.tools button{height:34px;width:34px}#choices button{min-height:55px}#choices svg{max-width:55px}}
+footer{padding:10px 14px;gap:8px;flex-wrap:wrap}footer button{border:1px solid #dce3ec;padding:7px 10px;font-size:13px}footer button[aria-pressed=true]{color:#234ac5;background:#eef3ff;border-color:#c7d6ff}footer button:before{content:'';width:9px;height:9px;background:#233864;border-radius:50%}#asym:before{width:18px;height:0;border-top:2px dashed #bb3c78;background:none;border-radius:0}footer button[aria-pressed=false]{opacity:.55}#values:before{display:none}#results{width:440px;max-height:75dvh}#data{white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums} @media(max-width:940px){#count{display:none}footer{gap:5px;padding:8px}footer button{font-size:12px;padding:7px}} #choices{grid-template-rows:repeat(9,1fr);gap:7px}#choices button{padding:5px 6%;min-height:49px;font-size:13px}#choices small{margin-top:2px;font-size:15px}#choices svg{height:35px;width:29%}main{min-height:680px}#rangeBtn{background:#eef3ff;color:#254fcf}
+#ranges{width:500px;max-height:88dvh}#settings{display:block}#settings strong{display:block;margin:16px 0 6px}#settings .hint,#domains{color:#62718b;font-size:13px}#warning{color:#b42344}#settings input{font:16px Georgia;min-width:0;width:100%;border:1px solid #d1daeb;border-radius:8px;margin:0;padding:10px}#settings input:focus{border-color:#315df6}
+.bounds{display:grid;grid-template-columns:1.2fr 1fr auto 1fr;gap:9px;align-items:center;margin:9px 0}.bounds b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:7px;color:#27334c;font:italic 16px Georgia}.bounds em{font-style:normal;color:#8391a3}.actions{display:flex;justify-content:space-between;margin-top:20px;border-top:1px solid #dee5f1;padding-top:15px}
+@media(max-width:650px){header{gap:5px;font-size:16px}header>svg{width:27px;height:27px}#help{font-size:0;gap:0}nav button,nav .primary{padding:8px 6px}nav svg{width:16px}#save svg{display:none}#ranges{padding:16px}.bounds{gap:5px}#choices button{padding:6px}}
+#limitForm{display:grid;gap:13px}select{font:inherit;border:1px solid #d7deea;border-radius:9px;background:white;color:inherit;padding:10px;min-width:0;max-width:100%}#limitDialog{width:435px}#limitForm label{font-size:18px;gap:4px}#limitForm input{width:0}#limitForm [hidden]{display:none}#limitForm small{color:#66748b;line-height:1.6}.way,#examples{display:flex;gap:10px}#examples button{font:15px Georgia;flex:1;padding:7px;background:#eff4ff;color:#244ac1}#answer{white-space:pre-wrap;padding:13px;border-radius:10px;background:#eff4ff;color:#1d418f;font-size:15px}#answer:empty{display:none}#answer:first-line{font-weight:bold;font-size:17px}#limitBtn{color:#315df6;background:#eef3ff}#theme{font-size:13px;padding:9px}#branches{margin-top:9px;font:13px Arial;height:30px;border:none;padding:0;gap:7px;cursor:pointer}#branches input{flex:none;margin:0;accent-color:#315df6}main{min-height:730px}
+:root.dark{color-scheme:dark}.dark body{background:#0e1420;color:#e6ecf8}.dark :is(header,section,article,dialog,.tag,.tools,button,select,input){background:#182232;color:#e0e9fa;border-color:#344359}.dark :is(footer,label,.actions,#settings input,.tools button){border-color:#35445c}.dark :is(footer,#choices small,#limitForm small,#settings .hint,#domains,.bounds b,h2 button){color:#b0c1d8}.dark #choices button{color:#eff5ff;border-color:#36455c}.dark #choices [aria-pressed=true]{background:color-mix(in srgb,var(--color) 20%,#182232);border-color:var(--color)}.dark #choices svg{filter:brightness(1.45)}.dark :is(#rangeBtn,#limitBtn,#keys button,#examples button,#answer,button.on,footer button[aria-pressed=true]){background:#253858;color:#c5dafe;border-color:#425b85}.dark button.primary{background:#345fe7;color:white}.dark button:hover,.dark #keys button:hover{background:#36496a}.dark #tip{background:#e7efff;color:#101b34}.dark :is(#warning,#error){color:#ff98ad}.dark h2 svg{color:#8facff}
+@media(max-width:1020px){nav{gap:5px}nav button{padding:9px}#choices button{padding-inline:4px}}
+@media(max-width:760px){header{height:auto;min-height:62px;flex-wrap:wrap;padding-block:9px}nav{flex-wrap:wrap}#theme{font-size:12px;padding:6px}#branches{height:35px}main{min-height:0}}
+@media(max-width:555px){nav{width:100%;justify-content:space-between;gap:2px}header{row-gap:7px}nav button,#theme,nav .primary{padding:7px 5px;font-size:12px}#rangeBtn svg{display:none}#limitDialog{padding:17px}}#choices button{min-height:46px;padding-block:3px}#choices{gap:6px}#choices small{font-size:14px}#choices button span{white-space:nowrap}
+@media(min-width:821px){main{min-height:760px}}
+@media(min-width:821px) and (max-height:865px){main{min-height:630px}aside{min-height:0;overflow:auto;gap:12px}#library{flex:none}section{padding:13px}#choices button{min-height:43px}#choices{gap:5px}h2{margin-bottom:10px}}
+#ticks{font-size:13px;padding:7px 5px}@media(max-width:490px){footer{gap:4px;padding:6px}footer button,#ticks{font-size:11px;padding:6px 3px;gap:4px}} [hidden]{display:none!important}html,body{overflow:hidden;height:100%}main,article,#plane{position:fixed;inset:0;width:100%;height:100%;margin:0;min-height:0;border:0;border-radius:0;display:block}aside{display:contents}header,footer,#editor,#library{position:fixed;z-index:4;border-radius:16px;border:1px solid #dce3ef;box-shadow:0 5px 24px #10264a16,0 1px 3px #10264a0a;background:#fffffff7}header{top:15px;left:16px;right:16px;height:58px;min-height:0;padding:8px 13px;font-size:18px;gap:9px;flex-wrap:nowrap}header>svg{width:33px;height:33px}nav{gap:5px;width:auto;overflow:auto;flex-wrap:nowrap;scrollbar-width:thin}nav>*{white-space:nowrap;flex-shrink:0}nav button,nav .primary{padding:9px 12px;font-size:14px}#editBtn,#lookup{color:#2458df;background:#edf3ff}#editor,#library{left:16px;top:88px;width:min(340px,calc(100vw - 32px));padding:16px;max-height:calc(100dvh - 164px);overflow:auto}#library{z-index:6;top:86px;width:min(390px,calc(100vw - 32px))}#editor h2{cursor:move;touch-action:none;user-select:none}#editor h2:before{content:'?';color:#92a0b5}h2{font-size:15px;margin-bottom:13px}h2 button{font-size:16px}#legend{position:static;max-width:none;max-height:31vh;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#legend:not(:empty){margin-top:13px;padding-top:12px;border-top:1px solid #879ab533}.tag{border:none;box-shadow:none;background:transparent;padding:3px 0;font-size:16px}.tag span{flex:1}.tag button.derive{font:600 12px Arial;background:#edf3ff;color:#345ece;padding:7px 9px}.tag button.derive[aria-pressed=true]{background:#315df6;color:white}#dot{position:absolute;width:13px;height:13px;border-radius:50%;border:2px solid white;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 1px 9px #18294266}#tip{max-width:70vw;overflow-wrap:anywhere;z-index:3}.tools{top:90px}footer{bottom:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:8px;gap:6px;flex-wrap:nowrap;overflow:auto}footer>*{white-space:nowrap;flex:none}#count{display:none}#unpin:before{display:none}#paper,#ticks{font-size:13px;padding:7px 6px}#queryForm{display:grid;gap:12px}#query{width:410px}#queryForm input{width:0}#found{max-height:35vh;overflow:auto}#found button{width:100%;margin:5px 0;font:16px Georgia;background:#eaf1ff;color:#204cc2}.dark :is(header,footer,#editor,#library){background:#182232f7;border-color:#344359}.dark :is(#lookup,#editBtn,.tag .derive,#found button){color:#c3d7ff;background:#283e62}.dark .tag{background:transparent}#library h2 button+button{margin-left:6px}
+@media(max-width:1130px){header{font-size:0;gap:0}nav{margin:auto}header>svg{margin-right:6px}nav button,nav .primary{padding-inline:8px}}
+@media(max-width:850px){header{left:7px;right:7px;top:7px;height:53px;padding:5px}header>svg{display:none}nav{width:100%}nav button,nav .primary{font-size:13px;padding:9px}#editor,#library{top:69px;left:8px}#editor{width:min(320px,calc(100vw - 64px));padding:11px}#editor h2{margin-bottom:9px}#legend{max-height:17vh}.tools{top:70px;right:7px}footer{bottom:7px;max-width:calc(100vw - 14px);left:7px;transform:none}#editor form button{padding-inline:10px}}
+</style></head><body>
+<header><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg>��������<nav><button id="editBtn">�Զ��庯��</button><button id="baseBtn">��������</button><button id="lookup">�����ѯ</button><button id="limitBtn">����</button><select id="theme" aria-label="�������"><option value="auto">����ϵͳ</option><option value="light">ǳɫģʽ</option><option value="dark">��ɫģʽ</option></select><button id="rangeBtn" data-i="range">��Χ����</button><button id="help" data-i="help">ʹ��˵��</button><button id="save" class="primary" data-i="save">����ͼƬ</button></nav></header>
+<main><aside><section id="library" hidden><h2 data-i="blocks">��������<button id="clear">��ջ���</button><button id="back">��</button></h2><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>��ʾ�������⣨ǳɫ���ߣ�</label></section>
+<section id="editor"><h2>�Զ��庯��<button id="hide" title="����">?</button></h2><form><label>y = <input maxlength="180" aria-label="��������ʽ" placeholder="���� 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">����</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="legend"></div></section></aside>
+<article><div id="plane"><canvas aria-label="����ͼ��"></canvas><div id="dot" hidden></div><div class="tools"><button title="�л�ȫ��" aria-label="�л�ȫ��" id="fullscreen" data-i="full"></button><button id="plus" title="�Ŵ�" data-i="plus"></button><button id="minus" title="��С" data-i="minus"></button><button id="reset" title="�ָ���ʼ��ͼ" data-i="reset"></button><button id="grid" class="on" title="��ʾ����������" data-i="grid"></button></div><div id="tip" hidden></div></div><footer><select id="paper" aria-label="������ɫ"><option value="sync">����������</option><option value="dark">��ɫ����</option><option value="light">ǳɫ����</option></select><button id="unpin" hidden>����̶���</button><button id="marks" aria-pressed="true">�ؼ�����</button><button id="asym" aria-pressed="true">������</button><button id="values">�鿴��ֵ</button><select id="ticks" aria-label="������̶�" title="������̶�"><option value="auto">�Զ��̶�</option><option value="x">���� ��</option><option value="y">���� ��</option><option value="xy">˫�� ��</option><option value="decimal">С���̶�</option></select><span id="count"></span></footer></article></main><dialog id="query"><h2>�����ѯ<button onclick="this.closest('dialog').close()">�ر� ��</button></h2><form id="queryForm"><select id="which" aria-label="ѡ����"></select><div class="way"><select id="known"><option value="x">��֪ x �� y</option><option value="y">��֪ y �� x</option></select><label><input id="given" required maxlength="60" placeholder="��ֵ�� ��/2" aria-label="��֪��ֵ" value="0"></label></div><button class="primary">��������</button><small>���� x �ڵ�ǰ���᷶Χ�ڽ��У������ж���⡣�ܼ���ʱ��Ŵ���ٲ顣</small></form><div id="found"></div></dialog>
+
+<dialog id="guide"><h2>ʹ��˵��<button onclick="this.closest('dialog').close()">�ر� ��</button></h2>�϶��Զ��庯���ı��������ƶ�������ÿ�������Ҳ�ġ��󵼡�����ʾ������һ�׵������ߡ�ָ�����߲鿴���꣬˫���̶��㲢�����������ߣ���˫����ȡ���������ѯ֧�ַ��鵱ǰ�����ڵĶ���⡣�����ɶ������û�����ɫ����������������ɻ��ƣ��ٵ�һ�����ء�����ͬʱѡ�ж������ߡ�<p>������ x Ϊ�����ı���ʽ�����س����������ơ������� x^2 - 2x + 1��2sin(x)��1/(x-1)���˷������� *���˷��� ^��</p><p>֧�� sin��cos��tan��cot��sec��csc��asin��acos��atan �� arccot�������ƣ�������Ҳ��д�� ctg�����Ҳ��д�� cosec����������ֵ�� (0, ��) �ڡ���֧�� sqrt��abs��exp��ln��log�����ö��������� �� e����������������š�</p>�ƶ�ָ����ᴥ���߿ɲ鿴���ꡣ��ʮ�ֶ�λ��ť�ص�ԭ�㡣�����߳������棬����С��ͼ��<p>�����·����л��̶ȡ��Զ�ģʽ�£����Ǻ�������ͷ����Ǻ��������� �� ��ע�������� �� ��������ʾ�ڽ���ͽ������ϡ��϶�ƽ�ƣ����ֻ�˫ָ���š���ɫ���ע���߽����������ؾ࣬��ɫ���߱�ʾ�����ߡ��㰴���鿴��ֵ���ɲ鿴��ǰ��Ұ�Ľ����������ֵ���㣬���Ӻ�������©������С�</p><p>�ڡ���Χ���á��е������������������� x ���䡣�����Ǻ���ʹ�û����ƣ�֧�� arcsin(x)��arccos(x)��arctan(x)��Ҳ��д�� asin��acos��atan��ǰ���ߵ����뷶Χ�� [?1, 1]��</p><p>��ѡ��ʾ��������ʱ��������Ԥ�������� x = sin(y)��x = cos(y) �� x = tan(y) ��������֧�����㡢�����ߺ�����ֻ������ֵ������ʱ�������¹�ʽ��Ҳ��ѡ�û����ϵĺ�����</p></dialog><dialog id="limitDialog"><h2>����<button type="button" onclick="this.closest('dialog').close()">�ر� ��</button></h2>
+<form id="limitForm">
+<select id="pick" aria-label="�ӻ���ѡ����"></select>
+<label>f(x) = <input id="expression" maxlength="180" required value="sin(x)/x" aria-label="���ޱ���ʽ"></label>
+<div class="way"><select id="direction" aria-label="��������"><option value="both">˫�༫��</option><option value="left">����</option><option value="right">�Ҽ���</option><option value="plus">���� +��</option><option value="minus">���� ?��</option></select><label id="targetRow">x �� <input id="target" value="0" aria-label="����ֵ" maxlength="60" required></label></div>
+<div id="examples"><button type="button">sin(x)/x</button><button type="button">1/x</button><button type="button">(1+1/x)^x</button></div>
+<button class="primary">���㼫��</button>
+<output id="answer" aria-live="polite"></output>
+<small>������ʽ����Ȼ��������ֵ���㣬���Ի������ʾ��Χ�Ͳü����䡣�񵴡���������������������Ӱ������</small>
+</form></dialog><dialog id="ranges"><h2>��Χ����<button type="button" onclick="this.closest('dialog').close()">ȡ�� ��</button></h2>
+<form id="settings"><strong>��������ʾ��Χ</strong><div id="axes"></div>
+<strong>ÿ�������� x ȡֵ��Χ</strong>
+<div class="hint">���ձ�ʾ���ޡ��˵�������ڣ��������㺯��������֧�� ?�С���/2��2�� ��д����</div>
+<div id="domains"></div><div id="warning" role="alert"></div>
+<div class="actions"><button type="button" id="defaults">�ָ�Ĭ�Ϸ�Χ</button><button class="primary">Ӧ�÷�Χ</button></div></form></dialog><dialog id="results"><h2>��ǰ��Ұ �� ��ֵ����<button onclick="this.closest('dialog').close()">�ر� ��</button></h2><div id="data"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), icons={full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',range:'M3 7h4m4 0h10M3 17h10m4 0h4M7 4h4v6H7zM13 14h4v6h-4z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1M12 17h.01',save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',blocks:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',edit:'M4 16 17 3l4 4-13 13-5 1zM14 6l4 4',plus:'M4 12h16M12 4v16',minus:'M4 12h16',reset:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v5m0 10v5M2 12h5m10 0h5',grid:'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3'}
+document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24"><path d="'+icons[el.dataset.i]+'"/></svg>'))
+function aliases(v){return v.replace(/arcctg|arccot|actg/gi,'acot').replace(/ctg/gi,'cot').replace(/cosec/gi,'csc')}
+const extraTrig={
+ cot:z=>z%Math.PI===0?NaN:Math.cos(z)/Math.sin(z),
+ csc:z=>z%Math.PI===0?NaN:1/Math.sin(z),
+ sec:z=>Math.abs(z%Math.PI)===Math.PI/2?NaN:1/Math.cos(z),
+ acot:z=>Math.atan2(1,z)
+}
+function parse(raw){let candidates=[]
+let s=aliases(raw.toLowerCase()).replace(/arc(sin|cos|tan)/g,'a$1').replace(/\s/g,'').replace(/^(y|f\(x\))=/,'').replace(/[��]/g,'(').replace(/��/g,')').replace(/��/g,'*').replace(/��/g,'/').replace(/?/g,'-').replace(/��/g,'pi').replace(/2/g,'^2').replace(/3/g,'^3').replace(/��/g,'sqrt').replace(/\*\*/g,'^').replace(/\|([^|]+)\|/g,'abs($1)')
+let a=s.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|asin|acos|atan|acot|cot|csc|sec|sin|cos|tan|sqrt|abs|exp|ln|log|pi|./g)||[],i=0
+const fail=()=>{throw Error('�������š�������ͱ��� x')},ops={'+':(a,b)=>a+b,'-':(a,b)=>a-b,'*':(a,b)=>a*b,'/':(a,b)=>a/b,'^':Math.pow}
+function expr(p=0){
+let t=a[i++],f
+if(t=='-'||t=='+'){let g=expr(3);f=Object.assign(x=>t=='-'?-g(x):g(x),{tree:[t,g.tree]})}
+else if(t=='x')f=x=>x
+else if(t=='pi'||t=='e'||!isNaN(+t)){let k=t=='pi'?Math.PI:t=='e'?Math.E:+t;f=()=>k}
+else{
+let fn=t=='('?x=>x:t=='ln'?Math.log:t=='log'?Math.log10:t==='tan'?z=>Math.abs(z%Math.PI)===Math.PI/2?NaN:Math.tan(z):extraTrig[t]||Math[t]
+if(typeof fn!='function'||(t!='('&&a[i++]!='('))fail()
+let g=expr();if(a[i++]!=')')fail();if(t=="cot"||t=="csc")candidates.push(x=>Math.sin(g(x)));if(t=="tan"||t=="sec")candidates.push(x=>Math.cos(g(x)));if(t=="ln"||t=="log"||t=="sqrt")candidates.push(g);f=Object.assign(x=>fn(g(x)),{kind:t,arg:g,applyFn:fn,tree:t==="("?g.tree:[t,g.tree]})}
+if(!f.tree)f.tree=[t]
+while(i<a.length&&a[i]!=')'){
+let op=a[i],implicit=/^[a-z(]/.test(op)
+if(implicit)op='*'
+if(!ops[op])fail()
+let q=op=='^'?4:op=='*'||op=='/'?2:1
+if(q<p)break
+if(!implicit)i++
+let left=f,right=expr(q+(op=='^'?0:1));if(op=='/')candidates.push(right);if(op=='^')candidates.push(left);f=x=>ops[op](left(x),right(x))
+if(op==='-'&&(left.kind||right.kind)){
+let term=right.kind?right:left,other=term===right?left:right,sign=term===right?1:-1
+f=x=>{
+let z=term.arg(x),a=other(x)
+if(Math.abs(z)<.05){
+let q=z*z
+if(term.kind==='cos')return sign*((a-1)+2*Math.sin(z/2)**2)
+if(term.kind==='exp')return sign*((a-1)-Math.expm1(z))
+if(term.kind==='sin')return sign*((a-z)+z*q*(1/6-q*(1/120-q*(1/5040-q/362880))))
+if(term.kind==='tan')return sign*((a-z)-z*q*(1/3+q*(2/15+q*(17/315+q*(62/2835+q*1382/155925)))))}
+return sign*(a-term.applyFn(z))}}f.tree=[op,left.tree,right.tree]}
+return f}
+let f=expr();if(i!=a.length)fail();return Object.assign(x=>f(x),{candidates,tree:f.tree})}
+
+const presets=[
+['һ�κ���','x','x','#119e88','M5 34L43 6'],
+['���κ���','x^2','x2','#f27732','M5 4Q24 68 43 4'],
+['���κ���','x^3','x3','#9154db','M6 36C14 4 34 36 42 4'],
+['����������','1/x','1/x','#d7538f','M3 24Q19 25 20 37M28 3Q29 15 45 16'],
+['���Һ���','sin(x)','sin(x)','#305ffa','M2 20C9 -1 17 -1 24 20S39 41 46 20'],
+['���Һ���','cos(x)','cos(x)','#019ebe','M2 7C13 7 13 33 24 33S35 7 46 7'],
+['���к���','tan(x)','tan(x)','#b14cbd','M3 21Q9 19 10 3M15 37C18 11 30 29 33 3M38 37Q39 21 45 19'],
+['���к���','cot(x)','cot(x)','#cc4c67','M3 19Q9 21 10 37M15 3C18 29 30 11 33 3M38 37Q39 19 45 21'],
+['�����','sec(x)','sec(x)','#1677bb','M2 26Q8 26 10 38M14 2Q24 29 34 2M38 38Q40 26 46 26'],
+['����','csc(x)','csc(x)','#ae6014','M3 38Q12 12 21 38M27 2Q36 28 45 2'],
+['ָ������','2^x','2?','#e19010','M3 34C26 34 35 30 42 4'],
+['��������','ln(x)','ln(x)','#16a16a','M8 37Q8 11 44 5'],
+['����ֵ����','abs(x)','|x|','#5772ca','M4 5L24 35 44 5'],
+['ƽ��������','sqrt(x)','��x','#178692','M5 35Q6 12 44 5'],
+['�����Һ���','asin(x)','arcsin(x)','#6750db','M7 36C7 21 41 19 41 4'],
+['�����Һ���','acos(x)','arccos(x)','#d84d64','M7 4C7 19 41 21 41 36'],
+['�����к���','atan(x)','arctan(x)','#1376bf','M3 34C35 33 13 7 45 6'],
+['�����к���','acot(x)','arccot(x)','#148571','M3 5C35 6 13 33 45 34']]
+let active=new Map(),seq=0
+const canvas=$('canvas'),c=canvas.getContext('2d'),tip=$('#tip'),input=$('input[aria-label=��������ʽ]')
+let w,h,s,sy,cx=0,cy=0,grid=true
+function restrict(it,lo,hi){
+it.lo=lo;it.hi=hi;it.tails=null
+it.f=Object.assign(x=>x<lo||x>hi?NaN:it.base(x),{candidates:it.base.candidates})
+}
+function add(key,color,label=key){
+let it={base:parse(key),color,label};restrict(it,-Infinity,Infinity);active.set(key,it)}
+const short=v=>Number.isFinite(v)?String(+v.toPrecision(12)):''
+function bounds(text,lo,hi,where,color){
+let row=document.createElement('div')
+row.className='bounds'
+row.innerHTML='<b></b><input maxlength="60" placeholder="����"><em>��</em><input maxlength="60" placeholder="����">'
+let [title,left,,right]=row.children;title.textContent=text;title.title=text
+if(color)title.style.borderLeft='4px solid '+color
+left.value=short(lo);right.value=short(hi)
+left.setAttribute('aria-label',text+' ����');right.setAttribute('aria-label',text+' ����')
+where.append(row)
+return [left,right]}
+let ranges=[],axisFields=[]
+function openRanges(clear=false){
+$('#axes').replaceChildren();$('#domains').replaceChildren();$('#warning').textContent=''
+let scale=Math.min(w/10,h/6,108),a=clear?0:cx,b=clear?0:cy,dx=w/2/(clear?scale:s),dy=h/2/(clear?scale:sy)
+axisFields=[...bounds('x ��',a-dx,a+dx,$('#axes')),...bounds('y ��',b-dy,b+dy,$('#axes'))]
+ranges=[]
+for(let it of active.values())if(!it.parent)ranges.push([it,...bounds('y = '+it.label,clear?-Infinity:it.lo,clear?Infinity:it.hi,$('#domains'),it.color)])
+if(!ranges.length)$('#domains').textContent='����ѡ�����ƺ�����'
+if(!$('#ranges').open)$('#ranges').showModal()}
+$('#rangeBtn').onclick=()=>openRanges()
+$('#defaults').onclick=()=>openRanges(true)
+function readBound(el,empty){
+let t=el.value.trim()
+if(!t&&empty!==undefined)return empty
+try{
+if(!t||/x/i.test(t.replace(/exp/ig,'')))throw Error()
+let n=parse(t)(0)
+if(!Number.isFinite(n)||Math.abs(n)>1e9)throw Error()
+return n
+}catch{el.focus();throw Error('��������Ч��ֵ��������ʽ������ֵ������ 10?��')}}
+$('#settings').onsubmit=e=>{
+e.preventDefault()
+try{
+let [l,r,b,t]=axisFields.map(el=>readBound(el))
+if(l>=r||b>=t)throw Error('���������ޱ���С�����ޡ�')
+if(Math.min(r-l,t-b)<.0001)throw Error('ÿ�����������ʾ�������Ϊ 0.0001��')
+let next=ranges.map(([it,left,right])=>{
+let low=readBound(left,-Infinity),high=readBound(right,Infinity)
+if(low>=high)throw Error(it.label+' �� x ���ޱ���С�����ޡ�')
+return [it,low,high]})
+for(let args of next)restrict(...args);for(let it of active.values())if(it.parent){let par=active.get(it.parent);restrict(it,par.lo,par.hi)}
+cx=(l+r)/2;cy=(b+t)/2;s=w/(r-l);sy=h/(t-b)
+$('#ranges').close();update()
+}catch(err){$('#warning').textContent=err.message}}
+
+function update(){syncList();
+$('#legend').replaceChildren()
+for(const [k,v] of active){
+let tag=document.createElement('div');tag.className='tag';tag.innerHTML='<i></i><span></span><button title="�Ƴ�����">��</button>';tag.firstChild.style.background=v.color;tag.children[1].textContent='y = '+v.label+(isFinite(v.lo)||isFinite(v.hi)?'   '+(isFinite(v.lo)?'['+short(v.lo):'(?��')+', '+(isFinite(v.hi)?short(v.hi)+']':'��)'):'');tag.title=k;tag.lastChild.onclick=()=>{active.delete(k);update()};if(!v.parent){let d=document.createElement('button');d.className='derive';d.textContent=active.has('D:'+k)?'���ص���':'��';d.setAttribute('aria-pressed',active.has('D:'+k));d.onclick=()=>toggleD(k);tag.insertBefore(d,tag.lastChild)}$('#legend').append(tag)}
+for(let b of $('#choices').children)b.setAttribute('aria-pressed',active.has(b.value))
+$('#count').textContent='�ѻ��� '+active.size+' ������';draw()}
+for(let [name,k,label,color,path] of presets){
+let b=document.createElement('button');b.value=k;b.style.setProperty('--color',color)
+b.innerHTML='<svg viewBox="0 0 48 40"><path stroke="#cbd3df" stroke-width="1" d="M24 1v38M1 20h46"/><path d="'+path+'"/></svg><span>'+name+'<small>'+label+'</small></span>'
+b.onclick=()=>{if(active.has(k))active.delete(k);else add(k,color,label);update()};$('#choices').append(b)}
+for(let [label,v] of Object.entries({'x2':'x^2','x?':'^','��':'sqrt()','��':'��','sin':'sin()','cos':'cos()','( )':'()'})){
+let b=document.createElement('button');b.textContent=label;b.onclick=()=>{input.setRangeText(v,input.selectionStart,input.selectionEnd,'end');input.focus();if(v.endsWith(')'))input.setSelectionRange(input.selectionEnd-1,input.selectionEnd-1)};$('#keys').append(b)}
+$('form').onsubmit=e=>{e.preventDefault();let k=input.value.trim().replace(/^(y|f\(x\))\s*=\s*/i,'')
+try{if(!k||k.length>180)throw Error('������ 1 �� 180 ���ַ��ı���ʽ')
+k=aliases(k).replace(/arc(sin|cos|tan)/gi,(_,t)=>"a"+t.toLowerCase());let p=presets.find(p=>p[1]==k)
+if(!active.has(k))add(k,p?.[3]||['#8841d7','#04957f','#d53e73','#137dc8','#b37800'][seq++%5],p?.[2]||k)
+input.select();$('#error').textContent='';update()}catch(err){$('#error').textContent=err.message}}
+input.oninput=()=>$('#error').textContent=''
+$('#clear').onclick=()=>{active.clear();input.value='';input.oninput();reset();update()}
+$('#help').onclick=()=>$('#guide').showModal()
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),fmt=n=>+n.toFixed(6)
+let showPoints=true,showLines=true,nodes=[],guides=[],boxes=[]
+let piAxes=[false,false]
+$('#ticks').onchange=()=>draw()
+function chooseAxes(){
+let mode=$('#ticks').value||'auto'
+if(mode!=='auto')return [mode.includes('x'),mode.includes('y')]
+let expr=aliases([...active.keys()].join(';').toLowerCase()).replace(/\s/g,'').replace(/arc(sin|cos|tan)/g,'a$1')
+let basic=expr.replace(/a(sin|cos|tan|cot)\(/g,'(')
+return [/(sin|cos|tan|cot|sec|csc)\(/.test(basic),basic!==expr]}
+function piText(k,q){
+if(!k)return '0'
+let a=Math.abs(k),b=q
+while(b){let t=a%b;a=b;b=t}
+let n=Math.abs(k)/a,d=q/a
+return (k<0?'?':'')+(n===1?'':n)+'��'+(d===1?'':'/'+d)}
+function labelValue(v,axis,n=4){
+if(piAxes[axis]&&Number.isFinite(v)){
+for(let d=1;d<=48;d++){
+let k=Math.round(v*d/Math.PI)
+if(k&&Math.abs(v-k*Math.PI/d)<1e-9)return piText(k,d)}}
+return num(v,n)}
+function piStep(scale,axis){
+let den=1,mul=1,space=Math.PI*scale,need=axis?42:56
+while(space<need&&mul<2**40){space*=2;mul*=2}
+while(space>=2*need&&den<2**32){space/=2;den*=2}
+return [mul,den]}
+const num=(v,n=4)=>String(+v.toFixed(n)),coord=(p,n=4)=>'('+labelValue(p.x,0,n)+', '+labelValue(p.y,1,n)+')'
+$('#marks').onclick=e=>{showPoints=!showPoints;e.currentTarget.setAttribute('aria-pressed',showPoints);draw()}
+$('#asym').onclick=e=>{showLines=!showLines;e.currentTarget.setAttribute('aria-pressed',showLines);draw()}
+$('#values').onclick=()=>{
+$('#data').textContent='������ؾࣨ�����������У�\n'+(nodes.slice().sort((a,b)=>a.x-b.x).map(p=>p.kind+'  '+coord(p,7)+'    '+[...p.names].join('��')).join('\n')||'δ��⵽��������')+'\n\n������\n'+(guides.map(g=>g.label+'    '+[...g.names].join('��')).join('\n')||'��ǰ��Ұδ��⵽������')
+$('#results').showModal()}
+function roots(f,L,R){if(L===R)return f(L)===0?[L]:[];
+let out=[],N=Math.ceil(w),d=(R-L)/N
+function accept(x){
+if(Math.abs(x)<1e-12)x=0
+let y=f(x),eps=d*.01
+if(!Number.isFinite(y)||Math.abs(y)>1e-8||out.some(t=>Math.abs(t-x)<1e-8))return
+if(y===0&&(f(x+eps)===0||f(x-eps)===0))return
+if(y!==0&&Math.abs(y)>=Math.max(Math.abs(f(x+eps)||0),Math.abs(f(x-eps)||0))*.001)return
+out.push(x)}
+let a=NaN,b=f(L)
+for(let i=1;i<=N;i++){
+let x=L+i*d,z=f(x)
+if(b===0)accept(L+(i-1)*d)
+if(Number.isFinite(b)!==Number.isFinite(z)){
+let good=Number.isFinite(b)?x-d:x,bad=Number.isFinite(b)?x:x-d
+for(let j=0;j<60;j++){let m=(good+bad)/2;if(Number.isFinite(f(m)))good=m;else bad=m}
+accept(good)}
+if(Number.isFinite(b)&&Number.isFinite(z)&&b*z<0){
+let lo=x-d,hi=x
+for(let j=0;j<55;j++){let m=(lo+hi)/2,t=f(m);if(t===0){lo=hi=m;break}if(t*b>0)lo=m;else hi=m}
+accept((lo+hi)/2)}
+else if(b!==0&&Math.abs(b)<=Math.abs(a)&&Math.abs(b)<Math.abs(z)&&a*z>0){
+let lo=x-2*d,hi=x
+for(let j=0;j<65;j++){let e=(hi-lo)/3;if(Math.abs(f(lo+e))<Math.abs(f(hi-e)))hi-=e;else lo+=e}
+let r=(lo+hi)/2
+if(Math.abs(f(r))<1e-6*Math.max(Math.abs(a),Math.abs(z)))accept(r)}
+a=b;b=z}
+if(b===0)accept(R);if(L<=0&&R>=0&&f(0)===0)accept(0)
+return out}
+function analyse(X,Y){
+nodes=[];guides=[]
+const L=-X/s,R=(w-X)/s,items=[...active.values()]
+function guide(key,label,item,props){
+let g=guides.find(t=>t.key===key)
+if(!g){g={key,label,names:new Set(),...props};guides.push(g)}
+g.names.add(item.label)}
+function point(x,y,kind,...items){
+let u=X+x*s,v=Y-y*sy
+if(!Number.isFinite(v)||u<0||u>w||v<0||v>h||items.some(it=>it.poles.some(t=>Math.abs(x-t)<1e-9)))return
+let p=nodes.find(p=>Math.hypot(x-p.x,y-p.y)<1e-7)
+if(!p){p={x,y,u,v,kind,names:new Set()};nodes.push(p)}
+for(let it of items)p.names.add(it.label)}
+for(let item of items){
+let {f}=item;item.poles=[]
+for(let test of f.candidates)for(let x of roots(test,L,R)){if(x<item.lo||x>item.hi)continue
+if(![1,-1].some(sign=>{
+let [a,b,c,d]=[1e-3,1e-6,1e-9,1e-12].map(e=>f(x+sign*e))
+return Number.isFinite(b)&&Number.isFinite(c)&&Math.abs(d)>Math.abs(c)&&Math.abs(d-c)>.45*Math.abs(c-b)&&Math.abs(c-b)>.45*Math.abs(b-a)&&Math.abs(c-b)>1e-10
+}))continue
+item.poles.push(x);guide('x'+num(x,7),'x = '+labelValue(x,0),item,{x})}
+if(!item.tails){
+item.tails=[]
+for(let sign of [-1,1]){if(isFinite(sign<0?item.lo:item.hi))continue
+let fit=t=>{let a=f(t),b=f(2*t);return [(b-a)/t,2*a-b]}
+let [m,b]=fit(sign*1e6),[m2,b2]=fit(sign*1e5),[m3,b3]=fit(sign*1e4)
+if(![m,b,m2,b2,m3,b3].every(Number.isFinite)||Math.abs(m-m2)>1e-8||Math.abs(b-b2)>.002||Math.abs(b-b2)>Math.abs(b2-b3)*.3+1e-7)continue
+b=(10*b-b2)/9
+if(Math.abs(m-Math.round(m))<1e-10)m=Math.round(m)
+if(Math.abs(b)<1e-7)b=0
+if(![17321,58713,310777,826349].every(t=>Math.abs(f(sign*t)-(m*sign*t+b))<.005))continue
+if([2.73,4.51,9.18,17.91].every(t=>Math.abs(f(sign*t)-m*sign*t-b)<1e-12))continue
+let probes=[-3.7,-.57,0,.81,2.55,17].filter(x=>Number.isFinite(f(x)))
+if(probes.length&&probes.every(x=>Math.abs(f(x)-m*x-b)<1e-8))continue
+item.tails.push({m,b})}}
+for(let {m,b} of item.tails){
+let v1=Y-sy*(m*L+b),v2=Y-sy*(m*R+b)
+if(Math.min(v1,v2)>h||Math.max(v1,v2)<0)continue
+let label='y = '+(!m?labelValue(b,1):(m===1?'':m===-1?'-':num(m))+'x'+(b?(b<0?' ? ':' + ')+num(Math.abs(b)):''))
+guide(label,label,item,{m,b,v1,v2})}}
+for(let [i,a] of items.entries())for(let b of items.slice(i+1)){
+let start=Math.max(L,a.lo,b.lo),end=Math.min(R,a.hi,b.hi);if(start>end)continue;for(let x of roots(x=>a.f(x)-b.f(x),start,end))point(x,a.f(x),'���߽���',a,b)}
+for(let a of items){
+if(a.hi<L||a.lo>R)continue;for(let x of roots(a.f,Math.max(a.lo,L),Math.min(a.hi,R)))point(x,0,'���ύ��',a)
+point(0,a.f(0),'���ύ��',a)}
+nodes.sort((a,b)=>Number(b.kind==='���߽���')-Number(a.kind==='���߽���')||Math.abs(a.x)-Math.abs(b.x))}
+function paint(X,Y,front){
+c.save();c.font='600 13px Arial';c.textAlign='left';c.textBaseline='middle'
+let plum=dark?'#c13c81':'#ad2665',navy=dark?'#3c6190':'#192f55'
+function badge(text,color,anchors){
+let width=c.measureText(text).width+18
+for(let [x,y] of anchors){
+x=clamp(x,3,w-width-3);y=clamp(y,3,h-29)
+if(boxes.some(([l,t,r,b])=>x<r+4&&x+width>l-4&&y<b+4&&y+26>t-4)||showPoints&&nodes.some(p=>p.u>x-7&&p.u<x+width+7&&p.v>y-7&&p.v<y+33))continue
+boxes.push([x,y,x+width,y+26])
+c.fillStyle=color;c.beginPath();c.roundRect(x,y,width,26,7);c.fill();c.fillStyle='white';c.fillText(text,x+9,y+14);break}}
+if(!front){
+boxes=[[w-64,0,w,260],[0,0,w,76],[0,h-66,w,h]]
+if(!ed.hidden)boxes.push([ed.offsetLeft,ed.offsetTop,ed.offsetLeft+ed.offsetWidth,ed.offsetTop+ed.offsetHeight])
+if(showLines){c.setLineDash([8,6]);c.lineWidth=2.2;c.strokeStyle=dark?'#ff73b5':plum
+for(let g of guides){c.beginPath();if(g.x!=null){let u=X+s*g.x;c.moveTo(u,0);c.lineTo(u,h)}else{c.moveTo(0,g.v1);c.lineTo(w,g.v2)}c.stroke()}}}
+else{
+if(showPoints){
+for(let p of nodes){c.fillStyle=navy;c.strokeStyle='white';c.lineWidth=2;c.beginPath();c.arc(p.u,p.v,6,0,2*Math.PI);c.fill();c.stroke()}
+for(let p of nodes.slice(0,24)){
+let {u,v}=p,text=coord(p),l=u-30-c.measureText(text).width
+badge(text,navy,[[u+10,v-38],[l,v-38],[u+10,v+12],[l,v+12]])}}
+if(showLines)for(let g of guides.slice(0,40)){
+let u=X+s*g.x
+badge(g.label,plum,g.x!=null?[[u+7,h-37],[u+7,12]]:[.06,.8,.4,.6].map(t=>[w*t,g.v1+(g.v2-g.v1)*t-33]))}}
+c.restore()}
+const theme=$('#theme'),systemTheme=typeof matchMedia==='function'?matchMedia('(prefers-color-scheme: dark)'):null
+let dark=false
+try{theme.value=localStorage.getItem('plot-theme')||'auto'}catch{}
+function setTheme(){
+dark=theme.value==='dark'||theme.value==='auto'&&!!systemTheme?.matches
+document.documentElement.classList.toggle('dark',dark);let paper=$('#paper').value;if(paper==='dark'||paper==='light')dark=paper==='dark';try{localStorage.setItem('plot-paper',paper)}catch{}
+try{localStorage.setItem('plot-theme',theme.value)}catch{}
+draw()}
+theme.onchange=setTheme;systemTheme?.addEventListener?.('change',setTheme)
+$('#more').onchange=()=>draw()
+function inverseOverlay(key,lo,hi,X,Y,color){
+const trig={'asin(x)':Math.sin,'acos(x)':Math.cos,'atan(x)':Math.tan,'acot(x)':extraTrig.cot}[key]
+if(!trig||!$('#more').checked)return
+c.save();c.globalAlpha=.58;c.lineWidth=2.2;c.strokeStyle=color;c.beginPath()
+let prev=NaN
+for(let i=0;i<=2*h;i++){
+let v=i/2,y=(Y-v)/sy,x=trig(y),u=X+x*s
+if(!Number.isFinite(u)||x<lo||x>hi||Math.abs(u)>1e7||(key==='acos(x)'||key==='acot(x)'?y>=0&&y<=Math.PI:Math.abs(y)<=Math.PI/2)){prev=NaN;continue}
+if(!Number.isFinite(prev)||trig===extraTrig.cot&&Math.floor(prev/Math.PI)!==Math.floor(y/Math.PI)||trig===Math.tan&&Math.floor((prev+Math.PI/2)/Math.PI)!==Math.floor((y+Math.PI/2)/Math.PI))c.moveTo(u,v)
+else c.lineTo(u,v)
+prev=y}c.stroke();c.setLineDash([]);c.restore()}
+const direction=$('#direction'),target=$('#target'),answer=$('#answer'),formula=$('#expression'),pick=$('#pick')
+function refreshLimit(){
+target.disabled=['plus','minus'].includes(direction.value)
+$('#targetRow').hidden=target.disabled;answer.textContent=''}
+direction.onchange=refreshLimit
+$('#limitForm').oninput=()=>answer.textContent=''
+formula.oninput=()=>pick.value=''
+$('#limitBtn').onclick=()=>{
+pick.replaceChildren(new Option('ѡ�û����ϵĺ�����',''))
+for(let [k,v] of active)if(!v.parent)pick.append(new Option('y = '+v.label,k))
+if(input.value.trim()){formula.value=input.value.trim();pick.value=''}
+refreshLimit();$('#limitDialog').showModal()}
+pick.onchange=()=>{if(pick.value)formula.value=pick.value;refreshLimit()}
+for(let b of $('#examples').children)b.onclick=()=>{formula.value=b.textContent;pick.value='';direction.value=b.textContent.includes('1+')?'plus':'both';target.value='0';refreshLimit()}
+// Fixed-point evaluation for limit samples only.
+const U=10n**160n, mul=(a,b)=>a*b/U, div=(a,b)=>a*U/b, absB=a=>a<0n?-a:a
+function guard(n){if(absB(n)>U**5n)throw Error('overflow');return n}
+function decimal(t){
+let [v,e='0']=t.split('e'),[a,b='']=v.split('.'),power=160+Number(e)-b.length
+if(power<0||power>700)throw Error('precision')
+return BigInt(a+b)*10n**BigInt(power)}
+function seriesAtan(x,hyper=false){
+let r=x,v=x,t=mul(x,x)*(hyper?1n:-1n)
+for(let k=3n;k<1100n&&v;k+=2n){v=mul(v,t);r+=v/k}return r}
+const PI=16n*seriesAtan(U/5n)-4n*seriesAtan(U/239n),LN2=2n*seriesAtan(U/3n,true)
+function rootB(x){if(x<0n)throw Error('domain');if(!x)return 0n
+let n=x*U,a=1n<<BigInt(Math.ceil(n.toString(2).length/2))
+while(true){let b=(a+n/a)/2n;if(b>=a)return a;a=b}}
+function logB(x){
+if(x<=0n)throw Error('domain')
+let n=BigInt(x.toString(2).length-U.toString(2).length)
+x=n>=0n?x>>n:x<<-n
+return n*LN2+2n*seriesAtan(div(x-U,x+U),true)}
+function expB(x){
+let n=x/LN2;if(n>2100n||n< -510n)throw Error('scale')
+x-=n*LN2;let r=U,t=U
+for(let k=1n;t&&k<220n;k++){t=mul(t,x)/k;r+=t}
+return n>=0n?r<<n:r>>-n}
+function sinB(x){
+x%=2n*PI;if(x>PI)x-=2n*PI;if(x< -PI)x+=2n*PI
+if(x>PI/2n)x=PI-x;if(x< -PI/2n)x=-PI-x
+let t=x,r=x,q=-mul(x,x)
+for(let k=2n;t&&k<300n;k+=2n){t=mul(t,q)/(k*(k+1n));r+=t}return r}
+function atanB(x){
+if(x<0n)return -atanB(-x)
+if(x>U)return PI/2n-atanB(div(U,x))
+return 4n*seriesAtan(half(half(x)))}
+function half(x){return div(x,U+rootB(U+mul(x,x)))}
+function powB(a,b){
+if(b%U){if(a===0n&&b>0n)return 0n;return expB(mul(b,logB(a)))}
+let k=absB(b/U),r=U
+if(k>10000n&&a>0n)return expB(mul(b,logB(a)))
+if(b<0n)a=div(U,a)
+while(k){if(k%2n)r=guard(mul(r,a));k/=2n;if(k)a=guard(mul(a,a))}return r}
+function big(tree,x){
+let [op,l,r]=tree
+if(!l)return op==='x'?x:op==='pi'?PI:op==='e'?expB(U):decimal(op)
+let a=big(l,x),b=r?big(r,x):0n
+switch(op){
+case '+':return a+b
+case '-':return r?a-b:-a
+case '*':return guard(mul(a,b))
+case '/':return guard(div(a,b))
+case '^':return powB(a,b)
+case 'exp':return expB(a)
+case 'sqrt':return rootB(a)
+case 'ln':return logB(a)
+case 'log':return div(logB(a),logB(10n*U))
+case 'abs':return absB(a)
+case 'atan':return atanB(a)
+case 'acot':return PI/2n-atanB(a)
+case 'asin':case 'acos':{
+if(absB(a)>U)throw Error('domain')
+let v=absB(a)===U?(a>0n?1n:-1n)*PI/2n:atanB(div(a,rootB(U-mul(a,a))))
+return op==='asin'?v:PI/2n-v}
+case 'sin':return sinB(a)
+case 'cos':return sinB(PI/2n-a)
+case 'tan':return div(sinB(a),sinB(PI/2n-a))
+case 'cot':return div(sinB(PI/2n-a),sinB(a))
+case 'sec':return div(U,sinB(PI/2n-a))
+case 'csc':return div(U,sinB(a))
+default:return a}}
+function estimate(f,a,side,far){
+let origin=far?0n:f.origin??BigInt(Math.round(a*1e14))*U/10n**14n
+let [outer,arg]=f.tree
+if(['sin','cos','tan','cot','sec','csc'].includes(outer)&&arg){
+if(far&&arg[0]==='x')return 'osc'
+if(!far&&origin===0n&&arg[0]==='/'&&arg[2][0]==='x'&&arg[1].length===1&&arg[1][0]!=='x'&&Number(arg[1][0])!==0)return 'osc'}
+let vals=[],bad=0,scale=false
+for(let i of [3,5,7,9,11,13,15,17,19,21,23,25]){
+let t=10n**BigInt(i),row=[]
+for(let factor of [100n,173n,327n]){
+let step=far?U*t*factor/100n:U*factor/(100n*t)
+try{let z=big(f.tree,origin+BigInt(side)*step)
+let v=Number(z)/1e160
+if(!Number.isFinite(v))throw Error('scale')
+row.push(v)}catch(e){bad++;if(e.message==='scale'||e.message==='overflow')scale=true}}
+if(row.length===3)vals.push(row);else if(vals.length>=4)break}
+if(!vals.length&&!scale)return 'domain'
+if(vals.length<4)return scale?fallbackLimit(f,a,side,far):'?'
+let abs=Math.abs
+function check(arr){
+let tail=arr.slice(-4),v=tail[3],mag=tail.map(abs),diff=mag.slice(1).map((m,i)=>m-mag[i])
+if(abs(v)>8&&tail.every(z=>Math.sign(z)===Math.sign(v))&&diff[0]>1e-7&&diff[1]>=diff[0]*.985&&diff[2]>=diff[1]*.985)return Math.sign(v)*Infinity
+if(Math.max(...tail)-Math.min(...tail)<1e-9*Math.max(1,abs(v)))return abs(v)<1e-14?0:v
+let extrap=[]
+for(let i=arr.length-4;i<arr.length;i++){
+let x=arr[i],y=arr[i-1],z=arr[i-2],q=(x-y)/(y-z)
+if(Math.abs(q)<.94)extrap.push(x+(x-y)*q/(1-q))}
+if(extrap.length===4&&Math.max(...extrap)-Math.min(...extrap)<1e-8*Math.max(1,abs(v)))return abs(extrap[3])<1e-13?0:extrap[3]
+return '?'}
+let estimates=[0,1,2].map(j=>check(vals.map(r=>r[j])))
+let v=estimates[0]
+if(!estimates.every(z=>z===v||Number.isFinite(z)&&Number.isFinite(v)&&abs(z-v)<1e-8*Math.max(1,abs(v))))return '?'
+if(v===0&&vals.slice(-3).every(r=>r.every(z=>z===0))&&vals.some(r=>r.some(z=>abs(z)>.01)))return '?'
+return v}
+
+
+function fallbackLimit(f,a,side,far){
+let vals=[],pos=[],last
+for(let i=1;i<=14;i++){
+let d=far?10**i:10**(-i),x=far?side*d:a+side*d
+if(!far&&d<Math.max(1,Math.abs(a))*1e-14)break
+let y=f(x)
+if(Number.isNaN(y)){vals=[];pos=[];continue}
+vals.push(y);pos.push(x);last=i}
+let n=vals.length
+if(n<4)return n?'?':'domain'
+let sign=Math.sign(vals[n-1])
+if(sign&&vals.slice(-4).every(v=>v===sign*Infinity))return sign*Infinity
+if(!vals.every(Number.isFinite))return '?'
+let abs=Math.abs
+let mag=vals.map(abs),inc=mag.map((v,i)=>v-mag[i-1])
+if(sign&&vals.slice(-5).every(v=>Math.sign(v)===sign)&&mag.at(-1)>8&&inc.slice(-4).every((v,j)=>v>0&&v>=.93*inc[n-5+j])){
+let stable=true
+for(let i=n-4;i<n;i++){
+let mid=far?pos[i]*.371:a+(pos[i]-a)*3.71,z=sign*f(mid)
+if(!(z>=mag[i-1]&&z<=mag[i]))stable=false}
+if(stable)return sign*Infinity}
+let proposals=[]
+for(let i=3;i<n;i++){
+let [a0,b,c,d]=vals.slice(i-3,i+1),delta=d-c,prev=c-b,q=delta/prev
+let scale=Math.max(1,abs(d)),v=d
+if(abs(delta)<2e-8*scale&&abs(prev)<2e-7*scale)v=d
+else if(abs(q)<.85&&abs(q-prev/(b-a0))<.025)v=d+delta*q/(1-q)
+else continue
+if(!Number.isFinite(v))continue
+let mid=far?pos[i]*.373:a+(pos[i]-a)*3.73,m=f(mid)
+if(!(abs(m-v)<=Math.max(2e-6*scale,2*abs(c-v))))continue
+proposals.push({i,v})}
+for(let j=proposals.length-1;j>0;j--){
+let {i,v}=proposals[j],prior=proposals[j-1]
+if(i<5||prior.i!==i-1||abs(v-prior.v)>1e-5*Math.max(1,abs(v)))continue
+if(i<n-3&&vals.slice(i+1).some(y=>abs(y-v)>.01*Math.max(1,abs(v)))&&!(i>=6&&proposals.length>=4))continue
+return abs(v)<1e-11?0:v}
+return '?'}
+function showValue(v){
+if(v==='osc')return '�񵴣����޲�����';if(v==='domain')return '�ò�û�п��õ�ʵ������'
+if(v==='?')return '�޷��ɿ��ж�'
+if(!isFinite(v))return v>0?'+��':'?��'
+return '�� '+Number(v.toPrecision(7))}
+function compute(f,a,mode){
+if(mode!=='both'){
+let side=mode==='left'||mode==='minus'?-1:1
+return ({left:'����',right:'�Ҽ���',plus:'x �� +�� ʱ�ļ���',minus:'x �� ?�� ʱ�ļ���'})[mode]+'  '+showValue(estimate(f,a,side,mode==='plus'||mode==='minus'))}
+let l=estimate(f,a,-1,false),r=estimate(f,a,1,false)
+let msg=l==='osc'||r==='osc'?'�񵴣�˫�༫�޲�����':typeof l!=='number'||typeof r!=='number'?'˫�༫���޷�ȷ��':l===r?'˫�༫��  '+showValue(l):isFinite(l)&&isFinite(r)&&Math.abs(l-r)<1e-6*Math.max(1,Math.abs(l),Math.abs(r))?'˫�༫��  '+showValue((l+r)/2):'���Ҽ��޲�ͬ��˫�༫�޲�����'
+return msg+'\n����  '+showValue(l)+'\n�Ҽ���  '+showValue(r)}
+$('#limitForm').onsubmit=e=>{e.preventDefault()
+try{const a=target.disabled?0:readBound(target),f=parse(formula.value.trim())
+if(!target.disabled)f.origin=big(parse(target.value.trim()).tree,0n);answer.textContent=compute(f,a,direction.value)}
+catch(err){answer.textContent=/[a-z]{3}/i.test(err.message)?'�޷��ɿ����㣬�������ʽ������ֵ��':err.message}}
+
+function draw(){
+tip.hidden=true;$('#dot').hidden=true;if(!w)return;piAxes=chooseAxes()
+let X=w/2-cx*s,Y=h/2+cy*sy
+c.fillStyle=dark?'#111b2a':'white';c.fillRect(0,0,w,h)
+function line(x,y,u,v,color,l=1){c.strokeStyle=color;c.lineWidth=l;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+c.font='13px Arial';c.fillStyle=dark?'#b3c4db':'#66748b'
+for(let axis of [0,1]){
+let scale=axis?sy:s,p=10**Math.floor(Math.log10(44/scale)),step=p*[1,2,5,10].find(v=>v*p*scale>=43.9999),origin=axis?Y:X,length=axis?h:w,angular=piAxes[axis],parts=angular?4:5,[mul,den]=piStep(scale,axis)
+if(angular)step=Math.PI*mul/den
+let d=scale*step/parts
+for(let i=Math.ceil(-origin/d);i*d+origin<length;i++){
+let pos=Math.round(i*d+origin)+.5,major=i%parts===0,color=dark?(major?'#33435b':'#1c2a3d'):major?'#dce3ee':'#f1f4f9'
+if(grid)axis?line(0,pos,w,pos,color):line(pos,0,pos,h,color)
+if(major&&i){let idx=i/parts*(axis?-1:1),val=angular?piText(idx*mul,den):fmt(idx*step)
+if(axis){c.textAlign='right';line(X-3,pos,X+3,pos,'#586579');c.fillText(val,clamp(X-9,c.measureText(String(val)).width+5,w-6),pos+4)}
+else{c.textAlign='center';line(pos,Y-3,pos,Y+3,'#586579');if(!angular||Math.min(pos,w-pos)>c.measureText(String(val)).width/2)c.fillText(val,pos,clamp(Y+19,15,h-6))}}}}
+let ink=dark?'#c9d8ec':'#39465d';line(0,Y,w,Y,ink,1.4);line(X,0,X,h,ink,1.4)
+for(let a of [-1,1]){line(w-2,Y,w-10,Y+a*4,ink,1.6);line(X,2,X+a*4,10,ink,1.6)}
+c.textAlign='right';c.fillText('0',X-8,Y+18);c.font='italic 18px Georgia';c.fillStyle=ink;c.fillText('x',w-10,Y-10);c.fillText('y',X+21,19)
+analyse(X,Y);paint(X,Y,false);for(let [key,{f,color,lo,hi}] of active){
+if(dark)color='#'+color.slice(1).match(/../g).map(t=>Math.round(70+parseInt(t,16)*.725).toString(16)).join('')
+inverseOverlay(key,lo,hi,X,Y,color)
+if(lo>hi)continue
+c.setLineDash(key.startsWith('D:')?[10,5]:[]);c.beginPath();c.strokeStyle=color;c.lineWidth=3;c.lineJoin='round'
+let prev=NaN
+let startPx=Math.max(0,X+lo*s),endPx=Math.min(w,X+hi*s)
+if(startPx>endPx)continue
+let samples=Math.max(1,Math.ceil((endPx-startPx)*2))
+for(let j=0;j<=samples;j++){
+let x=startPx+(endPx-startPx)*j/samples,y=Y-sy*f(clamp((x-X)/s,lo,hi))
+if(Number.isFinite(y)&&Math.abs(y)<1e7){
+if(!Number.isFinite(prev)||Math.abs(prev)>1e7||Math.abs(prev-y)>12&&Math.abs((prev+y)/2-(Y-sy*f((x-.25-X)/s)))>5)c.moveTo(x,y)
+else c.lineTo(x,y)}
+prev=y}c.stroke()
+for(let x of [lo,hi]){
+let v=Y-sy*f(x),u=X+x*s
+if(Number.isFinite(v)&&u>=0&&u<=w&&v>=0&&v<=h){c.fillStyle=color;c.beginPath();c.arc(u,v,4,0,Math.PI*2);c.fill()}}}paint(X,Y,true);drawPins(X,Y)}
+function reset(){cx=cy=0;s=sy=Math.min(w/10,h/6,108);draw()}
+new ResizeObserver(()=>{let oldW=w,oldH=h,r=devicePixelRatio;w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*r;canvas.height=h*r;c.setTransform(r,0,0,r,0,0);if(oldW&&oldH&&w&&h){s*=w/oldW;sy*=h/oldH;draw()}else reset()}).observe($('#plane'))
+function zoom(z,x=w/2,y=h/2){let k=clamp(z,Math.max(w/s,h/sy)/2e9,Math.min(w/s,h/sy)/.0001);cx+=(x-w/2)*(1-1/k)/s;cy-=(y-h/2)*(1-1/k)/sy;s*=k;sy*=k;draw()}
+$('#plus').onclick=()=>zoom(1.3);$('#minus').onclick=()=>zoom(1/1.3);$('#reset').onclick=reset;$('#grid').onclick=e=>{grid=!grid;e.currentTarget.classList.toggle('on',grid);draw()}
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(-e.deltaY*.0015,-.5,.5)),e.offsetX,e.offsetY)}
+let points=new Map()
+let pins=[],hover=null
+function differentiate(tree,x){
+let [op,l,r]=tree
+if(!l)return op==='x'?[x,1]:[op==='pi'?Math.PI:op==='e'?Math.E:Number(op),0]
+let [a,u]=differentiate(l,x),[b,v]=r?differentiate(r,x):[0,0]
+switch(op){
+case '+':return [a+b,u+v]
+case '-':return r?[a-b,u-v]:[-a,-u]
+case '*':return [a*b,u*b+a*v]
+case '/':return [a/b,(u*b-a*v)/(b*b)]
+case '^':return [a**b,(v===0?0:v*Math.log(a)*a**b)+(u===0||b===0?0:u*b*a**(b-1))]
+case '(':return [a,u]}
+let value=(extraTrig[op]|| (op==='ln'?Math.log:op==='log'?Math.log10:Math[op]))(a)
+let d
+switch(op){
+case 'sin':d=Math.cos(a);break
+case 'cos':d=-Math.sin(a);break
+case 'tan':d=1+value*value;break
+case 'cot':d=-1-value*value;break
+case 'sec':d=value*Math.tan(a);break
+case 'csc':d=-value*extraTrig.cot(a);break
+case 'asin':case 'acos':d=(op==='asin'?1:-1)/Math.sqrt(1-a*a);break
+case 'atan':case 'acot':d=(op==='atan'?1:-1)/(1+a*a);break
+case 'abs':d=a===0?(u===0?0:NaN):Math.sign(a);break
+case 'ln':d=1/a;break
+case 'log':d=1/(a*Math.LN10);break
+case 'sqrt':d=.5/value;break
+case 'exp':d=value;break}
+return [value,d*u]}
+function toggleD(key){
+let it=active.get(key),id='D:'+key
+if(active.has(id))active.delete(id)
+else{
+let base=Object.assign(x=>{let [y,d]=differentiate(it.base.tree,x);return Number.isFinite(y)&&Number.isFinite(it.f(x))?d:NaN},{candidates:it.base.candidates})
+let v={base,parent:key,color:['#e34887','#00a6a6','#9654db','#eb7915'][seq++%4],label:'d/dx ('+it.label+')'}
+restrict(v,it.lo,it.hi);active.set(id,v)}
+update()}
+function syncList(){
+for(let [key,it] of active)if(it.parent&&!active.has(it.parent))active.delete(key)
+pins=pins.filter(p=>active.get(p.key)===p.it&&Number.isFinite(p.it.f(p.x)))
+let q=$('#which'),old=q.value
+q.replaceChildren()
+for(let [key,it] of active)q.append(new Option('y = '+it.label,key))
+if(active.has(old))q.value=old
+$('#found').replaceChildren()
+$('#lookup').disabled=!active.size}
+function openQuery(){
+$('#found').replaceChildren()
+$('#query').showModal()}
+$('#lookup').onclick=openQuery
+$('#queryForm').onsubmit=e=>{
+e.preventDefault()
+let out=$('#found');out.replaceChildren()
+try{
+let key=$('#which').value,it=active.get(key),value=readBound($('#given')),answers=[]
+if($('#known').value==='x'){
+let y=it.f(value)
+if(Number.isFinite(y)&&!it.poles?.some(p=>Math.abs(p-value)<1e-12))answers=[{x:value,y}]
+else throw Error('�õ��޶���򳬳�����ȡֵ��Χ��')}
+else{
+let L=Math.max(it.lo,cx-w/2/s),R=Math.min(it.hi,cx+w/2/s)
+if(L>R)throw Error('�����뵱ǰ���᷶Χû���ص���')
+if(R>L&&Array.from({length:25},(_,i)=>it.f(L+(R-L)*i/24)).every(y=>y===value))throw Error('��ǰ�����ڲ���������������������������⡣')
+answers=roots(x=>it.f(x)-value,L,R).filter(x=>Math.abs(it.f(x)-value)<1e-7).sort((a,b)=>a-b).map(x=>({x,y:value}))}
+out.textContent=answers.length?'�ҵ� '+answers.length+' ���㣬�����λ���̶�':'��ǰ���᷶Χ��δ�ҵ������⡣'
+for(let p of answers){
+let b=document.createElement('button');b.type='button';b.textContent=coord(p,8)
+b.onclick=()=>{$('#query').close();if(Math.abs(p.x-cx)*s>w*.43||Math.abs(p.y-cy)*sy>h*.4){cx=p.x;cy=p.y}if(!ed.hidden&&w/2+(p.x-cx)*s<ed.offsetLeft+ed.offsetWidth+40&&h/2+(cy-p.y)*sy<ed.offsetTop+ed.offsetHeight+40)ed.hidden=true;pinPoint({...p,it,key},false)}
+out.append(b)}
+}catch(err){out.textContent=err.message}}
+function pinPoint(p,toggle=true){
+if(!p)return
+let i=pins.findIndex(q=>q.it===p.it&&Math.hypot((p.x-q.x)*s,(p.y-q.y)*sy)<7)
+if(i<0)pins.push(p);else if(toggle)pins.splice(i,1)
+draw()}
+$('#unpin').onclick=()=>{pins=[];draw()}
+function drawPins(X,Y){
+$('#unpin').hidden=!pins.length
+c.save();c.font='bold 13px Arial';c.textAlign='left';c.textBaseline='middle'
+for(let p of pins){
+let u=X+p.x*s,v=Y-p.y*sy
+if(u<0||u>w||v<0||v>h)continue
+c.strokeStyle=dark?'#f6c459':'#b44e06';c.lineWidth=1.6;c.setLineDash([5,4])
+c.beginPath();c.moveTo(X,v);c.lineTo(u,v);c.lineTo(u,Y);c.stroke();c.setLineDash([])
+c.fillStyle='#e47816';c.strokeStyle='white';c.beginPath();c.arc(u,v,6,0,2*Math.PI);c.fill();c.stroke()
+let txt=coord(p,6),tw=c.measureText(txt).width+20,x=clamp(u+12,4,w-tw-4),y=clamp(v+12,4,h-34)
+c.fillStyle='#994300';c.beginPath();c.roundRect(x,y,tw,28,7);c.fill();c.fillStyle='white';c.fillText(txt,x+10,y+14)}
+c.restore()}
+function inspect(u,v){
+tip.hidden=true;$('#dot').hidden=true;hover=null
+let best=13
+for(let [key,it] of active){
+function sample(px){
+let x=cx+(px-w/2)/s,y=it.f(x),py=h/2+(cy-y)*sy,d=Math.hypot(px-u,py-v)
+if(d<best){best=d;hover={key,it,x,y,u:px,v:py}}return d}
+let at=u,score=Infinity
+for(let j=-12;j<=12;j++){let scoreNow=sample(u+j);if(scoreNow<score){at=u+j;score=scoreNow}}
+let step=.5
+for(let i=0;i<16;i++){let a=sample(at-step),b=sample(at+step);if(a<score||b<score){score=Math.min(a,b);at+=a<b?-step:step}step/=2}
+}
+if(!hover)return
+for(let p of nodes)if(Math.hypot(p.u-u,p.v-v)<6&&Math.abs(hover.it.f(p.x)-p.y)<1e-7){Object.assign(hover,{x:p.x,y:p.y,u:p.u,v:p.v});break}
+let dot=$('#dot')
+dot.hidden=false;dot.style.left=hover.u+'px';dot.style.top=hover.v+'px';dot.style.background=hover.it.color
+tip.textContent=hover.it.label+'   '+coord(hover,6)+' �� ˫���̶�'
+tip.hidden=false;tip.style.left=clamp(hover.u+14,4,w-tip.offsetWidth-4)+'px';tip.style.top=clamp(hover.v-48,4,h-tip.offsetHeight-4)+'px'}
+canvas.ondblclick=e=>{inspect(e.offsetX,e.offsetY);pinPoint(hover)}
+
+
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.offsetX,e.offsetY]);inspect(e.offsetX,e.offsetY)}
+function gap(){let [a,b]=points.values();return Math.hypot(a[0]-b[0],a[1]-b[1])||1}
+canvas.onpointermove=e=>{let a=points.get(e.pointerId),x=e.offsetX,y=e.offsetY
+if(!a)return inspect(x,y)
+if(points.size==2){let d=gap();points.set(e.pointerId,[x,y]);zoom(gap()/d)}
+else{cx-=(x-a[0])/s;cy+=(y-a[1])/sy;points.set(e.pointerId,[x,y]);draw()}}
+canvas.onpointerup=canvas.onpointercancel=e=>points.delete(e.pointerId)
+canvas.onpointerleave=e=>{if(e.pointerType=='mouse'){tip.hidden=true;$('#dot').hidden=true}}
+$('#save').onclick=()=>{let a=document.createElement('a');a.download='����ͼ��.png';a.href=canvas.toDataURL();a.click()}
+const ed=$('#editor'),panel=$('#library'),handle=$('#editor h2')
+$('#baseBtn').onclick=()=>panel.hidden=!panel.hidden
+$('#editBtn').onclick=()=>{ed.hidden=!ed.hidden;panel.hidden=true;draw()}
+$('#hide').onclick=()=>{ed.hidden=true;draw()}
+$('#back').onclick=()=>panel.hidden=true
+$('#choices').addEventListener('click',()=>{panel.hidden=true;ed.hidden=false})
+let drag
+handle.onpointerdown=e=>{if(e.target.closest('button'))return;handle.setPointerCapture(e.pointerId);drag=[e.clientX-ed.offsetLeft,e.clientY-ed.offsetTop]}
+handle.onpointermove=e=>{if(drag){ed.style.left=clamp(e.clientX-drag[0],0,innerWidth-ed.offsetWidth)+'px';ed.style.top=clamp(e.clientY-drag[1],0,innerHeight-ed.offsetHeight)+'px'}}
+handle.onlostpointercapture=()=>{drag=null;draw()}
+window.addEventListener('resize',()=>{ed.style.left='';ed.style.top=''})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.hidden=true})
+$('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('���������֧����ҳȫ������ʹ���������ȫ�����ܡ�')}}
+$('#paper').onchange=setTheme
+try{$('#paper').value=localStorage.getItem('plot-paper')||'sync'}catch{}
+
+
+setTheme();for(let j of [4,1]){let [,k,l,col]=presets[j];add(k,col,l)}update()
+</script></body></html>
+
