@@ -25,13 +25,64 @@ footer{padding:10px 14px;gap:8px;flex-wrap:wrap}footer button{border:1px solid #
 #ticks{font-size:13px;padding:7px 5px}@media(max-width:490px){footer{gap:4px;padding:6px}footer button,#ticks{font-size:11px;padding:6px 3px;gap:4px}} [hidden]{display:none!important}html,body{overflow:hidden;height:100%}main,article,#plane{position:fixed;inset:0;width:100%;height:100%;margin:0;min-height:0;border:0;border-radius:0;display:block}aside{display:contents}header,footer,#editor,#library{position:fixed;z-index:4;border-radius:16px;border:1px solid #dce3ef;box-shadow:0 5px 24px #10264a16,0 1px 3px #10264a0a;background:#fffffff7}header{top:15px;left:16px;right:16px;height:58px;min-height:0;padding:8px 13px;font-size:18px;gap:9px;flex-wrap:nowrap}header>svg{width:33px;height:33px}nav{gap:5px;width:auto;overflow:auto;flex-wrap:nowrap;scrollbar-width:thin}nav>*{white-space:nowrap;flex-shrink:0}nav button,nav .primary{padding:9px 12px;font-size:14px}#editBtn,#lookup{color:#2458df;background:#edf3ff}#editor,#library{left:16px;top:88px;width:min(340px,calc(100vw - 32px));padding:16px;max-height:calc(100dvh - 164px);overflow:auto}#library{z-index:6;top:86px;width:min(390px,calc(100vw - 32px))}#editor h2{cursor:move;touch-action:none;user-select:none}#editor h2:before{content:'⠿';color:#92a0b5}h2{font-size:15px;margin-bottom:13px}h2 button{font-size:16px}#legend{position:static;max-width:none;max-height:31vh;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#legend:not(:empty){margin-top:13px;padding-top:12px;border-top:1px solid #879ab533}.tag{border:none;box-shadow:none;background:transparent;padding:3px 0;font-size:16px}.tag span{flex:1}.tag button.derive{font:600 12px Arial;background:#edf3ff;color:#345ece;padding:7px 9px}.tag button.derive[aria-pressed=true]{background:#315df6;color:white}#dot{position:absolute;width:13px;height:13px;border-radius:50%;border:2px solid white;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 1px 9px #18294266}#tip{max-width:70vw;overflow-wrap:anywhere;z-index:3}.tools{top:90px}footer{bottom:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:8px;gap:6px;flex-wrap:nowrap;overflow:auto}footer>*{white-space:nowrap;flex:none}#count{display:none}#unpin:before{display:none}#paper,#ticks{font-size:13px;padding:7px 6px}#queryForm{display:grid;gap:12px}#query{width:410px}#queryForm input{width:0}#found{max-height:35vh;overflow:auto}#found button{width:100%;margin:5px 0;font:16px Georgia;background:#eaf1ff;color:#204cc2}.dark :is(header,footer,#editor,#library){background:#182232f7;border-color:#344359}.dark :is(#lookup,#editBtn,.tag .derive,#found button){color:#c3d7ff;background:#283e62}.dark .tag{background:transparent}#library h2 button+button{margin-left:6px}
 @media(max-width:1130px){header{font-size:0;gap:0}nav{margin:auto}header>svg{margin-right:6px}nav button,nav .primary{padding-inline:8px}}
 @media(max-width:850px){header{left:7px;right:7px;top:7px;height:53px;padding:5px}header>svg{display:none}nav{width:100%}nav button,nav .primary{font-size:13px;padding:9px}#editor,#library{top:69px;left:8px}#editor{width:min(320px,calc(100vw - 64px));padding:11px}#editor h2{margin-bottom:9px}#legend{max-height:17vh}.tools{top:70px;right:7px}footer{bottom:7px;max-width:calc(100vw - 14px);left:7px;transform:none}#editor form button{padding-inline:10px}}
+
+:root{--rail:68px;--tint:#ffffffbf;--rim:#fff;--wash:#e9f2ff}
+:root.dark{--tint:#152437cc;--rim:#ffffff38;--wash:#101a2c}
+#plane{top:var(--rail);height:auto}
+article,html.dark article{background:radial-gradient(ellipse at 12% 0,#719fff50,transparent 34%),radial-gradient(ellipse at 95% 0,#57dfca40,transparent 35%),var(--wash)}
+header,html.dark header{pointer-events:none;top:0;left:0;right:0;justify-content:space-between;height:var(--rail);padding:8px 14px;border:0;background:transparent;box-shadow:none;gap:8px}
+.island,body #editor,body footer,body .tools,html.dark body :is(#editor,footer,.tools),body dialog,html.dark body dialog{
+background:linear-gradient(145deg,#ffffff23,transparent 56%,#91beff17),var(--tint);border:1px solid var(--rim);border-radius:21px;box-shadow:inset 0 1px 2px #ffffff54,inset 0 -1px 3px #759bdf22,0 6px 20px #142b5215,0 0 0 1px #7493b21a;backdrop-filter:blur(21px) saturate(165%);-webkit-backdrop-filter:blur(21px) saturate(165%)}
+.island{display:flex;align-items:center;gap:6px;padding:5px;height:50px;pointer-events:auto;margin:0;width:auto;font-size:16px}
+.island>svg{width:35px;height:35px;padding:5px;color:white;background:linear-gradient(145deg,#6198ff,#284be1);border-radius:14px;stroke-width:2.4}
+.island strong{white-space:nowrap;margin-right:6px}
+.island button,.island select,#actions button,#cats button{border-radius:15px;justify-content:center;white-space:nowrap}
+.tools{top:14px}
+body #editor{top:calc(var(--rail) + 14px);max-height:calc(100dvh - var(--rail) - 93px);width:min(365px,calc(100vw - 70px));scrollbar-width:thin}
+#editor #library{position:static;width:100%;max-height:none;margin-top:12px;padding:0;box-shadow:none;border:none;background:transparent}
+#editor #library h2{display:none}
+#cats,#actions{display:flex;gap:5px;margin:8px 0}
+#actions button,#cats button{flex:1;font-size:13px;padding:9px 3px;background:#719bff18;color:inherit}
+#cats button[aria-pressed=true],#actions button:hover{background:#345ef5;color:white}
+#choices{grid-template-rows:none}
+#choices button{min-height:46px;padding:4px;font-size:12px}
+#choices small{font-size:14px}
+#choices button[hidden],#editor #library[hidden],#branches[hidden]{display:none!important}
+#editor .tag span{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#editor .tag{width:100%}
+#editor .tag button{flex:none}
+#editor #clear{margin-left:auto;font-size:12px}
+#editor #hide{margin-left:4px}
+@media(max-width:720px){
+:root{--rail:58px}
+header,html.dark header{padding:5px;gap:4px}
+.island{gap:2px;height:44px;padding:3px}
+.island strong,.island>svg{display:none}
+.island button,.island .primary,.island #theme{font-size:12px;padding:7px 5px}
+header nav.island button,header nav.island #save{font-size:0!important;padding:5px;gap:0;width:32px;height:32px}
+nav.island svg{display:block;width:17px;height:17px}
+body #editor{top:calc(var(--rail) + 7px);width:min(340px,calc(100vw - 58px));max-height:calc(100dvh - var(--rail) - 75px)}
+.tools{top:7px}
+#choices svg{display:none}
+}
+nav.island{overflow:visible}
+nav.island button{max-height:36px}
+#editor #legend{max-height:none;overflow:visible}
+#editor .tag span{font-family:Georgia,"Times New Roman",serif}
+@media(max-width:720px){
+nav.island #rangeBtn svg,nav.island #save svg,nav.island #help svg{display:block}
+#editor #keys{gap:3px}
+#editor #cats{gap:3px}
+#editor #cats button{font-size:12px;padding-inline:1px}
+}
+@media(max-width:370px){#editor #cats{flex-wrap:wrap}#editor #cats button{flex:auto}}
 </style></head><body>
-<header><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg>函数画板<nav><button id="editBtn">自定义函数</button><button id="baseBtn">基础函数</button><button id="lookup">坐标查询</button><button id="limitBtn">求极限</button><select id="theme" aria-label="外观主题"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button id="rangeBtn" data-i="range">范围设置</button><button id="help" data-i="help">使用说明</button><button id="save" class="primary" data-i="save">导出图片</button></nav></header>
-<main><aside><section id="library" hidden><h2 data-i="blocks">基础函数<button id="clear">清空画板</button><button id="back">×</button></h2><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>显示其他反解（浅色曲线）</label></section>
-<section id="editor"><h2>自定义函数<button id="hide" title="收起">−</button></h2><form><label>y = <input maxlength="180" aria-label="函数表达式" placeholder="例如 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">绘制</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="legend"></div></section></aside>
+<header><div class="island"><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg><strong>函数画板</strong><button id="editBtn">工作台</button></div><nav class="island"><select id="theme" aria-label="外观主题"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button id="rangeBtn" data-i="range" title="范围设置" aria-label="范围设置">范围设置</button><button id="help" data-i="help" title="使用说明" aria-label="使用说明">使用说明</button><button id="save" class="primary" data-i="save" title="导出图片" aria-label="导出图片">导出图片</button></nav></header>
+<main><aside>
+<section id="editor"><h2>工作台<button id="clear">清空画板</button><button id="hide" title="收起">−</button></h2><form><label>y = <input maxlength="180" aria-label="函数表达式" placeholder="例如 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">绘制</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="actions"><button id="baseBtn">基础函数 ▾</button><button id="limitBtn">求极限</button><button id="lookup">坐标查询</button></div><section id="library" hidden><h2 data-i="blocks">基础函数<button id="back">×</button></h2><div id="cats"></div><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>显示其他反解（浅色曲线）</label></section><div id="legend" aria-live="polite"></div></section></aside>
 <article><div id="plane"><canvas aria-label="函数图像"></canvas><div id="dot" hidden></div><div class="tools"><button title="切换全屏" aria-label="切换全屏" id="fullscreen" data-i="full"></button><button id="plus" title="放大" data-i="plus"></button><button id="minus" title="缩小" data-i="minus"></button><button id="reset" title="恢复初始视图" data-i="reset"></button><button id="grid" class="on" title="显示或隐藏网格" data-i="grid"></button></div><div id="tip" hidden></div></div><footer><select id="paper" aria-label="画布颜色"><option value="sync">画布随主题</option><option value="dark">深色画布</option><option value="light">浅色画布</option></select><button id="unpin" hidden>清除固定点</button><button id="marks" aria-pressed="true">关键交点</button><button id="asym" aria-pressed="true">渐近线</button><button id="values">查看数值</button><select id="ticks" aria-label="坐标轴刻度" title="坐标轴刻度"><option value="auto">自动刻度</option><option value="x">横轴 π</option><option value="y">纵轴 π</option><option value="xy">双轴 π</option><option value="decimal">小数刻度</option></select><span id="count"></span></footer></article></main><dialog id="query"><h2>坐标查询<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><form id="queryForm"><select id="which" aria-label="选择函数"></select><div class="way"><select id="known"><option value="x">已知 x 求 y</option><option value="y">已知 y 求 x</option></select><label><input id="given" required maxlength="60" placeholder="数值或 π/2" aria-label="已知数值" value="0"></label></div><button class="primary">查找坐标</button><small>反查 x 在当前横轴范围内进行，可能有多个解。密集振荡时请放大后再查。</small></form><div id="found"></div></dialog>
 
-<dialog id="guide"><h2>使用说明<button onclick="this.closest('dialog').close()">关闭 ×</button></h2>拖动自定义函数的标题栏可移动浮窗。每条函数右侧的「求导」可显示或隐藏一阶导数虚线。指向曲线查看坐标，双击固定点并向两轴作垂线，再双击可取消。坐标查询支持反查当前横轴内的多个解。底栏可独立设置画布颜色。点击基础函数即可绘制，再点一次隐藏。可以同时选中多条曲线。<p>输入以 x 为变量的表达式，按回车或点击「绘制」。例如 x^2 - 2x + 1、2sin(x)、1/(x-1)。乘法可以用 *，乘方用 ^。</p><p>支持 sin、cos、tan、cot、sec、csc、asin、acos、atan 和 arccot（弧度制）。余切也可写作 ctg，余割也可写作 cosec，反余切主值在 (0, π) 内。还支持 sqrt、abs、exp、ln、log（常用对数）、π 和 e。函数参数请加括号。</p>移动指针或轻触曲线可查看坐标。用十字定位按钮回到原点。若曲线超出画面，可缩小视图。<p>画板下方可切换刻度。自动模式下，三角函数横轴和反三角函数纵轴用 π 标注。常见的 π 分数会显示在交点和渐近线上。拖动平移，滚轮或双指缩放。深色点标注曲线交点和坐标轴截距，粉色虚线表示渐近线。点按「查看数值」可查看当前视野的结果。采用数值估算，复杂函数可能漏标或误判。</p><p>在「范围设置」中调整坐标轴或各条函数的 x 区间。反三角函数使用弧度制，支持 arcsin(x)、arccos(x)、arctan(x)，也可写成 asin、acos、atan。前两者的输入范围是 [−1, 1]。</p><p>勾选显示其他反解时，反三角预设额外绘制 x = sin(y)、x = cos(y) 或 x = tan(y) 的其他分支。交点、渐近线和求极限只分析主值。求极限时可输入新公式，也可选用画板上的函数。</p></dialog><dialog id="limitDialog"><h2>求极限<button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></h2>
+<dialog id="guide"><h2>使用说明<button onclick="this.closest('dialog').close()">关闭 ×</button></h2>点击工作台中的「基础函数」按分类选用函数。拖动工作台的标题栏可移动浮窗。每条函数右侧的「求导」可显示或隐藏一阶导数虚线和表达式。指向曲线查看坐标，双击固定点并向两轴作垂线，再双击可取消。坐标查询支持反查当前横轴内的多个解。底栏可独立设置画布颜色。点击基础函数即可绘制，再点一次隐藏。可以同时选中多条曲线。<p>输入以 x 为变量的表达式，按回车或点击「绘制」。例如 x^2 - 2x + 1、2sin(x)、1/(x-1)。乘法可以用 *，乘方用 ^。</p><p>支持 sin、cos、tan、cot、sec、csc、asin、acos、atan 和 arccot（弧度制）。余切也可写作 ctg，余割也可写作 cosec，反余切主值在 (0, π) 内。还支持 sqrt、abs、exp、ln、log（常用对数）、π 和 e。函数参数请加括号。</p>移动指针或轻触曲线可查看坐标。用十字定位按钮回到原点。若曲线超出画面，可缩小视图。<p>画板下方可切换刻度。自动模式下，三角函数横轴和反三角函数纵轴用 π 标注。常见的 π 分数会显示在交点和渐近线上。拖动平移，滚轮或双指缩放。深色点标注曲线交点和坐标轴截距，粉色虚线表示渐近线。点按「查看数值」可查看当前视野的结果。采用数值估算，复杂函数可能漏标或误判。</p><p>在「范围设置」中调整坐标轴或各条函数的 x 区间。反三角函数使用弧度制，支持 arcsin(x)、arccos(x)、arctan(x)，也可写成 asin、acos、atan。前两者的输入范围是 [−1, 1]。</p><p>勾选显示其他反解时，反三角预设额外绘制 x = sin(y)、x = cos(y) 或 x = tan(y) 的其他分支。交点、渐近线和求极限只分析主值。求极限时可输入新公式，也可选用画板上的函数。</p></dialog><dialog id="limitDialog"><h2>求极限<button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></h2>
 <form id="limitForm">
 <select id="pick" aria-label="从画板选择函数"></select>
 <label>f(x) = <input id="expression" maxlength="180" required value="sin(x)/x" aria-label="极限表达式"></label>
@@ -169,13 +220,25 @@ $('#ranges').close();update()
 function update(){syncList();
 $('#legend').replaceChildren()
 for(const [k,v] of active){
-let tag=document.createElement('div');tag.className='tag';tag.innerHTML='<i></i><span></span><button title="移除函数">×</button>';tag.firstChild.style.background=v.color;tag.children[1].textContent='y = '+v.label+(isFinite(v.lo)||isFinite(v.hi)?'   '+(isFinite(v.lo)?'['+short(v.lo):'(−∞')+', '+(isFinite(v.hi)?short(v.hi)+']':'∞)'):'');tag.title=k;tag.lastChild.onclick=()=>{active.delete(k);update()};if(!v.parent){let d=document.createElement('button');d.className='derive';d.textContent=active.has('D:'+k)?'隐藏导数':'求导';d.setAttribute('aria-pressed',active.has('D:'+k));d.onclick=()=>toggleD(k);tag.insertBefore(d,tag.lastChild)}$('#legend').append(tag)}
+let tag=document.createElement('div');tag.className='tag';tag.innerHTML='<i></i><span></span><button title="移除函数">×</button>';tag.firstChild.style.background=v.color;tag.children[1].textContent=(v.parent?'('+active.get(v.parent).label+')′ = ':'y = ')+v.label+(isFinite(v.lo)||isFinite(v.hi)?'   '+(isFinite(v.lo)?'['+short(v.lo):'(−∞')+', '+(isFinite(v.hi)?short(v.hi)+']':'∞)'):'');tag.title=k;tag.lastChild.onclick=()=>{active.delete(k);update()};if(!v.parent){let d=document.createElement('button');d.className='derive';d.textContent=active.has('D:'+k)?'隐藏导数':'求导';d.setAttribute('aria-pressed',active.has('D:'+k));d.onclick=()=>toggleD(k);tag.insertBefore(d,tag.lastChild)}$('#legend').append(tag)}
 for(let b of $('#choices').children)b.setAttribute('aria-pressed',active.has(b.value))
 $('#count').textContent='已绘制 '+active.size+' 个函数';draw()}
 for(let [name,k,label,color,path] of presets){
 let b=document.createElement('button');b.value=k;b.style.setProperty('--color',color)
+let group=/^a(sin|cos|tan|cot)/.test(k)?'反三角':/^(sin|cos|tan|cot|sec|csc)/.test(k)?'三角':/^(ln|2\^)/.test(k)?'指数对数':'初等';b.group=group
 b.innerHTML='<svg viewBox="0 0 48 40"><path stroke="#cbd3df" stroke-width="1" d="M24 1v38M1 20h46"/><path d="'+path+'"/></svg><span>'+name+'<small>'+label+'</small></span>'
 b.onclick=()=>{if(active.has(k))active.delete(k);else add(k,color,label);update()};$('#choices').append(b)}
+function filterGroup(g){
+for(let b of $('#choices').children)b.hidden=b.group!==g
+for(let b of $('#cats').children)b.setAttribute('aria-pressed',b.textContent===g)
+$('#branches').hidden=g!=='反三角'
+}
+for(let g of ['初等','三角','反三角','指数对数']){
+let b=document.createElement('button');b.textContent=g;b.onclick=()=>filterGroup(g);$('#cats').append(b)}
+filterGroup('初等')
+for(let k of ['sin(x)/x','exp(-x^2)','1/(x-1)']){
+let b=document.createElement('button');b.textContent=k;b.onclick=()=>{input.value=k;input.focus();input.select()};$('#choices').append(b);b.group='示例';b.hidden=true}
+{let b=document.createElement('button');b.textContent='示例';b.onclick=()=>filterGroup('示例');$('#cats').append(b)}
 for(let [label,v] of Object.entries({'x²':'x^2','xⁿ':'^','√':'sqrt()','π':'π','sin':'sin()','cos':'cos()','( )':'()'})){
 let b=document.createElement('button');b.textContent=label;b.onclick=()=>{input.setRangeText(v,input.selectionStart,input.selectionEnd,'end');input.focus();if(v.endsWith(')'))input.setSelectionRange(input.selectionEnd-1,input.selectionEnd-1)};$('#keys').append(b)}
 $('form').onsubmit=e=>{e.preventDefault();let k=input.value.trim().replace(/^(y|f\(x\))\s*=\s*/i,'')
@@ -305,8 +368,8 @@ if(boxes.some(([l,t,r,b])=>x<r+4&&x+width>l-4&&y<b+4&&y+26>t-4)||showPoints&&nod
 boxes.push([x,y,x+width,y+26])
 c.fillStyle=color;c.beginPath();c.roundRect(x,y,width,26,7);c.fill();c.fillStyle='white';c.fillText(text,x+9,y+14);break}}
 if(!front){
-boxes=[[w-64,0,w,260],[0,0,w,76],[0,h-66,w,h]]
-if(!ed.hidden)boxes.push([ed.offsetLeft,ed.offsetTop,ed.offsetLeft+ed.offsetWidth,ed.offsetTop+ed.offsetHeight])
+boxes=[[w-64,0,w,260],[0,h-66,w,h]]
+if(!ed.hidden)boxes.push([ed.offsetLeft,ed.offsetTop-$("#plane").offsetTop,ed.offsetLeft+ed.offsetWidth,ed.offsetTop-$("#plane").offsetTop+ed.offsetHeight])
 if(showLines){c.setLineDash([8,6]);c.lineWidth=2.2;c.strokeStyle=dark?'#ff73b5':plum
 for(let g of guides){c.beginPath();if(g.x!=null){let u=X+s*g.x;c.moveTo(u,0);c.lineTo(u,h)}else{c.moveTo(0,g.v1);c.lineTo(w,g.v2)}c.stroke()}}}
 else{
@@ -507,6 +570,7 @@ let side=mode==='left'||mode==='minus'?-1:1
 return ({left:'左极限',right:'右极限',plus:'x → +∞ 时的极限',minus:'x → −∞ 时的极限'})[mode]+'  '+showValue(estimate(f,a,side,mode==='plus'||mode==='minus'))}
 let l=estimate(f,a,-1,false),r=estimate(f,a,1,false)
 let msg=l==='osc'||r==='osc'?'振荡，双侧极限不存在':typeof l!=='number'||typeof r!=='number'?'双侧极限无法确定':l===r?'双侧极限  '+showValue(l):isFinite(l)&&isFinite(r)&&Math.abs(l-r)<1e-6*Math.max(1,Math.abs(l),Math.abs(r))?'双侧极限  '+showValue((l+r)/2):'左右极限不同，双侧极限不存在'
+if(msg.startsWith('双侧极限  '))return msg
 return msg+'\n左极限  '+showValue(l)+'\n右极限  '+showValue(r)}
 $('#limitForm').onsubmit=e=>{e.preventDefault()
 try{const a=target.disabled?0:readBound(target),f=parse(formula.value.trim())
@@ -585,12 +649,67 @@ case 'log':d=1/(a*Math.LN10);break
 case 'sqrt':d=.5/value;break
 case 'exp':d=value;break}
 return [value,d*u]}
+function derivativeText(tree){
+const zero=['0'],one=['1'],two=['2'],sq=t=>op('^',t,two)
+function op(k,a,b){
+let x=Number(a[0]),y=Number(b?.[0])
+if(!b)return k==='-'?(x===0?zero:a[0]==='-'&&!a[2]?a[1]:[k,a]):[k,a]
+if(k==='+'||k==='-'){
+if(y===0)return a
+if(x===0)return k==='+'?b:op('-',b)
+if(b[0]==='-'&&!b[2])return op(k==='+'?'-':'+',a,b[1])
+if(Number.isSafeInteger(x)&&Number.isSafeInteger(y)&&Math.abs(x)+Math.abs(y)<1e14)return [String(k==='+'?x+y:x-y)]}
+if(k==='*'){
+if(x===0||y===0)return zero
+if(x===1)return b
+if(y===1)return a
+if(a[0]==='-'&&!a[2])return op('-',op('*',a[1],b))
+if(b[0]==='-'&&!b[2])return op('-',op('*',a,b[1]))}
+if(k==='/'&&(x===0||y===1))return a
+if(k==='^'){if(y===1)return a;if(y===0)return one}
+return [k,a,b]}
+const mul=(a,b)=>op('*',a,b),div=(a,b)=>op('/',a,b),neg=a=>op('-',a)
+function d(t){
+let [k,a,b]=t
+if(!a)return k==='x'?one:zero
+let u=d(a),v=b?d(b):zero
+if(!b&&(k==='+'||k==='-'))return k==='+'?u:neg(u)
+if(k==='+'||k==='-')return op(k,u,v)
+if(k==='*')return op('+',mul(u,b),mul(a,v))
+if(k==='/')return v===zero?div(u,b):div(op('-',mul(u,b),mul(a,v)),sq(b))
+if(k==='^'){
+if(v===zero)return mul(mul(b,op('^',a,op('-',b,one))),u)
+let log=a[0]==='e'?one:['ln',a]
+return mul(t,op('+',mul(v,log),div(mul(b,u),a)))}
+let f=name=>[name,a]
+switch(k){
+case 'sin':return mul(u,f('cos'))
+case 'cos':return neg(mul(u,f('sin')))
+case 'tan':return mul(u,sq(f('sec')))
+case 'cot':return neg(mul(u,sq(f('csc'))))
+case 'sec':return mul(u,mul(f('sec'),f('tan')))
+case 'csc':return neg(mul(u,mul(f('csc'),f('cot'))))
+case 'asin':case 'acos':return div(k==='acos'?neg(u):u,['sqrt',op('-',one,sq(a))])
+case 'atan':case 'acot':return div(k==='acot'?neg(u):u,op('+',one,sq(a)))
+case 'sqrt':return div(u,mul(two,t))
+case 'exp':return mul(u,t)
+case 'ln':return div(u,a)
+case 'log':return div(u,mul(a,['ln',['10']]))
+case 'abs':return div(mul(u,a),t)
+}}
+function print([k,a,b],min=0){
+if(!a)return k==='pi'?'π':Number(k)<0&&min>=4?'('+k+')':k
+if(!b&&k!=='-'&&k!=='+')return k+'('+print(a)+')'
+let p=!b?3:k==='^'?4:k==='*'||k==='/'?2:1
+let s=!b?k+print(a,3):print(a,p+(k==='^'?1:0))+(k==='^'?k:' '+k+' ')+print(b,p+1)
+return p<min?'('+s+')':s}
+return print(d(tree))}
 function toggleD(key){
 let it=active.get(key),id='D:'+key
 if(active.has(id))active.delete(id)
 else{
 let base=Object.assign(x=>{let [y,d]=differentiate(it.base.tree,x);return Number.isFinite(y)&&Number.isFinite(it.f(x))?d:NaN},{candidates:it.base.candidates})
-let v={base,parent:key,color:['#e34887','#00a6a6','#9654db','#eb7915'][seq++%4],label:'d/dx ('+it.label+')'}
+let v={base,parent:key,color:['#e34887','#00a6a6','#9654db','#eb7915'][seq++%4],label:derivativeText(it.base.tree)}
 restrict(v,it.lo,it.hi);active.set(id,v)}
 update()}
 function syncList(){
@@ -623,7 +742,7 @@ answers=roots(x=>it.f(x)-value,L,R).filter(x=>Math.abs(it.f(x)-value)<1e-7).sort
 out.textContent=answers.length?'找到 '+answers.length+' 个点，点击定位并固定':'当前横轴范围内未找到孤立解。'
 for(let p of answers){
 let b=document.createElement('button');b.type='button';b.textContent=coord(p,8)
-b.onclick=()=>{$('#query').close();if(Math.abs(p.x-cx)*s>w*.43||Math.abs(p.y-cy)*sy>h*.4){cx=p.x;cy=p.y}if(!ed.hidden&&w/2+(p.x-cx)*s<ed.offsetLeft+ed.offsetWidth+40&&h/2+(cy-p.y)*sy<ed.offsetTop+ed.offsetHeight+40)ed.hidden=true;pinPoint({...p,it,key},false)}
+b.onclick=()=>{$('#query').close();if(Math.abs(p.x-cx)*s>w*.43||Math.abs(p.y-cy)*sy>h*.4){cx=p.x;cy=p.y}if(!ed.hidden&&w/2+(p.x-cx)*s<ed.offsetLeft+ed.offsetWidth+40&&h/2+(cy-p.y)*sy<ed.offsetTop-$("#plane").offsetTop+ed.offsetHeight+40)ed.hidden=true;pinPoint({...p,it,key},false)}
 out.append(b)}
 }catch(err){out.textContent=err.message}}
 function pinPoint(p,toggle=true){
@@ -675,14 +794,14 @@ canvas.onpointerup=canvas.onpointercancel=e=>points.delete(e.pointerId)
 canvas.onpointerleave=e=>{if(e.pointerType=='mouse'){tip.hidden=true;$('#dot').hidden=true}}
 $('#save').onclick=()=>{let a=document.createElement('a');a.download='函数图像.png';a.href=canvas.toDataURL();a.click()}
 const ed=$('#editor'),panel=$('#library'),handle=$('#editor h2')
-$('#baseBtn').onclick=()=>panel.hidden=!panel.hidden
+$('#baseBtn').onclick=()=>{panel.hidden=!panel.hidden;draw()}
 $('#editBtn').onclick=()=>{ed.hidden=!ed.hidden;panel.hidden=true;draw()}
 $('#hide').onclick=()=>{ed.hidden=true;draw()}
 $('#back').onclick=()=>panel.hidden=true
-$('#choices').addEventListener('click',()=>{panel.hidden=true;ed.hidden=false})
+$('#choices').addEventListener('click',()=>{panel.hidden=true;ed.hidden=false;draw()})
 let drag
 handle.onpointerdown=e=>{if(e.target.closest('button'))return;handle.setPointerCapture(e.pointerId);drag=[e.clientX-ed.offsetLeft,e.clientY-ed.offsetTop]}
-handle.onpointermove=e=>{if(drag){ed.style.left=clamp(e.clientX-drag[0],0,innerWidth-ed.offsetWidth)+'px';ed.style.top=clamp(e.clientY-drag[1],0,innerHeight-ed.offsetHeight)+'px'}}
+handle.onpointermove=e=>{if(drag){ed.style.left=clamp(e.clientX-drag[0],0,innerWidth-ed.offsetWidth)+'px';ed.style.top=clamp(e.clientY-drag[1],$("#plane").offsetTop,innerHeight-ed.offsetHeight)+'px'}}
 handle.onlostpointercapture=()=>{drag=null;draw()}
 window.addEventListener('resize',()=>{ed.style.left='';ed.style.top=''})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.hidden=true})
