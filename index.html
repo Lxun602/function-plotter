@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>��������</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>函数画板</title><style>
 *{box-sizing:border-box}body{margin:0;color:#19243a;background:#f5f7fb;font:14px Arial,"Microsoft YaHei",sans-serif}header,nav,button,h2,footer,label,.tag,form{display:flex;align-items:center}header{height:72px;padding:0 3%;background:white;border-bottom:1px solid #e3e8f0;gap:12px;font-size:21px;font-weight:bold}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}header>svg{width:38px;height:38px;background:#315df6;color:white;border-radius:11px;padding:5px;stroke-width:2.2}
 nav{margin-left:auto;gap:15px}button{font:500 14px Arial,"Microsoft YaHei",sans-serif;cursor:pointer;color:#445168;border:1px solid transparent;background:white;border-radius:9px;padding:10px 13px;justify-content:center;gap:8px}button:hover{background:#f0f4fa;color:#274ed0}.primary{background:#315df6;color:white;padding:11px 18px}.primary:hover{background:#2449cc;color:white}
 main{display:grid;grid-template-columns:clamp(338px,28vw,406px) 1fr;gap:22px;margin:24px 3%;height:calc(100dvh - 120px);min-height:635px}section,article,dialog{border:1px solid #e0e6ef;border-radius:16px;background:white;box-shadow:0 2px 5px #1c345005}aside{display:flex;flex-direction:column;gap:18px}section{padding:21px}h2{font-size:17px;margin:0 0 17px;gap:9px}h2 svg{color:#315df6}h2 button{margin-left:auto;font-size:13px;padding:3px;color:#718098}
 #library{flex:1;display:flex;flex-direction:column}#choices{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:10px;flex:1}
 #choices button{border-color:#e1e6ef;position:relative;justify-content:start;text-align:left;padding:9px 6%;gap:9px;border-radius:10px;min-height:60px;color:#202b41}
 #choices svg{width:33%;height:40px;stroke:var(--color);stroke-width:2.4}#choices small{display:block;margin-top:4px;font:italic 16px Georgia;color:#68758a}#choices [aria-pressed=true]{border-color:var(--color);background:color-mix(in srgb,var(--color) 6%,white)}
-#choices [aria-pressed=true]:after{content:'?';background:var(--color);color:white;border-radius:50%;position:absolute;top:5px;right:5px;font:bold 10px/14px Arial;text-align:center;width:14px}
+#choices [aria-pressed=true]:after{content:'✓';background:var(--color);color:white;border-radius:50%;position:absolute;top:5px;right:5px;font:bold 10px/14px Arial;text-align:center;width:14px}
 form{gap:9px}label{border:1px solid #d7deea;border-radius:9px;padding:0 12px;flex:1;min-width:0;height:44px;font:italic 20px Georgia}label:focus-within{border-color:#315df6}input{font:16px Georgia;min-width:0;flex:1;outline:none;border:0;margin-left:8px}input::placeholder{font:13px Arial;color:#94a0b4}#keys{display:flex;gap:6px;margin-top:12px}#keys button{flex:1;background:#f3f6fa;padding:6px 1px;font:16px Georgia;border-radius:6px}#keys button:hover{background:#e4ebff}#error{color:#bd3043;margin-top:9px}#error:empty{display:none}
 article{position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column}#plane{position:relative;flex:1;overflow:hidden}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}#legend{position:absolute;left:17px;top:17px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 90px);max-height:32%;overflow:auto}
 .tag,.tools{border-radius:10px;background:white;box-shadow:0 2px 8px #2436560c;border:1px solid #dfe5ef}.tag{padding:2px 3px 2px 12px;gap:8px;font:italic 17px Georgia;max-width:100%}.tag span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tag i{width:19px;height:3px;border-radius:5px;flex-shrink:0}.tag button{color:#79869b;font-size:18px;padding:3px 6px}.tools{position:absolute;right:17px;top:17px;overflow:hidden}.tools button{width:40px;height:41px;border-radius:0;padding:0}.tools button+button{border-top:1px solid #e6eaf1}button.on{color:#315df6;background:#eef3ff}footer{gap:9px;padding:15px 19px;border-top:1px solid #e6eaf1;font-size:13px;color:#738198}footer span{margin-left:auto}dialog{max-width:min(450px,94vw);line-height:1.9;color:inherit;padding:24px}dialog::backdrop{background:#17233b50}#tip{position:absolute;pointer-events:none;background:#1d2a43;color:white;padding:7px 10px;border-radius:7px}
@@ -22,30 +22,30 @@ footer{padding:10px 14px;gap:8px;flex-wrap:wrap}footer button{border:1px solid #
 @media(max-width:555px){nav{width:100%;justify-content:space-between;gap:2px}header{row-gap:7px}nav button,#theme,nav .primary{padding:7px 5px;font-size:12px}#rangeBtn svg{display:none}#limitDialog{padding:17px}}#choices button{min-height:46px;padding-block:3px}#choices{gap:6px}#choices small{font-size:14px}#choices button span{white-space:nowrap}
 @media(min-width:821px){main{min-height:760px}}
 @media(min-width:821px) and (max-height:865px){main{min-height:630px}aside{min-height:0;overflow:auto;gap:12px}#library{flex:none}section{padding:13px}#choices button{min-height:43px}#choices{gap:5px}h2{margin-bottom:10px}}
-#ticks{font-size:13px;padding:7px 5px}@media(max-width:490px){footer{gap:4px;padding:6px}footer button,#ticks{font-size:11px;padding:6px 3px;gap:4px}} [hidden]{display:none!important}html,body{overflow:hidden;height:100%}main,article,#plane{position:fixed;inset:0;width:100%;height:100%;margin:0;min-height:0;border:0;border-radius:0;display:block}aside{display:contents}header,footer,#editor,#library{position:fixed;z-index:4;border-radius:16px;border:1px solid #dce3ef;box-shadow:0 5px 24px #10264a16,0 1px 3px #10264a0a;background:#fffffff7}header{top:15px;left:16px;right:16px;height:58px;min-height:0;padding:8px 13px;font-size:18px;gap:9px;flex-wrap:nowrap}header>svg{width:33px;height:33px}nav{gap:5px;width:auto;overflow:auto;flex-wrap:nowrap;scrollbar-width:thin}nav>*{white-space:nowrap;flex-shrink:0}nav button,nav .primary{padding:9px 12px;font-size:14px}#editBtn,#lookup{color:#2458df;background:#edf3ff}#editor,#library{left:16px;top:88px;width:min(340px,calc(100vw - 32px));padding:16px;max-height:calc(100dvh - 164px);overflow:auto}#library{z-index:6;top:86px;width:min(390px,calc(100vw - 32px))}#editor h2{cursor:move;touch-action:none;user-select:none}#editor h2:before{content:'?';color:#92a0b5}h2{font-size:15px;margin-bottom:13px}h2 button{font-size:16px}#legend{position:static;max-width:none;max-height:31vh;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#legend:not(:empty){margin-top:13px;padding-top:12px;border-top:1px solid #879ab533}.tag{border:none;box-shadow:none;background:transparent;padding:3px 0;font-size:16px}.tag span{flex:1}.tag button.derive{font:600 12px Arial;background:#edf3ff;color:#345ece;padding:7px 9px}.tag button.derive[aria-pressed=true]{background:#315df6;color:white}#dot{position:absolute;width:13px;height:13px;border-radius:50%;border:2px solid white;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 1px 9px #18294266}#tip{max-width:70vw;overflow-wrap:anywhere;z-index:3}.tools{top:90px}footer{bottom:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:8px;gap:6px;flex-wrap:nowrap;overflow:auto}footer>*{white-space:nowrap;flex:none}#count{display:none}#unpin:before{display:none}#paper,#ticks{font-size:13px;padding:7px 6px}#queryForm{display:grid;gap:12px}#query{width:410px}#queryForm input{width:0}#found{max-height:35vh;overflow:auto}#found button{width:100%;margin:5px 0;font:16px Georgia;background:#eaf1ff;color:#204cc2}.dark :is(header,footer,#editor,#library){background:#182232f7;border-color:#344359}.dark :is(#lookup,#editBtn,.tag .derive,#found button){color:#c3d7ff;background:#283e62}.dark .tag{background:transparent}#library h2 button+button{margin-left:6px}
+#ticks{font-size:13px;padding:7px 5px}@media(max-width:490px){footer{gap:4px;padding:6px}footer button,#ticks{font-size:11px;padding:6px 3px;gap:4px}} [hidden]{display:none!important}html,body{overflow:hidden;height:100%}main,article,#plane{position:fixed;inset:0;width:100%;height:100%;margin:0;min-height:0;border:0;border-radius:0;display:block}aside{display:contents}header,footer,#editor,#library{position:fixed;z-index:4;border-radius:16px;border:1px solid #dce3ef;box-shadow:0 5px 24px #10264a16,0 1px 3px #10264a0a;background:#fffffff7}header{top:15px;left:16px;right:16px;height:58px;min-height:0;padding:8px 13px;font-size:18px;gap:9px;flex-wrap:nowrap}header>svg{width:33px;height:33px}nav{gap:5px;width:auto;overflow:auto;flex-wrap:nowrap;scrollbar-width:thin}nav>*{white-space:nowrap;flex-shrink:0}nav button,nav .primary{padding:9px 12px;font-size:14px}#editBtn,#lookup{color:#2458df;background:#edf3ff}#editor,#library{left:16px;top:88px;width:min(340px,calc(100vw - 32px));padding:16px;max-height:calc(100dvh - 164px);overflow:auto}#library{z-index:6;top:86px;width:min(390px,calc(100vw - 32px))}#editor h2{cursor:move;touch-action:none;user-select:none}#editor h2:before{content:'⠿';color:#92a0b5}h2{font-size:15px;margin-bottom:13px}h2 button{font-size:16px}#legend{position:static;max-width:none;max-height:31vh;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#legend:not(:empty){margin-top:13px;padding-top:12px;border-top:1px solid #879ab533}.tag{border:none;box-shadow:none;background:transparent;padding:3px 0;font-size:16px}.tag span{flex:1}.tag button.derive{font:600 12px Arial;background:#edf3ff;color:#345ece;padding:7px 9px}.tag button.derive[aria-pressed=true]{background:#315df6;color:white}#dot{position:absolute;width:13px;height:13px;border-radius:50%;border:2px solid white;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 1px 9px #18294266}#tip{max-width:70vw;overflow-wrap:anywhere;z-index:3}.tools{top:90px}footer{bottom:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:8px;gap:6px;flex-wrap:nowrap;overflow:auto}footer>*{white-space:nowrap;flex:none}#count{display:none}#unpin:before{display:none}#paper,#ticks{font-size:13px;padding:7px 6px}#queryForm{display:grid;gap:12px}#query{width:410px}#queryForm input{width:0}#found{max-height:35vh;overflow:auto}#found button{width:100%;margin:5px 0;font:16px Georgia;background:#eaf1ff;color:#204cc2}.dark :is(header,footer,#editor,#library){background:#182232f7;border-color:#344359}.dark :is(#lookup,#editBtn,.tag .derive,#found button){color:#c3d7ff;background:#283e62}.dark .tag{background:transparent}#library h2 button+button{margin-left:6px}
 @media(max-width:1130px){header{font-size:0;gap:0}nav{margin:auto}header>svg{margin-right:6px}nav button,nav .primary{padding-inline:8px}}
 @media(max-width:850px){header{left:7px;right:7px;top:7px;height:53px;padding:5px}header>svg{display:none}nav{width:100%}nav button,nav .primary{font-size:13px;padding:9px}#editor,#library{top:69px;left:8px}#editor{width:min(320px,calc(100vw - 64px));padding:11px}#editor h2{margin-bottom:9px}#legend{max-height:17vh}.tools{top:70px;right:7px}footer{bottom:7px;max-width:calc(100vw - 14px);left:7px;transform:none}#editor form button{padding-inline:10px}}
 </style></head><body>
-<header><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg>��������<nav><button id="editBtn">�Զ��庯��</button><button id="baseBtn">��������</button><button id="lookup">�����ѯ</button><button id="limitBtn">����</button><select id="theme" aria-label="�������"><option value="auto">����ϵͳ</option><option value="light">ǳɫģʽ</option><option value="dark">��ɫģʽ</option></select><button id="rangeBtn" data-i="range">��Χ����</button><button id="help" data-i="help">ʹ��˵��</button><button id="save" class="primary" data-i="save">����ͼƬ</button></nav></header>
-<main><aside><section id="library" hidden><h2 data-i="blocks">��������<button id="clear">��ջ���</button><button id="back">��</button></h2><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>��ʾ�������⣨ǳɫ���ߣ�</label></section>
-<section id="editor"><h2>�Զ��庯��<button id="hide" title="����">?</button></h2><form><label>y = <input maxlength="180" aria-label="��������ʽ" placeholder="���� 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">����</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="legend"></div></section></aside>
-<article><div id="plane"><canvas aria-label="����ͼ��"></canvas><div id="dot" hidden></div><div class="tools"><button title="�л�ȫ��" aria-label="�л�ȫ��" id="fullscreen" data-i="full"></button><button id="plus" title="�Ŵ�" data-i="plus"></button><button id="minus" title="��С" data-i="minus"></button><button id="reset" title="�ָ���ʼ��ͼ" data-i="reset"></button><button id="grid" class="on" title="��ʾ����������" data-i="grid"></button></div><div id="tip" hidden></div></div><footer><select id="paper" aria-label="������ɫ"><option value="sync">����������</option><option value="dark">��ɫ����</option><option value="light">ǳɫ����</option></select><button id="unpin" hidden>����̶���</button><button id="marks" aria-pressed="true">�ؼ�����</button><button id="asym" aria-pressed="true">������</button><button id="values">�鿴��ֵ</button><select id="ticks" aria-label="������̶�" title="������̶�"><option value="auto">�Զ��̶�</option><option value="x">���� ��</option><option value="y">���� ��</option><option value="xy">˫�� ��</option><option value="decimal">С���̶�</option></select><span id="count"></span></footer></article></main><dialog id="query"><h2>�����ѯ<button onclick="this.closest('dialog').close()">�ر� ��</button></h2><form id="queryForm"><select id="which" aria-label="ѡ����"></select><div class="way"><select id="known"><option value="x">��֪ x �� y</option><option value="y">��֪ y �� x</option></select><label><input id="given" required maxlength="60" placeholder="��ֵ�� ��/2" aria-label="��֪��ֵ" value="0"></label></div><button class="primary">��������</button><small>���� x �ڵ�ǰ���᷶Χ�ڽ��У������ж���⡣�ܼ���ʱ��Ŵ���ٲ顣</small></form><div id="found"></div></dialog>
+<header><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg>函数画板<nav><button id="editBtn">自定义函数</button><button id="baseBtn">基础函数</button><button id="lookup">坐标查询</button><button id="limitBtn">求极限</button><select id="theme" aria-label="外观主题"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button id="rangeBtn" data-i="range">范围设置</button><button id="help" data-i="help">使用说明</button><button id="save" class="primary" data-i="save">导出图片</button></nav></header>
+<main><aside><section id="library" hidden><h2 data-i="blocks">基础函数<button id="clear">清空画板</button><button id="back">×</button></h2><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>显示其他反解（浅色曲线）</label></section>
+<section id="editor"><h2>自定义函数<button id="hide" title="收起">−</button></h2><form><label>y = <input maxlength="180" aria-label="函数表达式" placeholder="例如 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">绘制</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="legend"></div></section></aside>
+<article><div id="plane"><canvas aria-label="函数图像"></canvas><div id="dot" hidden></div><div class="tools"><button title="切换全屏" aria-label="切换全屏" id="fullscreen" data-i="full"></button><button id="plus" title="放大" data-i="plus"></button><button id="minus" title="缩小" data-i="minus"></button><button id="reset" title="恢复初始视图" data-i="reset"></button><button id="grid" class="on" title="显示或隐藏网格" data-i="grid"></button></div><div id="tip" hidden></div></div><footer><select id="paper" aria-label="画布颜色"><option value="sync">画布随主题</option><option value="dark">深色画布</option><option value="light">浅色画布</option></select><button id="unpin" hidden>清除固定点</button><button id="marks" aria-pressed="true">关键交点</button><button id="asym" aria-pressed="true">渐近线</button><button id="values">查看数值</button><select id="ticks" aria-label="坐标轴刻度" title="坐标轴刻度"><option value="auto">自动刻度</option><option value="x">横轴 π</option><option value="y">纵轴 π</option><option value="xy">双轴 π</option><option value="decimal">小数刻度</option></select><span id="count"></span></footer></article></main><dialog id="query"><h2>坐标查询<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><form id="queryForm"><select id="which" aria-label="选择函数"></select><div class="way"><select id="known"><option value="x">已知 x 求 y</option><option value="y">已知 y 求 x</option></select><label><input id="given" required maxlength="60" placeholder="数值或 π/2" aria-label="已知数值" value="0"></label></div><button class="primary">查找坐标</button><small>反查 x 在当前横轴范围内进行，可能有多个解。密集振荡时请放大后再查。</small></form><div id="found"></div></dialog>
 
-<dialog id="guide"><h2>ʹ��˵��<button onclick="this.closest('dialog').close()">�ر� ��</button></h2>�϶��Զ��庯���ı��������ƶ�������ÿ�������Ҳ�ġ��󵼡�����ʾ������һ�׵������ߡ�ָ�����߲鿴���꣬˫���̶��㲢�����������ߣ���˫����ȡ���������ѯ֧�ַ��鵱ǰ�����ڵĶ���⡣�����ɶ������û�����ɫ����������������ɻ��ƣ��ٵ�һ�����ء�����ͬʱѡ�ж������ߡ�<p>������ x Ϊ�����ı���ʽ�����س����������ơ������� x^2 - 2x + 1��2sin(x)��1/(x-1)���˷������� *���˷��� ^��</p><p>֧�� sin��cos��tan��cot��sec��csc��asin��acos��atan �� arccot�������ƣ�������Ҳ��д�� ctg�����Ҳ��д�� cosec����������ֵ�� (0, ��) �ڡ���֧�� sqrt��abs��exp��ln��log�����ö��������� �� e����������������š�</p>�ƶ�ָ����ᴥ���߿ɲ鿴���ꡣ��ʮ�ֶ�λ��ť�ص�ԭ�㡣�����߳������棬����С��ͼ��<p>�����·����л��̶ȡ��Զ�ģʽ�£����Ǻ�������ͷ����Ǻ��������� �� ��ע�������� �� ��������ʾ�ڽ���ͽ������ϡ��϶�ƽ�ƣ����ֻ�˫ָ���š���ɫ���ע���߽����������ؾ࣬��ɫ���߱�ʾ�����ߡ��㰴���鿴��ֵ���ɲ鿴��ǰ��Ұ�Ľ����������ֵ���㣬���Ӻ�������©������С�</p><p>�ڡ���Χ���á��е������������������� x ���䡣�����Ǻ���ʹ�û����ƣ�֧�� arcsin(x)��arccos(x)��arctan(x)��Ҳ��д�� asin��acos��atan��ǰ���ߵ����뷶Χ�� [?1, 1]��</p><p>��ѡ��ʾ��������ʱ��������Ԥ�������� x = sin(y)��x = cos(y) �� x = tan(y) ��������֧�����㡢�����ߺ�����ֻ������ֵ������ʱ�������¹�ʽ��Ҳ��ѡ�û����ϵĺ�����</p></dialog><dialog id="limitDialog"><h2>����<button type="button" onclick="this.closest('dialog').close()">�ر� ��</button></h2>
+<dialog id="guide"><h2>使用说明<button onclick="this.closest('dialog').close()">关闭 ×</button></h2>拖动自定义函数的标题栏可移动浮窗。每条函数右侧的「求导」可显示或隐藏一阶导数虚线。指向曲线查看坐标，双击固定点并向两轴作垂线，再双击可取消。坐标查询支持反查当前横轴内的多个解。底栏可独立设置画布颜色。点击基础函数即可绘制，再点一次隐藏。可以同时选中多条曲线。<p>输入以 x 为变量的表达式，按回车或点击「绘制」。例如 x^2 - 2x + 1、2sin(x)、1/(x-1)。乘法可以用 *，乘方用 ^。</p><p>支持 sin、cos、tan、cot、sec、csc、asin、acos、atan 和 arccot（弧度制）。余切也可写作 ctg，余割也可写作 cosec，反余切主值在 (0, π) 内。还支持 sqrt、abs、exp、ln、log（常用对数）、π 和 e。函数参数请加括号。</p>移动指针或轻触曲线可查看坐标。用十字定位按钮回到原点。若曲线超出画面，可缩小视图。<p>画板下方可切换刻度。自动模式下，三角函数横轴和反三角函数纵轴用 π 标注。常见的 π 分数会显示在交点和渐近线上。拖动平移，滚轮或双指缩放。深色点标注曲线交点和坐标轴截距，粉色虚线表示渐近线。点按「查看数值」可查看当前视野的结果。采用数值估算，复杂函数可能漏标或误判。</p><p>在「范围设置」中调整坐标轴或各条函数的 x 区间。反三角函数使用弧度制，支持 arcsin(x)、arccos(x)、arctan(x)，也可写成 asin、acos、atan。前两者的输入范围是 [−1, 1]。</p><p>勾选显示其他反解时，反三角预设额外绘制 x = sin(y)、x = cos(y) 或 x = tan(y) 的其他分支。交点、渐近线和求极限只分析主值。求极限时可输入新公式，也可选用画板上的函数。</p></dialog><dialog id="limitDialog"><h2>求极限<button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></h2>
 <form id="limitForm">
-<select id="pick" aria-label="�ӻ���ѡ����"></select>
-<label>f(x) = <input id="expression" maxlength="180" required value="sin(x)/x" aria-label="���ޱ���ʽ"></label>
-<div class="way"><select id="direction" aria-label="��������"><option value="both">˫�༫��</option><option value="left">����</option><option value="right">�Ҽ���</option><option value="plus">���� +��</option><option value="minus">���� ?��</option></select><label id="targetRow">x �� <input id="target" value="0" aria-label="����ֵ" maxlength="60" required></label></div>
+<select id="pick" aria-label="从画板选择函数"></select>
+<label>f(x) = <input id="expression" maxlength="180" required value="sin(x)/x" aria-label="极限表达式"></label>
+<div class="way"><select id="direction" aria-label="趋近方向"><option value="both">双侧极限</option><option value="left">左极限</option><option value="right">右极限</option><option value="plus">趋于 +∞</option><option value="minus">趋于 −∞</option></select><label id="targetRow">x → <input id="target" value="0" aria-label="趋近值" maxlength="60" required></label></div>
 <div id="examples"><button type="button">sin(x)/x</button><button type="button">1/x</button><button type="button">(1+1/x)^x</button></div>
-<button class="primary">���㼫��</button>
+<button class="primary">计算极限</button>
 <output id="answer" aria-live="polite"></output>
-<small>������ʽ����Ȼ��������ֵ���㣬���Ի������ʾ��Χ�Ͳü����䡣�񵴡���������������������Ӱ������</small>
-</form></dialog><dialog id="ranges"><h2>��Χ����<button type="button" onclick="this.closest('dialog').close()">ȡ�� ��</button></h2>
-<form id="settings"><strong>��������ʾ��Χ</strong><div id="axes"></div>
-<strong>ÿ�������� x ȡֵ��Χ</strong>
-<div class="hint">���ձ�ʾ���ޡ��˵�������ڣ��������㺯��������֧�� ?�С���/2��2�� ��д����</div>
+<small>按表达式的自然定义域数值估算，忽略画板的显示范围和裁剪区间。振荡、缓慢收敛或舍入误差可能影响结果。</small>
+</form></dialog><dialog id="ranges"><h2>范围设置<button type="button" onclick="this.closest('dialog').close()">取消 ×</button></h2>
+<form id="settings"><strong>坐标轴显示范围</strong><div id="axes"></div>
+<strong>每条函数的 x 取值范围</strong>
+<div class="hint">留空表示不限。端点包含在内，仍须满足函数定义域。支持 −π、π/2、2π 等写法。</div>
 <div id="domains"></div><div id="warning" role="alert"></div>
-<div class="actions"><button type="button" id="defaults">�ָ�Ĭ�Ϸ�Χ</button><button class="primary">Ӧ�÷�Χ</button></div></form></dialog><dialog id="results"><h2>��ǰ��Ұ �� ��ֵ����<button onclick="this.closest('dialog').close()">�ر� ��</button></h2><div id="data"></div></dialog>
+<div class="actions"><button type="button" id="defaults">恢复默认范围</button><button class="primary">应用范围</button></div></form></dialog><dialog id="results"><h2>当前视野 · 数值估算<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><div id="data"></div></dialog>
 <script>
 const $=s=>document.querySelector(s), icons={full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',range:'M3 7h4m4 0h10M3 17h10m4 0h4M7 4h4v6H7zM13 14h4v6h-4z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1M12 17h.01',save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',blocks:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',edit:'M4 16 17 3l4 4-13 13-5 1zM14 6l4 4',plus:'M4 12h16M12 4v16',minus:'M4 12h16',reset:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v5m0 10v5M2 12h5m10 0h5',grid:'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3'}
 document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24"><path d="'+icons[el.dataset.i]+'"/></svg>'))
@@ -57,9 +57,9 @@ const extraTrig={
  acot:z=>Math.atan2(1,z)
 }
 function parse(raw){let candidates=[]
-let s=aliases(raw.toLowerCase()).replace(/arc(sin|cos|tan)/g,'a$1').replace(/\s/g,'').replace(/^(y|f\(x\))=/,'').replace(/[��]/g,'(').replace(/��/g,')').replace(/��/g,'*').replace(/��/g,'/').replace(/?/g,'-').replace(/��/g,'pi').replace(/2/g,'^2').replace(/3/g,'^3').replace(/��/g,'sqrt').replace(/\*\*/g,'^').replace(/\|([^|]+)\|/g,'abs($1)')
+let s=aliases(raw.toLowerCase()).replace(/arc(sin|cos|tan)/g,'a$1').replace(/\s/g,'').replace(/^(y|f\(x\))=/,'').replace(/[（]/g,'(').replace(/）/g,')').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').replace(/\*\*/g,'^').replace(/\|([^|]+)\|/g,'abs($1)')
 let a=s.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|asin|acos|atan|acot|cot|csc|sec|sin|cos|tan|sqrt|abs|exp|ln|log|pi|./g)||[],i=0
-const fail=()=>{throw Error('�������š�������ͱ��� x')},ops={'+':(a,b)=>a+b,'-':(a,b)=>a-b,'*':(a,b)=>a*b,'/':(a,b)=>a/b,'^':Math.pow}
+const fail=()=>{throw Error('请检查括号、运算符和变量 x')},ops={'+':(a,b)=>a+b,'-':(a,b)=>a-b,'*':(a,b)=>a*b,'/':(a,b)=>a/b,'^':Math.pow}
 function expr(p=0){
 let t=a[i++],f
 if(t=='-'||t=='+'){let g=expr(3);f=Object.assign(x=>t=='-'?-g(x):g(x),{tree:[t,g.tree]})}
@@ -93,26 +93,26 @@ return f}
 let f=expr();if(i!=a.length)fail();return Object.assign(x=>f(x),{candidates,tree:f.tree})}
 
 const presets=[
-['һ�κ���','x','x','#119e88','M5 34L43 6'],
-['���κ���','x^2','x2','#f27732','M5 4Q24 68 43 4'],
-['���κ���','x^3','x3','#9154db','M6 36C14 4 34 36 42 4'],
-['����������','1/x','1/x','#d7538f','M3 24Q19 25 20 37M28 3Q29 15 45 16'],
-['���Һ���','sin(x)','sin(x)','#305ffa','M2 20C9 -1 17 -1 24 20S39 41 46 20'],
-['���Һ���','cos(x)','cos(x)','#019ebe','M2 7C13 7 13 33 24 33S35 7 46 7'],
-['���к���','tan(x)','tan(x)','#b14cbd','M3 21Q9 19 10 3M15 37C18 11 30 29 33 3M38 37Q39 21 45 19'],
-['���к���','cot(x)','cot(x)','#cc4c67','M3 19Q9 21 10 37M15 3C18 29 30 11 33 3M38 37Q39 19 45 21'],
-['�����','sec(x)','sec(x)','#1677bb','M2 26Q8 26 10 38M14 2Q24 29 34 2M38 38Q40 26 46 26'],
-['����','csc(x)','csc(x)','#ae6014','M3 38Q12 12 21 38M27 2Q36 28 45 2'],
-['ָ������','2^x','2?','#e19010','M3 34C26 34 35 30 42 4'],
-['��������','ln(x)','ln(x)','#16a16a','M8 37Q8 11 44 5'],
-['����ֵ����','abs(x)','|x|','#5772ca','M4 5L24 35 44 5'],
-['ƽ��������','sqrt(x)','��x','#178692','M5 35Q6 12 44 5'],
-['�����Һ���','asin(x)','arcsin(x)','#6750db','M7 36C7 21 41 19 41 4'],
-['�����Һ���','acos(x)','arccos(x)','#d84d64','M7 4C7 19 41 21 41 36'],
-['�����к���','atan(x)','arctan(x)','#1376bf','M3 34C35 33 13 7 45 6'],
-['�����к���','acot(x)','arccot(x)','#148571','M3 5C35 6 13 33 45 34']]
+['一次函数','x','x','#119e88','M5 34L43 6'],
+['二次函数','x^2','x²','#f27732','M5 4Q24 68 43 4'],
+['三次函数','x^3','x³','#9154db','M6 36C14 4 34 36 42 4'],
+['反比例函数','1/x','1/x','#d7538f','M3 24Q19 25 20 37M28 3Q29 15 45 16'],
+['正弦函数','sin(x)','sin(x)','#305ffa','M2 20C9 -1 17 -1 24 20S39 41 46 20'],
+['余弦函数','cos(x)','cos(x)','#019ebe','M2 7C13 7 13 33 24 33S35 7 46 7'],
+['正切函数','tan(x)','tan(x)','#b14cbd','M3 21Q9 19 10 3M15 37C18 11 30 29 33 3M38 37Q39 21 45 19'],
+['余切函数','cot(x)','cot(x)','#cc4c67','M3 19Q9 21 10 37M15 3C18 29 30 11 33 3M38 37Q39 19 45 21'],
+['正割函数','sec(x)','sec(x)','#1677bb','M2 26Q8 26 10 38M14 2Q24 29 34 2M38 38Q40 26 46 26'],
+['余割函数','csc(x)','csc(x)','#ae6014','M3 38Q12 12 21 38M27 2Q36 28 45 2'],
+['指数函数','2^x','2ˣ','#e19010','M3 34C26 34 35 30 42 4'],
+['对数函数','ln(x)','ln(x)','#16a16a','M8 37Q8 11 44 5'],
+['绝对值函数','abs(x)','|x|','#5772ca','M4 5L24 35 44 5'],
+['平方根函数','sqrt(x)','√x','#178692','M5 35Q6 12 44 5'],
+['反正弦函数','asin(x)','arcsin(x)','#6750db','M7 36C7 21 41 19 41 4'],
+['反余弦函数','acos(x)','arccos(x)','#d84d64','M7 4C7 19 41 21 41 36'],
+['反正切函数','atan(x)','arctan(x)','#1376bf','M3 34C35 33 13 7 45 6'],
+['反余切函数','acot(x)','arccot(x)','#148571','M3 5C35 6 13 33 45 34']]
 let active=new Map(),seq=0
-const canvas=$('canvas'),c=canvas.getContext('2d'),tip=$('#tip'),input=$('input[aria-label=��������ʽ]')
+const canvas=$('canvas'),c=canvas.getContext('2d'),tip=$('#tip'),input=$('input[aria-label=函数表达式]')
 let w,h,s,sy,cx=0,cy=0,grid=true
 function restrict(it,lo,hi){
 it.lo=lo;it.hi=hi;it.tails=null
@@ -124,21 +124,21 @@ const short=v=>Number.isFinite(v)?String(+v.toPrecision(12)):''
 function bounds(text,lo,hi,where,color){
 let row=document.createElement('div')
 row.className='bounds'
-row.innerHTML='<b></b><input maxlength="60" placeholder="����"><em>��</em><input maxlength="60" placeholder="����">'
+row.innerHTML='<b></b><input maxlength="60" placeholder="下限"><em>至</em><input maxlength="60" placeholder="上限">'
 let [title,left,,right]=row.children;title.textContent=text;title.title=text
 if(color)title.style.borderLeft='4px solid '+color
 left.value=short(lo);right.value=short(hi)
-left.setAttribute('aria-label',text+' ����');right.setAttribute('aria-label',text+' ����')
+left.setAttribute('aria-label',text+' 下限');right.setAttribute('aria-label',text+' 上限')
 where.append(row)
 return [left,right]}
 let ranges=[],axisFields=[]
 function openRanges(clear=false){
 $('#axes').replaceChildren();$('#domains').replaceChildren();$('#warning').textContent=''
 let scale=Math.min(w/10,h/6,108),a=clear?0:cx,b=clear?0:cy,dx=w/2/(clear?scale:s),dy=h/2/(clear?scale:sy)
-axisFields=[...bounds('x ��',a-dx,a+dx,$('#axes')),...bounds('y ��',b-dy,b+dy,$('#axes'))]
+axisFields=[...bounds('x 轴',a-dx,a+dx,$('#axes')),...bounds('y 轴',b-dy,b+dy,$('#axes'))]
 ranges=[]
 for(let it of active.values())if(!it.parent)ranges.push([it,...bounds('y = '+it.label,clear?-Infinity:it.lo,clear?Infinity:it.hi,$('#domains'),it.color)])
-if(!ranges.length)$('#domains').textContent='����ѡ�����ƺ�����'
+if(!ranges.length)$('#domains').textContent='请先选择或绘制函数。'
 if(!$('#ranges').open)$('#ranges').showModal()}
 $('#rangeBtn').onclick=()=>openRanges()
 $('#defaults').onclick=()=>openRanges(true)
@@ -150,16 +150,16 @@ if(!t||/x/i.test(t.replace(/exp/ig,'')))throw Error()
 let n=parse(t)(0)
 if(!Number.isFinite(n)||Math.abs(n)>1e9)throw Error()
 return n
-}catch{el.focus();throw Error('��������Ч��ֵ��������ʽ������ֵ������ 10?��')}}
+}catch{el.focus();throw Error('请输入有效数值或常数表达式，绝对值不超过 10⁹。')}}
 $('#settings').onsubmit=e=>{
 e.preventDefault()
 try{
 let [l,r,b,t]=axisFields.map(el=>readBound(el))
-if(l>=r||b>=t)throw Error('���������ޱ���С�����ޡ�')
-if(Math.min(r-l,t-b)<.0001)throw Error('ÿ�����������ʾ�������Ϊ 0.0001��')
+if(l>=r||b>=t)throw Error('坐标轴下限必须小于上限。')
+if(Math.min(r-l,t-b)<.0001)throw Error('每条坐标轴的显示跨度至少为 0.0001。')
 let next=ranges.map(([it,left,right])=>{
 let low=readBound(left,-Infinity),high=readBound(right,Infinity)
-if(low>=high)throw Error(it.label+' �� x ���ޱ���С�����ޡ�')
+if(low>=high)throw Error(it.label+' 的 x 下限必须小于上限。')
 return [it,low,high]})
 for(let args of next)restrict(...args);for(let it of active.values())if(it.parent){let par=active.get(it.parent);restrict(it,par.lo,par.hi)}
 cx=(l+r)/2;cy=(b+t)/2;s=w/(r-l);sy=h/(t-b)
@@ -169,17 +169,17 @@ $('#ranges').close();update()
 function update(){syncList();
 $('#legend').replaceChildren()
 for(const [k,v] of active){
-let tag=document.createElement('div');tag.className='tag';tag.innerHTML='<i></i><span></span><button title="�Ƴ�����">��</button>';tag.firstChild.style.background=v.color;tag.children[1].textContent='y = '+v.label+(isFinite(v.lo)||isFinite(v.hi)?'   '+(isFinite(v.lo)?'['+short(v.lo):'(?��')+', '+(isFinite(v.hi)?short(v.hi)+']':'��)'):'');tag.title=k;tag.lastChild.onclick=()=>{active.delete(k);update()};if(!v.parent){let d=document.createElement('button');d.className='derive';d.textContent=active.has('D:'+k)?'���ص���':'��';d.setAttribute('aria-pressed',active.has('D:'+k));d.onclick=()=>toggleD(k);tag.insertBefore(d,tag.lastChild)}$('#legend').append(tag)}
+let tag=document.createElement('div');tag.className='tag';tag.innerHTML='<i></i><span></span><button title="移除函数">×</button>';tag.firstChild.style.background=v.color;tag.children[1].textContent='y = '+v.label+(isFinite(v.lo)||isFinite(v.hi)?'   '+(isFinite(v.lo)?'['+short(v.lo):'(−∞')+', '+(isFinite(v.hi)?short(v.hi)+']':'∞)'):'');tag.title=k;tag.lastChild.onclick=()=>{active.delete(k);update()};if(!v.parent){let d=document.createElement('button');d.className='derive';d.textContent=active.has('D:'+k)?'隐藏导数':'求导';d.setAttribute('aria-pressed',active.has('D:'+k));d.onclick=()=>toggleD(k);tag.insertBefore(d,tag.lastChild)}$('#legend').append(tag)}
 for(let b of $('#choices').children)b.setAttribute('aria-pressed',active.has(b.value))
-$('#count').textContent='�ѻ��� '+active.size+' ������';draw()}
+$('#count').textContent='已绘制 '+active.size+' 个函数';draw()}
 for(let [name,k,label,color,path] of presets){
 let b=document.createElement('button');b.value=k;b.style.setProperty('--color',color)
 b.innerHTML='<svg viewBox="0 0 48 40"><path stroke="#cbd3df" stroke-width="1" d="M24 1v38M1 20h46"/><path d="'+path+'"/></svg><span>'+name+'<small>'+label+'</small></span>'
 b.onclick=()=>{if(active.has(k))active.delete(k);else add(k,color,label);update()};$('#choices').append(b)}
-for(let [label,v] of Object.entries({'x2':'x^2','x?':'^','��':'sqrt()','��':'��','sin':'sin()','cos':'cos()','( )':'()'})){
+for(let [label,v] of Object.entries({'x²':'x^2','xⁿ':'^','√':'sqrt()','π':'π','sin':'sin()','cos':'cos()','( )':'()'})){
 let b=document.createElement('button');b.textContent=label;b.onclick=()=>{input.setRangeText(v,input.selectionStart,input.selectionEnd,'end');input.focus();if(v.endsWith(')'))input.setSelectionRange(input.selectionEnd-1,input.selectionEnd-1)};$('#keys').append(b)}
 $('form').onsubmit=e=>{e.preventDefault();let k=input.value.trim().replace(/^(y|f\(x\))\s*=\s*/i,'')
-try{if(!k||k.length>180)throw Error('������ 1 �� 180 ���ַ��ı���ʽ')
+try{if(!k||k.length>180)throw Error('请输入 1 至 180 个字符的表达式')
 k=aliases(k).replace(/arc(sin|cos|tan)/gi,(_,t)=>"a"+t.toLowerCase());let p=presets.find(p=>p[1]==k)
 if(!active.has(k))add(k,p?.[3]||['#8841d7','#04957f','#d53e73','#137dc8','#b37800'][seq++%5],p?.[2]||k)
 input.select();$('#error').textContent='';update()}catch(err){$('#error').textContent=err.message}}
@@ -201,7 +201,7 @@ if(!k)return '0'
 let a=Math.abs(k),b=q
 while(b){let t=a%b;a=b;b=t}
 let n=Math.abs(k)/a,d=q/a
-return (k<0?'?':'')+(n===1?'':n)+'��'+(d===1?'':'/'+d)}
+return (k<0?'−':'')+(n===1?'':n)+'π'+(d===1?'':'/'+d)}
 function labelValue(v,axis,n=4){
 if(piAxes[axis]&&Number.isFinite(v)){
 for(let d=1;d<=48;d++){
@@ -217,7 +217,7 @@ const num=(v,n=4)=>String(+v.toFixed(n)),coord=(p,n=4)=>'('+labelValue(p.x,0,n)+
 $('#marks').onclick=e=>{showPoints=!showPoints;e.currentTarget.setAttribute('aria-pressed',showPoints);draw()}
 $('#asym').onclick=e=>{showLines=!showLines;e.currentTarget.setAttribute('aria-pressed',showLines);draw()}
 $('#values').onclick=()=>{
-$('#data').textContent='������ؾࣨ�����������У�\n'+(nodes.slice().sort((a,b)=>a.x-b.x).map(p=>p.kind+'  '+coord(p,7)+'    '+[...p.names].join('��')).join('\n')||'δ��⵽��������')+'\n\n������\n'+(guides.map(g=>g.label+'    '+[...g.names].join('��')).join('\n')||'��ǰ��Ұδ��⵽������')
+$('#data').textContent='交点与截距（按横坐标排列）\n'+(nodes.slice().sort((a,b)=>a.x-b.x).map(p=>p.kind+'  '+coord(p,7)+'    '+[...p.names].join('、')).join('\n')||'未检测到孤立交点')+'\n\n渐近线\n'+(guides.map(g=>g.label+'    '+[...g.names].join('、')).join('\n')||'当前视野未检测到渐近线')
 $('#results').showModal()}
 function roots(f,L,R){if(L===R)return f(L)===0?[L]:[];
 let out=[],N=Math.ceil(w),d=(R-L)/N
@@ -286,14 +286,14 @@ item.tails.push({m,b})}}
 for(let {m,b} of item.tails){
 let v1=Y-sy*(m*L+b),v2=Y-sy*(m*R+b)
 if(Math.min(v1,v2)>h||Math.max(v1,v2)<0)continue
-let label='y = '+(!m?labelValue(b,1):(m===1?'':m===-1?'-':num(m))+'x'+(b?(b<0?' ? ':' + ')+num(Math.abs(b)):''))
+let label='y = '+(!m?labelValue(b,1):(m===1?'':m===-1?'-':num(m))+'x'+(b?(b<0?' − ':' + ')+num(Math.abs(b)):''))
 guide(label,label,item,{m,b,v1,v2})}}
 for(let [i,a] of items.entries())for(let b of items.slice(i+1)){
-let start=Math.max(L,a.lo,b.lo),end=Math.min(R,a.hi,b.hi);if(start>end)continue;for(let x of roots(x=>a.f(x)-b.f(x),start,end))point(x,a.f(x),'���߽���',a,b)}
+let start=Math.max(L,a.lo,b.lo),end=Math.min(R,a.hi,b.hi);if(start>end)continue;for(let x of roots(x=>a.f(x)-b.f(x),start,end))point(x,a.f(x),'曲线交点',a,b)}
 for(let a of items){
-if(a.hi<L||a.lo>R)continue;for(let x of roots(a.f,Math.max(a.lo,L),Math.min(a.hi,R)))point(x,0,'���ύ��',a)
-point(0,a.f(0),'���ύ��',a)}
-nodes.sort((a,b)=>Number(b.kind==='���߽���')-Number(a.kind==='���߽���')||Math.abs(a.x)-Math.abs(b.x))}
+if(a.hi<L||a.lo>R)continue;for(let x of roots(a.f,Math.max(a.lo,L),Math.min(a.hi,R)))point(x,0,'横轴交点',a)
+point(0,a.f(0),'纵轴交点',a)}
+nodes.sort((a,b)=>Number(b.kind==='曲线交点')-Number(a.kind==='曲线交点')||Math.abs(a.x)-Math.abs(b.x))}
 function paint(X,Y,front){
 c.save();c.font='600 13px Arial';c.textAlign='left';c.textBaseline='middle'
 let plum=dark?'#c13c81':'#ad2665',navy=dark?'#3c6190':'#192f55'
@@ -348,7 +348,7 @@ direction.onchange=refreshLimit
 $('#limitForm').oninput=()=>answer.textContent=''
 formula.oninput=()=>pick.value=''
 $('#limitBtn').onclick=()=>{
-pick.replaceChildren(new Option('ѡ�û����ϵĺ�����',''))
+pick.replaceChildren(new Option('选用画板上的函数…',''))
 for(let [k,v] of active)if(!v.parent)pick.append(new Option('y = '+v.label,k))
 if(input.value.trim()){formula.value=input.value.trim();pick.value=''}
 refreshLimit();$('#limitDialog').showModal()}
@@ -497,21 +497,21 @@ if(i<n-3&&vals.slice(i+1).some(y=>abs(y-v)>.01*Math.max(1,abs(v)))&&!(i>=6&&prop
 return abs(v)<1e-11?0:v}
 return '?'}
 function showValue(v){
-if(v==='osc')return '�񵴣����޲�����';if(v==='domain')return '�ò�û�п��õ�ʵ������'
-if(v==='?')return '�޷��ɿ��ж�'
-if(!isFinite(v))return v>0?'+��':'?��'
-return '�� '+Number(v.toPrecision(7))}
+if(v==='osc')return '振荡，极限不存在';if(v==='domain')return '该侧没有可用的实数样本'
+if(v==='?')return '无法可靠判断'
+if(!isFinite(v))return v>0?'+∞':'−∞'
+return '≈ '+Number(v.toPrecision(7))}
 function compute(f,a,mode){
 if(mode!=='both'){
 let side=mode==='left'||mode==='minus'?-1:1
-return ({left:'����',right:'�Ҽ���',plus:'x �� +�� ʱ�ļ���',minus:'x �� ?�� ʱ�ļ���'})[mode]+'  '+showValue(estimate(f,a,side,mode==='plus'||mode==='minus'))}
+return ({left:'左极限',right:'右极限',plus:'x → +∞ 时的极限',minus:'x → −∞ 时的极限'})[mode]+'  '+showValue(estimate(f,a,side,mode==='plus'||mode==='minus'))}
 let l=estimate(f,a,-1,false),r=estimate(f,a,1,false)
-let msg=l==='osc'||r==='osc'?'�񵴣�˫�༫�޲�����':typeof l!=='number'||typeof r!=='number'?'˫�༫���޷�ȷ��':l===r?'˫�༫��  '+showValue(l):isFinite(l)&&isFinite(r)&&Math.abs(l-r)<1e-6*Math.max(1,Math.abs(l),Math.abs(r))?'˫�༫��  '+showValue((l+r)/2):'���Ҽ��޲�ͬ��˫�༫�޲�����'
-return msg+'\n����  '+showValue(l)+'\n�Ҽ���  '+showValue(r)}
+let msg=l==='osc'||r==='osc'?'振荡，双侧极限不存在':typeof l!=='number'||typeof r!=='number'?'双侧极限无法确定':l===r?'双侧极限  '+showValue(l):isFinite(l)&&isFinite(r)&&Math.abs(l-r)<1e-6*Math.max(1,Math.abs(l),Math.abs(r))?'双侧极限  '+showValue((l+r)/2):'左右极限不同，双侧极限不存在'
+return msg+'\n左极限  '+showValue(l)+'\n右极限  '+showValue(r)}
 $('#limitForm').onsubmit=e=>{e.preventDefault()
 try{const a=target.disabled?0:readBound(target),f=parse(formula.value.trim())
 if(!target.disabled)f.origin=big(parse(target.value.trim()).tree,0n);answer.textContent=compute(f,a,direction.value)}
-catch(err){answer.textContent=/[a-z]{3}/i.test(err.message)?'�޷��ɿ����㣬�������ʽ������ֵ��':err.message}}
+catch(err){answer.textContent=/[a-z]{3}/i.test(err.message)?'无法可靠计算，请检查表达式和趋近值。':err.message}}
 
 function draw(){
 tip.hidden=true;$('#dot').hidden=true;if(!w)return;piAxes=chooseAxes()
@@ -614,13 +614,13 @@ let key=$('#which').value,it=active.get(key),value=readBound($('#given')),answer
 if($('#known').value==='x'){
 let y=it.f(value)
 if(Number.isFinite(y)&&!it.poles?.some(p=>Math.abs(p-value)<1e-12))answers=[{x:value,y}]
-else throw Error('�õ��޶���򳬳�����ȡֵ��Χ��')}
+else throw Error('该点无定义或超出函数取值范围。')}
 else{
 let L=Math.max(it.lo,cx-w/2/s),R=Math.min(it.hi,cx+w/2/s)
-if(L>R)throw Error('�����뵱ǰ���᷶Χû���ص���')
-if(R>L&&Array.from({length:25},(_,i)=>it.f(L+(R-L)*i/24)).every(y=>y===value))throw Error('��ǰ�����ڲ���������������������������⡣')
+if(L>R)throw Error('函数与当前横轴范围没有重叠。')
+if(R>L&&Array.from({length:25},(_,i)=>it.f(L+(R-L)*i/24)).every(y=>y===value))throw Error('当前区间内采样点均满足条件，可能有无穷多解。')
 answers=roots(x=>it.f(x)-value,L,R).filter(x=>Math.abs(it.f(x)-value)<1e-7).sort((a,b)=>a-b).map(x=>({x,y:value}))}
-out.textContent=answers.length?'�ҵ� '+answers.length+' ���㣬�����λ���̶�':'��ǰ���᷶Χ��δ�ҵ������⡣'
+out.textContent=answers.length?'找到 '+answers.length+' 个点，点击定位并固定':'当前横轴范围内未找到孤立解。'
 for(let p of answers){
 let b=document.createElement('button');b.type='button';b.textContent=coord(p,8)
 b.onclick=()=>{$('#query').close();if(Math.abs(p.x-cx)*s>w*.43||Math.abs(p.y-cy)*sy>h*.4){cx=p.x;cy=p.y}if(!ed.hidden&&w/2+(p.x-cx)*s<ed.offsetLeft+ed.offsetWidth+40&&h/2+(cy-p.y)*sy<ed.offsetTop+ed.offsetHeight+40)ed.hidden=true;pinPoint({...p,it,key},false)}
@@ -660,7 +660,7 @@ if(!hover)return
 for(let p of nodes)if(Math.hypot(p.u-u,p.v-v)<6&&Math.abs(hover.it.f(p.x)-p.y)<1e-7){Object.assign(hover,{x:p.x,y:p.y,u:p.u,v:p.v});break}
 let dot=$('#dot')
 dot.hidden=false;dot.style.left=hover.u+'px';dot.style.top=hover.v+'px';dot.style.background=hover.it.color
-tip.textContent=hover.it.label+'   '+coord(hover,6)+' �� ˫���̶�'
+tip.textContent=hover.it.label+'   '+coord(hover,6)+' · 双击固定'
 tip.hidden=false;tip.style.left=clamp(hover.u+14,4,w-tip.offsetWidth-4)+'px';tip.style.top=clamp(hover.v-48,4,h-tip.offsetHeight-4)+'px'}
 canvas.ondblclick=e=>{inspect(e.offsetX,e.offsetY);pinPoint(hover)}
 
@@ -673,7 +673,7 @@ if(points.size==2){let d=gap();points.set(e.pointerId,[x,y]);zoom(gap()/d)}
 else{cx-=(x-a[0])/s;cy+=(y-a[1])/sy;points.set(e.pointerId,[x,y]);draw()}}
 canvas.onpointerup=canvas.onpointercancel=e=>points.delete(e.pointerId)
 canvas.onpointerleave=e=>{if(e.pointerType=='mouse'){tip.hidden=true;$('#dot').hidden=true}}
-$('#save').onclick=()=>{let a=document.createElement('a');a.download='����ͼ��.png';a.href=canvas.toDataURL();a.click()}
+$('#save').onclick=()=>{let a=document.createElement('a');a.download='函数图像.png';a.href=canvas.toDataURL();a.click()}
 const ed=$('#editor'),panel=$('#library'),handle=$('#editor h2')
 $('#baseBtn').onclick=()=>panel.hidden=!panel.hidden
 $('#editBtn').onclick=()=>{ed.hidden=!ed.hidden;panel.hidden=true;draw()}
@@ -686,11 +686,10 @@ handle.onpointermove=e=>{if(drag){ed.style.left=clamp(e.clientX-drag[0],0,innerW
 handle.onlostpointercapture=()=>{drag=null;draw()}
 window.addEventListener('resize',()=>{ed.style.left='';ed.style.top=''})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.hidden=true})
-$('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('���������֧����ҳȫ������ʹ���������ȫ�����ܡ�')}}
+$('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('此浏览器不支持网页全屏，可使用浏览器的全屏功能。')}}
 $('#paper').onchange=setTheme
 try{$('#paper').value=localStorage.getItem('plot-paper')||'sync'}catch{}
 
 
 setTheme();for(let j of [4,1]){let [,k,l,col]=presets[j];add(k,col,l)}update()
 </script></body></html>
-
