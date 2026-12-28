@@ -76,13 +76,45 @@ nav.island #rangeBtn svg,nav.island #save svg,nav.island #help svg{display:block
 #editor #cats button{font-size:12px;padding-inline:1px}
 }
 @media(max-width:370px){#editor #cats{flex-wrap:wrap}#editor #cats button{flex:auto}}
+/* Floating controls above a full-viewport plot */
+#plane{inset:0;height:100%}
+html.dark body header,body header{background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important}
+body .tools{top:calc(var(--rail) + 8px)}
+body #editor{top:calc(var(--rail) + 8px);overflow:hidden;padding:13px 14px 19px;max-width:calc(100vw - 16px);max-height:calc(100dvh - var(--rail) - 24px);min-width:min(280px,calc(100vw - 16px));z-index:5}
+#editor:not([hidden]){display:flex;flex-direction:column}
+#editor>h2{flex:none;margin-bottom:10px;gap:5px;font-size:16px}
+#editor #fit{margin-left:0;font-size:12px;padding:4px 6px;border-radius:9px;background:#719bff1c}
+#deskBody{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:2px;min-height:0}
+#editor #grip{position:absolute;bottom:0;right:0;cursor:nwse-resize;touch-action:none;width:28px;height:26px;padding:0;background:transparent;color:#8096b7;border:0}
+#grip svg{width:17px;height:17px;stroke-width:2.4}
+#editor .tag{gap:5px}
+#editor .tag .eye{width:30px;height:30px;padding:5px;border-radius:10px;color:var(--line);background:color-mix(in srgb,var(--line) 10%,transparent)}
+#editor .eye svg{width:20px;height:20px;stroke-width:1.9}
+#editor .tag.muted span{opacity:.5}
+#editor .tag.muted .eye{color:#8390a4;background:#899ab51c}
+#editor #cats{flex-wrap:wrap}
+#editor #cats button{font-size:12px}
+#editor #keys{gap:4px}
+#editor #choices button{min-width:0}
+#deskBody{container-type:inline-size;flex:1 1 auto}
+@container(max-width:295px){#editor #choices svg{display:none}#editor #cats button{padding:6px 1px;font-size:11px}#editor .tag button.derive{padding:6px}#editor #keys{gap:2px}}
+#editor #choices svg{max-width:26%}
+@media(max-width:480px){body #editor{padding:10px 9px 18px}#editor #clear,#editor #fit{font-size:11px}#editor>h2{gap:2px}}
+@media(prefers-reduced-motion:no-preference){
+button:not(#grip){isolation:isolate;position:relative;transition:transform .26s cubic-bezier(.2,1.6,.35,1),box-shadow .24s,background-color .24s}
+button:not(#grip)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at var(--mx,50%) var(--my,15%),#ffffff66,transparent 66%),linear-gradient(115deg,transparent 30%,#ffffff45 48%,transparent 64%) 125% 0/300% 100%;opacity:0;transition:opacity .25s,background-position .6s}
+#choices button[aria-pressed=true]::after{opacity:1}
+button:not(#grip):not(:disabled):is(:hover,:focus-visible){transform:translateY(-1px);box-shadow:inset 0 1px 1px #ffffffa6,inset 0 -2px 5px #6687ca25,0 4px 11px #1d509222}
+button:not(#grip):not(:disabled):is(:hover,:focus-visible)::after{opacity:1;background-position:0 0,0 0}
+button:not(#grip):not(:disabled):active{transform:scale(.94,.91);transition-duration:.09s}
+}
 </style></head><body>
 <header><div class="island"><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg><strong>函数画板</strong><button id="editBtn">工作台</button></div><nav class="island"><select id="theme" aria-label="外观主题"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button id="rangeBtn" data-i="range" title="范围设置" aria-label="范围设置">范围设置</button><button id="help" data-i="help" title="使用说明" aria-label="使用说明">使用说明</button><button id="save" class="primary" data-i="save" title="导出图片" aria-label="导出图片">导出图片</button></nav></header>
 <main><aside>
-<section id="editor"><h2>工作台<button id="clear">清空画板</button><button id="hide" title="收起">−</button></h2><form><label>y = <input maxlength="180" aria-label="函数表达式" placeholder="例如 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">绘制</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="actions"><button id="baseBtn">基础函数 ▾</button><button id="limitBtn">求极限</button><button id="lookup">坐标查询</button></div><section id="library" hidden><h2 data-i="blocks">基础函数<button id="back">×</button></h2><div id="cats"></div><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>显示其他反解（浅色曲线）</label></section><div id="legend" aria-live="polite"></div></section></aside>
+<section id="editor"><h2>工作台<button id="clear">清空画板</button><button id="fit" title="恢复工作台默认大小和位置">还原</button><button id="hide" title="收起">−</button></h2><div id="deskBody"><form><label>y = <input maxlength="180" aria-label="函数表达式" placeholder="例如 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">绘制</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="actions"><button id="baseBtn">基础函数 ▾</button><button id="limitBtn">求极限</button><button id="lookup">坐标查询</button></div><section id="library" hidden><h2 data-i="blocks">基础函数<button id="back">×</button></h2><div id="cats"></div><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>显示其他反解（浅色曲线）</label></section><div id="legend" aria-live="polite"></div></div><button id="grip" title="拖动调节工作台大小，双击还原" aria-label="调整工作台大小，可用方向键"><svg viewBox="0 0 24 24"><path d="M4 19 19 4M12 19l7-7"/></svg></button></section></aside>
 <article><div id="plane"><canvas aria-label="函数图像"></canvas><div id="dot" hidden></div><div class="tools"><button title="切换全屏" aria-label="切换全屏" id="fullscreen" data-i="full"></button><button id="plus" title="放大" data-i="plus"></button><button id="minus" title="缩小" data-i="minus"></button><button id="reset" title="恢复初始视图" data-i="reset"></button><button id="grid" class="on" title="显示或隐藏网格" data-i="grid"></button></div><div id="tip" hidden></div></div><footer><select id="paper" aria-label="画布颜色"><option value="sync">画布随主题</option><option value="dark">深色画布</option><option value="light">浅色画布</option></select><button id="unpin" hidden>清除固定点</button><button id="marks" aria-pressed="true">关键交点</button><button id="asym" aria-pressed="true">渐近线</button><button id="values">查看数值</button><select id="ticks" aria-label="坐标轴刻度" title="坐标轴刻度"><option value="auto">自动刻度</option><option value="x">横轴 π</option><option value="y">纵轴 π</option><option value="xy">双轴 π</option><option value="decimal">小数刻度</option></select><span id="count"></span></footer></article></main><dialog id="query"><h2>坐标查询<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><form id="queryForm"><select id="which" aria-label="选择函数"></select><div class="way"><select id="known"><option value="x">已知 x 求 y</option><option value="y">已知 y 求 x</option></select><label><input id="given" required maxlength="60" placeholder="数值或 π/2" aria-label="已知数值" value="0"></label></div><button class="primary">查找坐标</button><small>反查 x 在当前横轴范围内进行，可能有多个解。密集振荡时请放大后再查。</small></form><div id="found"></div></dialog>
 
-<dialog id="guide"><h2>使用说明<button onclick="this.closest('dialog').close()">关闭 ×</button></h2>点击工作台中的「基础函数」按分类选用函数。拖动工作台的标题栏可移动浮窗。每条函数右侧的「求导」可显示或隐藏一阶导数虚线和表达式。指向曲线查看坐标，双击固定点并向两轴作垂线，再双击可取消。坐标查询支持反查当前横轴内的多个解。底栏可独立设置画布颜色。点击基础函数即可绘制，再点一次隐藏。可以同时选中多条曲线。<p>输入以 x 为变量的表达式，按回车或点击「绘制」。例如 x^2 - 2x + 1、2sin(x)、1/(x-1)。乘法可以用 *，乘方用 ^。</p><p>支持 sin、cos、tan、cot、sec、csc、asin、acos、atan 和 arccot（弧度制）。余切也可写作 ctg，余割也可写作 cosec，反余切主值在 (0, π) 内。还支持 sqrt、abs、exp、ln、log（常用对数）、π 和 e。函数参数请加括号。</p>移动指针或轻触曲线可查看坐标。用十字定位按钮回到原点。若曲线超出画面，可缩小视图。<p>画板下方可切换刻度。自动模式下，三角函数横轴和反三角函数纵轴用 π 标注。常见的 π 分数会显示在交点和渐近线上。拖动平移，滚轮或双指缩放。深色点标注曲线交点和坐标轴截距，粉色虚线表示渐近线。点按「查看数值」可查看当前视野的结果。采用数值估算，复杂函数可能漏标或误判。</p><p>在「范围设置」中调整坐标轴或各条函数的 x 区间。反三角函数使用弧度制，支持 arcsin(x)、arccos(x)、arctan(x)，也可写成 asin、acos、atan。前两者的输入范围是 [−1, 1]。</p><p>勾选显示其他反解时，反三角预设额外绘制 x = sin(y)、x = cos(y) 或 x = tan(y) 的其他分支。交点、渐近线和求极限只分析主值。求极限时可输入新公式，也可选用画板上的函数。</p></dialog><dialog id="limitDialog"><h2>求极限<button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></h2>
+<dialog id="guide"><h2>使用说明<button onclick="this.closest('dialog').close()">关闭 ×</button></h2>拖动工作台右下角调整大小，点击「还原」重置大小和位置。点击曲线旁的眼睛可以隐藏或显示曲线，原函数与导数可分别控制。点击工作台中的「基础函数」按分类选用函数。拖动工作台的标题栏可移动浮窗。每条函数右侧的「求导」可显示或隐藏一阶导数虚线和表达式。指向曲线查看坐标，双击固定点并向两轴作垂线，再双击可取消。坐标查询支持反查当前横轴内的多个解。底栏可独立设置画布颜色。点击基础函数即可绘制，再点一次隐藏。可以同时选中多条曲线。<p>输入以 x 为变量的表达式，按回车或点击「绘制」。例如 x^2 - 2x + 1、2sin(x)、1/(x-1)。乘法可以用 *，乘方用 ^。</p><p>支持 sin、cos、tan、cot、sec、csc、asin、acos、atan 和 arccot（弧度制）。余切也可写作 ctg，余割也可写作 cosec，反余切主值在 (0, π) 内。还支持 sqrt、abs、exp、ln、log（常用对数）、π 和 e。函数参数请加括号。</p>移动指针或轻触曲线可查看坐标。用十字定位按钮回到原点。若曲线超出画面，可缩小视图。<p>画板下方可切换刻度。自动模式下，三角函数横轴和反三角函数纵轴用 π 标注。常见的 π 分数会显示在交点和渐近线上。拖动平移，滚轮或双指缩放。深色点标注曲线交点和坐标轴截距，粉色虚线表示渐近线。点按「查看数值」可查看当前视野的结果。采用数值估算，复杂函数可能漏标或误判。</p><p>在「范围设置」中调整坐标轴或各条函数的 x 区间。反三角函数使用弧度制，支持 arcsin(x)、arccos(x)、arctan(x)，也可写成 asin、acos、atan。前两者的输入范围是 [−1, 1]。</p><p>勾选显示其他反解时，反三角预设额外绘制 x = sin(y)、x = cos(y) 或 x = tan(y) 的其他分支。交点、渐近线和求极限只分析主值。求极限时可输入新公式，也可选用画板上的函数。</p></dialog><dialog id="limitDialog"><h2>求极限<button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></h2>
 <form id="limitForm">
 <select id="pick" aria-label="从画板选择函数"></select>
 <label>f(x) = <input id="expression" maxlength="180" required value="sin(x)/x" aria-label="极限表达式"></label>
@@ -162,7 +194,7 @@ const presets=[
 ['反余弦函数','acos(x)','arccos(x)','#d84d64','M7 4C7 19 41 21 41 36'],
 ['反正切函数','atan(x)','arctan(x)','#1376bf','M3 34C35 33 13 7 45 6'],
 ['反余切函数','acot(x)','arccot(x)','#148571','M3 5C35 6 13 33 45 34']]
-let active=new Map(),seq=0
+let active=new Map(),visible=new Map(),seq=0
 const canvas=$('canvas'),c=canvas.getContext('2d'),tip=$('#tip'),input=$('input[aria-label=函数表达式]')
 let w,h,s,sy,cx=0,cy=0,grid=true
 function restrict(it,lo,hi){
@@ -217,12 +249,22 @@ cx=(l+r)/2;cy=(b+t)/2;s=w/(r-l);sy=h/(t-b)
 $('#ranges').close();update()
 }catch(err){$('#warning').textContent=err.message}}
 
-function update(){syncList();
+function update(){syncList();hover=null;
 $('#legend').replaceChildren()
 for(const [k,v] of active){
-let tag=document.createElement('div');tag.className='tag';tag.innerHTML='<i></i><span></span><button title="移除函数">×</button>';tag.firstChild.style.background=v.color;tag.children[1].textContent=(v.parent?'('+active.get(v.parent).label+')′ = ':'y = ')+v.label+(isFinite(v.lo)||isFinite(v.hi)?'   '+(isFinite(v.lo)?'['+short(v.lo):'(−∞')+', '+(isFinite(v.hi)?short(v.hi)+']':'∞)'):'');tag.title=k;tag.lastChild.onclick=()=>{active.delete(k);update()};if(!v.parent){let d=document.createElement('button');d.className='derive';d.textContent=active.has('D:'+k)?'隐藏导数':'求导';d.setAttribute('aria-pressed',active.has('D:'+k));d.onclick=()=>toggleD(k);tag.insertBefore(d,tag.lastChild)}$('#legend').append(tag)}
+let tag=document.createElement('div');tag.className='tag';tag.innerHTML='<i></i><span></span><button title="移除函数">×</button>';tag.firstChild.style.background=v.color;tag.children[1].textContent=(v.parent?'('+active.get(v.parent).label+')′ = ':'y = ')+v.label+(isFinite(v.lo)||isFinite(v.hi)?'   '+(isFinite(v.lo)?'['+short(v.lo):'(−∞')+', '+(isFinite(v.hi)?short(v.hi)+']':'∞)'):'');tag.title=k;
+let eye=document.createElement('button')
+eye.className='eye';eye.style.setProperty('--line',v.color)
+eye.title=v.hidden?'显示曲线':'隐藏曲线'
+eye.setAttribute('aria-label',eye.title+' '+v.label)
+eye.setAttribute('aria-pressed',!v.hidden)
+eye.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'+(v.hidden?' M3 3L21 21':'')+'"/></svg>'
+eye.onclick=()=>{v.hidden=!v.hidden;update()}
+if(v.hidden)tag.className+=' muted'
+tag.firstChild.style.display='none';tag.insertBefore(eye,tag.firstChild)
+tag.lastChild.onclick=()=>{active.delete(k);update()};if(!v.parent){let d=document.createElement('button');d.className='derive';d.textContent=active.has('D:'+k)?'移除导数':'求导';d.setAttribute('aria-pressed',active.has('D:'+k));d.onclick=()=>toggleD(k);tag.insertBefore(d,tag.lastChild)}$('#legend').append(tag)}
 for(let b of $('#choices').children)b.setAttribute('aria-pressed',active.has(b.value))
-$('#count').textContent='已绘制 '+active.size+' 个函数';draw()}
+$('#count').textContent='已显示 '+visible.size+' 个函数';draw()}
 for(let [name,k,label,color,path] of presets){
 let b=document.createElement('button');b.value=k;b.style.setProperty('--color',color)
 let group=/^a(sin|cos|tan|cot)/.test(k)?'反三角':/^(sin|cos|tan|cot|sec|csc)/.test(k)?'三角':/^(ln|2\^)/.test(k)?'指数对数':'初等';b.group=group
@@ -256,7 +298,7 @@ $('#ticks').onchange=()=>draw()
 function chooseAxes(){
 let mode=$('#ticks').value||'auto'
 if(mode!=='auto')return [mode.includes('x'),mode.includes('y')]
-let expr=aliases([...active.keys()].join(';').toLowerCase()).replace(/\s/g,'').replace(/arc(sin|cos|tan)/g,'a$1')
+let expr=aliases([...visible.keys()].join(';').toLowerCase()).replace(/\s/g,'').replace(/arc(sin|cos|tan)/g,'a$1')
 let basic=expr.replace(/a(sin|cos|tan|cot)\(/g,'(')
 return [/(sin|cos|tan|cot|sec|csc)\(/.test(basic),basic!==expr]}
 function piText(k,q){
@@ -313,7 +355,7 @@ if(b===0)accept(R);if(L<=0&&R>=0&&f(0)===0)accept(0)
 return out}
 function analyse(X,Y){
 nodes=[];guides=[]
-const L=-X/s,R=(w-X)/s,items=[...active.values()]
+const L=-X/s,R=(w-X)/s,items=[...visible.values()]
 function guide(key,label,item,props){
 let g=guides.find(t=>t.key===key)
 if(!g){g={key,label,names:new Set(),...props};guides.push(g)}
@@ -368,7 +410,8 @@ if(boxes.some(([l,t,r,b])=>x<r+4&&x+width>l-4&&y<b+4&&y+26>t-4)||showPoints&&nod
 boxes.push([x,y,x+width,y+26])
 c.fillStyle=color;c.beginPath();c.roundRect(x,y,width,26,7);c.fill();c.fillStyle='white';c.fillText(text,x+9,y+14);break}}
 if(!front){
-boxes=[[w-64,0,w,260],[0,h-66,w,h]]
+boxes=[[w-64,64,w,300],[0,h-66,w,h]]
+for(let island of document.querySelectorAll('.island')){let r=island.getBoundingClientRect();boxes.push([r.left,r.top,r.right,r.bottom])}
 if(!ed.hidden)boxes.push([ed.offsetLeft,ed.offsetTop-$("#plane").offsetTop,ed.offsetLeft+ed.offsetWidth,ed.offsetTop-$("#plane").offsetTop+ed.offsetHeight])
 if(showLines){c.setLineDash([8,6]);c.lineWidth=2.2;c.strokeStyle=dark?'#ff73b5':plum
 for(let g of guides){c.beginPath();if(g.x!=null){let u=X+s*g.x;c.moveTo(u,0);c.lineTo(u,h)}else{c.moveTo(0,g.v1);c.lineTo(w,g.v2)}c.stroke()}}}
@@ -596,7 +639,7 @@ else{c.textAlign='center';line(pos,Y-3,pos,Y+3,'#586579');if(!angular||Math.min(
 let ink=dark?'#c9d8ec':'#39465d';line(0,Y,w,Y,ink,1.4);line(X,0,X,h,ink,1.4)
 for(let a of [-1,1]){line(w-2,Y,w-10,Y+a*4,ink,1.6);line(X,2,X+a*4,10,ink,1.6)}
 c.textAlign='right';c.fillText('0',X-8,Y+18);c.font='italic 18px Georgia';c.fillStyle=ink;c.fillText('x',w-10,Y-10);c.fillText('y',X+21,19)
-analyse(X,Y);paint(X,Y,false);for(let [key,{f,color,lo,hi}] of active){
+analyse(X,Y);paint(X,Y,false);for(let [key,{f,color,lo,hi}] of visible){
 if(dark)color='#'+color.slice(1).match(/../g).map(t=>Math.round(70+parseInt(t,16)*.725).toString(16)).join('')
 inverseOverlay(key,lo,hi,X,Y,color)
 if(lo>hi)continue
@@ -714,13 +757,14 @@ restrict(v,it.lo,it.hi);active.set(id,v)}
 update()}
 function syncList(){
 for(let [key,it] of active)if(it.parent&&!active.has(it.parent))active.delete(key)
+visible=new Map([...active].filter(([,it])=>!it.hidden))
 pins=pins.filter(p=>active.get(p.key)===p.it&&Number.isFinite(p.it.f(p.x)))
 let q=$('#which'),old=q.value
 q.replaceChildren()
-for(let [key,it] of active)q.append(new Option('y = '+it.label,key))
-if(active.has(old))q.value=old
+for(let [key,it] of visible)q.append(new Option('y = '+it.label,key))
+if(visible.has(old))q.value=old
 $('#found').replaceChildren()
-$('#lookup').disabled=!active.size}
+$('#lookup').disabled=!visible.size}
 function openQuery(){
 $('#found').replaceChildren()
 $('#query').showModal()}
@@ -752,9 +796,9 @@ if(i<0)pins.push(p);else if(toggle)pins.splice(i,1)
 draw()}
 $('#unpin').onclick=()=>{pins=[];draw()}
 function drawPins(X,Y){
-$('#unpin').hidden=!pins.length
+$('#unpin').hidden=!pins.some(p=>!p.it.hidden)
 c.save();c.font='bold 13px Arial';c.textAlign='left';c.textBaseline='middle'
-for(let p of pins){
+for(let p of pins){if(p.it.hidden)continue
 let u=X+p.x*s,v=Y-p.y*sy
 if(u<0||u>w||v<0||v>h)continue
 c.strokeStyle=dark?'#f6c459':'#b44e06';c.lineWidth=1.6;c.setLineDash([5,4])
@@ -766,7 +810,7 @@ c.restore()}
 function inspect(u,v){
 tip.hidden=true;$('#dot').hidden=true;hover=null
 let best=13
-for(let [key,it] of active){
+for(let [key,it] of visible){
 function sample(px){
 let x=cx+(px-w/2)/s,y=it.f(x),py=h/2+(cy-y)*sy,d=Math.hypot(px-u,py-v)
 if(d<best){best=d;hover={key,it,x,y,u:px,v:py}}return d}
@@ -801,9 +845,27 @@ $('#back').onclick=()=>panel.hidden=true
 $('#choices').addEventListener('click',()=>{panel.hidden=true;ed.hidden=false;draw()})
 let drag
 handle.onpointerdown=e=>{if(e.target.closest('button'))return;handle.setPointerCapture(e.pointerId);drag=[e.clientX-ed.offsetLeft,e.clientY-ed.offsetTop]}
-handle.onpointermove=e=>{if(drag){ed.style.left=clamp(e.clientX-drag[0],0,innerWidth-ed.offsetWidth)+'px';ed.style.top=clamp(e.clientY-drag[1],$("#plane").offsetTop,innerHeight-ed.offsetHeight)+'px'}}
+function deskTop(){return $('header').offsetHeight+6}
+function sizeDesk(width,height){
+ed.style.width=clamp(width,Math.min(280,innerWidth-16),innerWidth-ed.offsetLeft-6)+'px'
+ed.style.height=clamp(height,Math.min(152,innerHeight-ed.offsetTop-6),innerHeight-ed.offsetTop-6)+'px'
+}
+function fitDesk(){for(let k of ['left','top','width','height','maxHeight'])ed.style[k]='';draw()}
+$('#fit').onclick=fitDesk
+const grip=$('#grip')
+let sizing
+grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);sizing=[e.clientX,e.clientY,ed.offsetWidth,ed.offsetHeight]}
+grip.onpointermove=e=>{if(sizing)sizeDesk(sizing[2]+e.clientX-sizing[0],sizing[3]+e.clientY-sizing[1])}
+grip.onlostpointercapture=()=>{sizing=null;draw()}
+grip.ondblclick=fitDesk
+grip.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();sizeDesk(ed.offsetWidth+({ArrowLeft:-16,ArrowRight:16}[e.key]||0),ed.offsetHeight+({ArrowUp:-16,ArrowDown:16}[e.key]||0));draw()}}
+handle.onpointermove=e=>{if(drag){ed.style.left=clamp(e.clientX-drag[0],0,innerWidth-ed.offsetWidth)+'px';let top=clamp(e.clientY-drag[1],deskTop(),innerHeight-ed.offsetHeight);ed.style.top=top+'px';ed.style.maxHeight=innerHeight-top-4+'px'}}
+document.addEventListener('pointermove',e=>{let b=e.target.closest('button');if(!b||b===grip)return;let r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')})
 handle.onlostpointercapture=()=>{drag=null;draw()}
-window.addEventListener('resize',()=>{ed.style.left='';ed.style.top=''})
+window.addEventListener('resize',()=>{
+ed.style.left='';ed.style.top='';ed.style.maxHeight=''
+if(ed.style.width)ed.style.width=Math.min(parseFloat(ed.style.width),innerWidth-24)+'px'
+draw()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.hidden=true})
 $('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('此浏览器不支持网页全屏，可使用浏览器的全屏功能。')}}
 $('#paper').onchange=setTheme
