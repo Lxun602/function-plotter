@@ -212,6 +212,67 @@ body footer{width:max-content;max-width:calc(100vw - 398px)}
 #special small{display:block;margin:8px 2px;opacity:.8;line-height:1.55}
 #editor:has(#special:not([hidden])) #curveBtn{background:#345ef5;color:white}
 @container(max-width:297px){#editor #actions{grid-template-columns:1fr 1fr}}
+/* Shared frosted controls, including generated curve and query buttons */
+:root{
+ --ice:linear-gradient(155deg,#ffffffce 0%,#f9fcff73 45%,#d5e4ff73 100%),#dbe8fc57;
+ --ink:#293e5b;--blue:#204bc3;--edge:#a3bce06e;--shine:#fffffff5;--shade:#4372ba1c;
+ --haze:#ffffff35;--tint-blue:#87abff36;--depth:0 2px 5px #37558312;
+ --action:linear-gradient(150deg,#5687ffed,#315deefa 56%,#244ddfec);
+}
+:root.dark{
+ --ice:linear-gradient(155deg,#91add938,#475e841f 52%,#314c7445),#20314a99;
+ --ink:#edf4ff;--blue:#c1dbff;--edge:#bfd9ff30;--shine:#f1f8ff38;--shade:#08132c52;
+ --haze:#c6deff26;--tint-blue:#467af359;--depth:0 2px 5px #0209163b;
+ --action:linear-gradient(150deg,#5181eeed,#305bddeb 56%,#264ab8ee);
+}
+body :is(button,select){
+ --surface:var(--ice);--text:var(--ink);--stroke:var(--edge);
+ --bevel:inset 0 1px 0 var(--shine),inset 0 -1px 2px var(--shade),inset 1px 0 1px var(--haze);
+ background:var(--surface)!important;color:var(--text)!important;border-color:var(--stroke)!important;
+ box-shadow:var(--bevel),var(--depth)!important;
+ -webkit-backdrop-filter:blur(15px) saturate(165%);backdrop-filter:blur(15px) saturate(165%);
+ -webkit-tap-highlight-color:transparent;
+}
+body button:not(#grip)::after{background:radial-gradient(ellipse at var(--mx,50%) var(--my,15%),var(--haze),transparent 70%),linear-gradient(115deg,transparent 30%,var(--haze) 48%,transparent 64%) 125% 0/300% 100%;z-index:-1}
+body :is(#rangeBtn,#editBtn,#fit,.derive,#found button,#examples button){--text:var(--blue)}
+body :is(button.on,footer button[aria-pressed=true],#moreView[aria-expanded=true],#editor:has(#library:not([hidden])) #baseBtn){
+ --surface:linear-gradient(var(--tint-blue),var(--tint-blue)),var(--ice);--stroke:#628fff88;--text:var(--blue)
+}
+body :is(button.primary,#cats button[aria-pressed=true],.derive[aria-pressed=true],#editBtn[aria-expanded=true],#editor:has(#special:not([hidden])) #curveBtn){
+ --surface:var(--action);--text:white;--stroke:#628dff85;--shine:#ffffff80;--depth:0 3px 8px #2257dc26
+}
+body :is(#choices,#curveList) button[aria-pressed=true],body .tag .eye{
+ --accent:var(--color,var(--line));--stroke:color-mix(in srgb,var(--accent) 64%,transparent);
+ --surface:linear-gradient(color-mix(in srgb,var(--accent) 14%,transparent) 0 100%),var(--ice)
+}
+body .tag .eye{--text:var(--line)}
+.dark .tag .eye{--text:color-mix(in srgb,var(--line) 65%,white)}
+body .tag.muted .eye{--surface:var(--ice);--stroke:var(--edge);--text:#8393aa}
+#editor #choices button[aria-pressed=true]::after{background:var(--color)!important;z-index:1}
+body #editor #grip{border-radius:12px 5px 19px 5px;width:26px;height:23px;right:3px;bottom:3px;--text:var(--blue)}
+body #editor #keys button{border-radius:10px}
+body #editor h2 button,body dialog h2 button{padding:5px 8px}
+body .tag button:last-child{border-radius:50%;min-width:28px;height:28px;padding:0}
+body .tag button:last-child:hover,#clear:hover{--text:#cf375e;--stroke:#f1658566}
+.dark :is(.tag button:last-child,#clear):hover{--text:#ff9ab5}
+@media(min-width:721px){
+ body .tools{padding:4px;display:grid;gap:4px}
+ body .tools button{border-radius:15px}
+}
+@media(max-width:720px){
+ body #editor #grip{width:32px;height:27px}
+ body #editor h2 button{padding:4px 5px}
+ body .tools button{box-shadow:var(--bevel),inset 0 0 0 1px var(--edge)!important}
+}
+@media(hover:hover){
+ body :is(button,select):not(:disabled):hover{box-shadow:var(--bevel),0 0 0 1px #779fff4d,0 4px 10px #2957ac20!important}
+}
+body :is(button,select):focus-visible{outline:2px solid #6695ff;outline-offset:2px}
+body :is(button,select):not(:disabled):active{box-shadow:inset 0 2px 5px var(--shade),inset 0 -1px 1px var(--shine)!important}
+body button:disabled{opacity:.52;cursor:not-allowed}
+body #editor{padding-bottom:28px}
+@media(max-width:720px){body #editor{padding-bottom:34px}}
+@media(max-width:360px){body #editor>h2{gap:2px}body #editor h2 button{padding-inline:4px}}
 </style></head><body>
 <header><div class="island"><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg><strong>函数画板</strong><button id="editBtn">工作台</button></div><nav class="island"><select id="theme" aria-label="外观主题"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button id="rangeBtn" data-i="range" title="范围设置" aria-label="范围设置">范围设置</button><button id="help" data-i="help" title="使用说明" aria-label="使用说明">使用说明</button><button id="save" class="primary" data-i="save" title="导出图片" aria-label="导出图片">导出图片</button></nav></header>
 <main><aside>
