@@ -59,7 +59,7 @@ function near(actual, expected) {
 
 near(parse('2x+1')(3), 7);
 near(parse('-x^2')(-2), -4);
-near(parse('cot(��/4)')(0), 1);
+near(parse('cot(π/4)')(0), 1);
 near(parse('arcsin(x)')(1), Math.PI / 2);
 assert.throws(() => parse('sin('));
 near(differentiate(parse('sin(x^2)').tree, 2)[1], 4 * Math.cos(4));
@@ -84,3 +84,23 @@ near(run('pins[0].x'), -2);
 near(run('pins[0].y'), 4);
 console.log('Function Plotter smoke tests passed.');
 
+run('reset()');
+for (const [,key,color] of run('curveSamples')) {
+  active.clear();
+  add(key,color);
+  update();
+  const curve=active.get(key);
+  assert.ok(curve.segs.length>50,key);
+  assert.ok(run('curveSolutions([...active.values()][0], true, 0)').length>=1,key);
+}
+active.clear();
+add('x^2+y^2=4','#abcabc');
+update();
+const circle=active.get('x^2+y^2=4');
+const ys=run('curveSolutions([...active.values()][0],true,0)');
+assert.equal(ys.length,2);
+near(ys[0].y,-2);
+near(ys[1].y,2);
+near(run("readCurve('r=1-sin(theta)').at(3*Math.PI/2)[1]"),-2);
+near(run("readCurve('x=cos(t);y=sin(t)').at(0)[0]"),1);
+console.log('Advanced curves passed.');
