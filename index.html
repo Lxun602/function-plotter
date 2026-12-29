@@ -202,13 +202,23 @@ body footer :is(button,select),body footer #ticks{font-size:11px;padding-inline:
 body #editor{top:72px;max-height:calc(100dvh - 78px)}
 body footer{width:max-content;max-width:calc(100vw - 398px)}
 }
+#editor #actions{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#editor #actions button{padding:10px 1px;font-size:12px}
+#prefix:empty{display:none}
+#curveList{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#curveList button{padding:8px 4px;gap:7px;font-size:13px;border-radius:13px;border:1px solid #8195b838;background:#7297e308;justify-content:start}
+#curveList button[aria-pressed=true]{border-color:var(--color);background:color-mix(in srgb,var(--color) 10%,transparent)}
+#curveList svg{width:31px;height:28px;stroke:var(--color);stroke-width:2.5;fill:none}
+#special small{display:block;margin:8px 2px;opacity:.8;line-height:1.55}
+#editor:has(#special:not([hidden])) #curveBtn{background:#345ef5;color:white}
+@container(max-width:297px){#editor #actions{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><div class="island"><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg><strong>函数画板</strong><button id="editBtn">工作台</button></div><nav class="island"><select id="theme" aria-label="外观主题"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button id="rangeBtn" data-i="range" title="范围设置" aria-label="范围设置">范围设置</button><button id="help" data-i="help" title="使用说明" aria-label="使用说明">使用说明</button><button id="save" class="primary" data-i="save" title="导出图片" aria-label="导出图片">导出图片</button></nav></header>
 <main><aside>
-<section id="editor"><h2>工作台<button id="clear">清空画板</button><button id="fit" title="恢复工作台默认大小和位置">还原</button><button id="hide" title="收起">−</button></h2><div id="deskBody"><form><label>y = <input maxlength="180" aria-label="函数表达式" placeholder="例如 2sin(x) + 1" autocomplete="off" spellcheck="false"></label><button class="primary">绘制</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="actions"><button id="baseBtn">基础函数</button><button id="limitBtn">求极限</button><button id="lookup">坐标查询</button></div><section id="library" hidden><h2 data-i="blocks">基础函数<button id="back">×</button></h2><div id="cats"></div><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>显示其他反解（浅色曲线）</label></section><div id="legend" aria-live="polite"></div></div><button id="grip" title="拖动调节工作台大小，双击还原" aria-label="调整工作台大小，可用方向键"><svg viewBox="0 0 24 24"><path d="M4 19 19 4M12 19l7-7"/></svg></button></section></aside>
-<article><div id="plane"><canvas aria-label="函数图像"></canvas><div id="dot" hidden></div><div class="tools"><button title="切换全屏" aria-label="切换全屏" id="fullscreen" data-i="full"></button><button id="plus" title="放大" data-i="plus"></button><button id="minus" title="缩小" data-i="minus"></button><button id="reset" title="恢复初始视图" data-i="reset"></button><button id="grid" class="on" title="显示或隐藏网格" data-i="grid"></button></div><div id="tip" hidden></div></div><footer><button id="moreView" aria-expanded="false">更多 ▴</button><select id="paper" aria-label="画布颜色"><option value="sync">画布随主题</option><option value="dark">深色画布</option><option value="light">浅色画布</option></select><button id="unpin" hidden>清除固定点</button><button id="marks" aria-pressed="true">关键交点</button><button id="asym" aria-pressed="true">渐近线</button><button id="values">查看数值</button><select id="ticks" aria-label="坐标轴刻度" title="坐标轴刻度"><option value="auto">自动刻度</option><option value="x">横轴 π</option><option value="y">纵轴 π</option><option value="xy">双轴 π</option><option value="decimal">小数刻度</option></select><span id="count"></span></footer></article></main><dialog id="query"><h2>坐标查询<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><form id="queryForm"><select id="which" aria-label="选择函数"></select><div class="way"><select id="known" aria-label="查询方向"><option value="x">已知 x 求 y</option><option value="y">已知 y 求 x</option></select><label><input id="given" required maxlength="60" placeholder="数值或 π/2" aria-label="已知数值" value="0"></label></div><button class="primary">查找坐标</button><small>反查 x 在当前横轴范围内进行，可能有多个解。密集振荡时请放大后再查。</small></form><div id="found"></div></dialog>
+<section id="editor"><h2>工作台<button id="clear">清空画板</button><button id="fit" title="恢复工作台默认大小和位置">还原</button><button id="hide" title="收起">−</button></h2><div id="deskBody"><form><label><span id="prefix">y = </span><input maxlength="180" aria-label="函数表达式" placeholder="函数、方程或 r=1-sin(θ)" autocomplete="off" spellcheck="false"></label><button class="primary">绘制</button></form><div id="keys"></div><div role="alert" id="error"></div><div id="actions"><button id="baseBtn">基础函数</button><button id="curveBtn">特殊曲线</button><button id="limitBtn">求极限</button><button id="lookup">坐标查询</button></div><div id="special" hidden><div id="curveList"></div><small>点选直接绘制，公式可在上方修改。极坐标 θ 和参数 t 默认取 0 到 2π，可在「范围设置」中更改。</small></div><section id="library" hidden><h2 data-i="blocks">基础函数<button id="back">×</button></h2><div id="cats"></div><div id="choices"></div><label id="branches"><input id="more" type="checkbox" checked>显示其他反解（浅色曲线）</label></section><div id="legend" aria-live="polite"></div></div><button id="grip" title="拖动调节工作台大小，双击还原" aria-label="调整工作台大小，可用方向键"><svg viewBox="0 0 24 24"><path d="M4 19 19 4M12 19l7-7"/></svg></button></section></aside>
+<article><div id="plane"><canvas aria-label="函数图像"></canvas><div id="dot" hidden></div><div class="tools"><button title="切换全屏" aria-label="切换全屏" id="fullscreen" data-i="full"></button><button id="plus" title="放大" data-i="plus"></button><button id="minus" title="缩小" data-i="minus"></button><button id="reset" title="恢复初始视图" data-i="reset"></button><button id="grid" class="on" title="显示或隐藏网格" data-i="grid"></button></div><div id="tip" hidden></div></div><footer><button id="moreView" aria-expanded="false">更多 ▴</button><select id="paper" aria-label="画布颜色"><option value="sync">画布随主题</option><option value="dark">深色画布</option><option value="light">浅色画布</option></select><button id="unpin" hidden>清除固定点</button><button id="marks" aria-pressed="true">关键交点</button><button id="asym" aria-pressed="true">渐近线</button><button id="values">查看数值</button><select id="ticks" aria-label="坐标轴刻度" title="坐标轴刻度"><option value="auto">自动刻度</option><option value="x">横轴 π</option><option value="y">纵轴 π</option><option value="xy">双轴 π</option><option value="decimal">小数刻度</option></select><span id="count"></span></footer></article></main><dialog id="query"><h2>坐标查询<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><form id="queryForm"><select id="which" aria-label="选择函数"></select><div class="way"><select id="known" aria-label="查询方向"><option value="x">已知 x 求 y</option><option value="y">已知 y 求 x</option></select><label><input id="given" required maxlength="60" placeholder="数值或 π/2" aria-label="已知数值" value="0"></label></div><button class="primary">查找坐标</button><small>隐式曲线在当前视野内求解，参数曲线按设定区间求解，可有多个解。密集振荡时请放大后再查。</small></form><div id="found"></div></dialog>
 
-<dialog id="guide"><h2>使用说明<button onclick="this.closest('dialog').close()">关闭 ×</button></h2>手机上点击「工作台」展开编辑，点底部「更多」查看显示选项。拖动工作台右下角调整大小，内容会随窗口缩放，点击「还原」重置大小和位置。点击曲线旁的眼睛可以隐藏或显示曲线，原函数与导数可分别控制。点击工作台中的「基础函数」按分类选用函数。拖动工作台的标题栏可移动浮窗。每条函数右侧的「求导」可显示或隐藏一阶导数虚线和表达式。指向曲线查看坐标，双击固定点并向两轴作垂线，再双击可取消。坐标查询支持反查当前横轴内的多个解。底栏可独立设置画布颜色。点击基础函数即可绘制，再点一次隐藏。可以同时选中多条曲线。<p>输入以 x 为变量的表达式，按回车或点击「绘制」。例如 x^2 - 2x + 1、2sin(x)、1/(x-1)。乘法可以用 *，乘方用 ^。</p><p>支持 sin、cos、tan、cot、sec、csc、asin、acos、atan 和 arccot（弧度制）。余切也可写作 ctg，余割也可写作 cosec，反余切主值在 (0, π) 内。还支持 sqrt、abs、exp、ln、log（常用对数）、π 和 e。函数参数请加括号。</p>移动指针或轻触曲线可查看坐标。用十字定位按钮回到原点。若曲线超出画面，可缩小视图。<p>画板下方可切换刻度。自动模式下，三角函数横轴和反三角函数纵轴用 π 标注。常见的 π 分数会显示在交点和渐近线上。拖动平移，滚轮或双指缩放。深色点标注曲线交点和坐标轴截距，粉色虚线表示渐近线。点按「查看数值」可查看当前视野的结果。采用数值估算，复杂函数可能漏标或误判。</p><p>在「范围设置」中调整坐标轴或各条函数的 x 区间。反三角函数使用弧度制，支持 arcsin(x)、arccos(x)、arctan(x)，也可写成 asin、acos、atan。前两者的输入范围是 [−1, 1]。</p><p>勾选显示其他反解时，反三角预设额外绘制 x = sin(y)、x = cos(y) 或 x = tan(y) 的其他分支。交点、渐近线和求极限只分析主值。求极限时可输入新公式，也可选用画板上的函数。</p></dialog><dialog id="limitDialog"><h2>求极限<button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></h2>
+<dialog id="guide"><h2>使用说明<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><p>「特殊曲线」可直接绘制心形线。输入 x^2+y^2=4 画圆，r=1-sin(θ) 画笛卡尔心形线，x=2cos(t);y=sin(t) 画参数椭圆。θ 也可写成 theta。极坐标与参数方程用弧度，默认区间为 [0, 2π]。隐式曲线用网格估算，细小分支和不变号的零点可能遗漏。新曲线支持坐标查询和固定点，求导及极限适用于 y=f(x)。</p>手机上点击「工作台」展开编辑，点底部「更多」查看显示选项。拖动工作台右下角调整大小，内容会随窗口缩放，点击「还原」重置大小和位置。点击曲线旁的眼睛可以隐藏或显示曲线，原函数与导数可分别控制。点击工作台中的「基础函数」按分类选用函数。拖动工作台的标题栏可移动浮窗。每条函数右侧的「求导」可显示或隐藏一阶导数虚线和表达式。指向曲线查看坐标，双击固定点并向两轴作垂线，再双击可取消。坐标查询支持反查当前横轴内的多个解。底栏可独立设置画布颜色。点击基础函数即可绘制，再点一次隐藏。可以同时选中多条曲线。<p>输入以 x 为变量的表达式，按回车或点击「绘制」。例如 x^2 - 2x + 1、2sin(x)、1/(x-1)。乘法可以用 *，乘方用 ^。</p><p>支持 sin、cos、tan、cot、sec、csc、asin、acos、atan 和 arccot（弧度制）。余切也可写作 ctg，余割也可写作 cosec，反余切主值在 (0, π) 内。还支持 sqrt、abs、exp、ln、log（常用对数）、π 和 e。函数参数请加括号。</p>移动指针或轻触曲线可查看坐标。用十字定位按钮回到原点。若曲线超出画面，可缩小视图。<p>画板下方可切换刻度。自动模式下，三角函数横轴和反三角函数纵轴用 π 标注。常见的 π 分数会显示在交点和渐近线上。拖动平移，滚轮或双指缩放。深色点标注曲线交点和坐标轴截距，粉色虚线表示渐近线。点按「查看数值」可查看当前视野的结果。采用数值估算，复杂函数可能漏标或误判。</p><p>在「范围设置」中调整坐标轴或各条函数的 x 区间。反三角函数使用弧度制，支持 arcsin(x)、arccos(x)、arctan(x)，也可写成 asin、acos、atan。前两者的输入范围是 [−1, 1]。</p><p>勾选显示其他反解时，反三角预设额外绘制 x = sin(y)、x = cos(y) 或 x = tan(y) 的其他分支。交点、渐近线和求极限只分析主值。求极限时可输入新公式，也可选用画板上的函数。</p></dialog><dialog id="limitDialog"><h2>求极限<button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></h2>
 <form id="limitForm">
 <select id="pick" aria-label="从画板选择函数"></select>
 <label>f(x) = <input id="expression" maxlength="180" required value="sin(x)/x" aria-label="极限表达式"></label>
@@ -219,8 +229,8 @@ body footer{width:max-content;max-width:calc(100vw - 398px)}
 <small>按表达式的自然定义域数值估算，忽略画板的显示范围和裁剪区间。振荡、缓慢收敛或舍入误差可能影响结果。</small>
 </form></dialog><dialog id="ranges"><h2>范围设置<button type="button" onclick="this.closest('dialog').close()">取消 ×</button></h2>
 <form id="settings"><strong>坐标轴显示范围</strong><div id="axes"></div>
-<strong>每条函数的 x 取值范围</strong>
-<div class="hint">留空表示不限。端点包含在内，仍须满足函数定义域。支持 −π、π/2、2π 等写法。</div>
+<strong>曲线范围 · x、θ 或 t</strong>
+<div class="hint">x 留空不限，θ 和 t 默认从 0 到 2π。端点包含在内，仍须满足函数定义域。支持 −π、π/2、2π 等写法。</div>
 <div id="domains"></div><div id="warning" role="alert"></div>
 <div class="actions"><button type="button" id="defaults">恢复默认范围</button><button class="primary">应用范围</button></div></form></dialog><dialog id="results"><h2>当前视野 · 数值估算<button onclick="this.closest('dialog').close()">关闭 ×</button></h2><div id="data"></div></dialog>
 <script>
@@ -233,7 +243,7 @@ const extraTrig={
  sec:z=>Math.abs(z%Math.PI)===Math.PI/2?NaN:1/Math.cos(z),
  acot:z=>Math.atan2(1,z)
 }
-function parse(raw){let candidates=[]
+function parse(raw,allowY=false){let candidates=[],second=0
 let s=aliases(raw.toLowerCase()).replace(/arc(sin|cos|tan)/g,'a$1').replace(/\s/g,'').replace(/^(y|f\(x\))=/,'').replace(/[（]/g,'(').replace(/）/g,')').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').replace(/\*\*/g,'^').replace(/\|([^|]+)\|/g,'abs($1)')
 let a=s.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|asin|acos|atan|acot|cot|csc|sec|sin|cos|tan|sqrt|abs|exp|ln|log|pi|./g)||[],i=0
 const fail=()=>{throw Error('请检查括号、运算符和变量 x')},ops={'+':(a,b)=>a+b,'-':(a,b)=>a-b,'*':(a,b)=>a*b,'/':(a,b)=>a/b,'^':Math.pow}
@@ -241,6 +251,7 @@ function expr(p=0){
 let t=a[i++],f
 if(t=='-'||t=='+'){let g=expr(3);f=Object.assign(x=>t=='-'?-g(x):g(x),{tree:[t,g.tree]})}
 else if(t=='x')f=x=>x
+else if(t==='y'&&allowY)f=()=>second
 else if(t=='pi'||t=='e'||!isNaN(+t)){let k=t=='pi'?Math.PI:t=='e'?Math.E:+t;f=()=>k}
 else{
 let fn=t=='('?x=>x:t=='ln'?Math.log:t=='log'?Math.log10:t==='tan'?z=>Math.abs(z%Math.PI)===Math.PI/2?NaN:Math.tan(z):extraTrig[t]||Math[t]
@@ -267,7 +278,7 @@ if(term.kind==='sin')return sign*((a-z)+z*q*(1/6-q*(1/120-q*(1/5040-q/362880))))
 if(term.kind==='tan')return sign*((a-z)-z*q*(1/3+q*(2/15+q*(17/315+q*(62/2835+q*1382/155925)))))}
 return sign*(a-term.applyFn(z))}}f.tree=[op,left.tree,right.tree]}
 return f}
-let f=expr();if(i!=a.length)fail();return Object.assign(x=>f(x),{candidates,tree:f.tree})}
+let f=expr();if(i!=a.length)fail();return Object.assign((x,y)=>{second=y;return f(x)},{candidates,tree:f.tree})}
 
 const presets=[
 ['一次函数','x','x','#119e88','M5 34L43 6'],
@@ -291,11 +302,106 @@ const presets=[
 let active=new Map(),visible=new Map(),seq=0
 const canvas=$('canvas'),c=canvas.getContext('2d'),tip=$('#tip'),input=$('input[aria-label=函数表达式]')
 let w,h,s,sy,cx=0,cy=0,grid=true
+
+// Keep the existing parser and its whitelist for every coordinate.
+function readCurve(k){
+let z=k.toLowerCase().replace(/\s/g,'').replace(/；|，|,/g,';')
+z=z.replace(/([xy])\(t\)=/g,'$1=').replace(/^r\((theta|t)\)=/,'r=')
+let pair=z.match(/^x=([^;]+);y=([^;]+)$/)
+function param(src){return parse(src.replace(/atan|acot|tan|cot|sqrt|t/g,v=>v==='t'?'x':v))}
+if(pair){
+let a=param(pair[1]),b=param(pair[2])
+return {kind:'参数',axis:'t',at:t=>[a(t),b(t)]}}
+if(/^(r|ρ)(\(θ\))?=/.test(z)){
+let rad=param(z.slice(z.indexOf('=')+1).replace(/theta|θ/g,'x'))
+return {kind:'极坐标',axis:'θ',at:t=>{let r=rad(t);return [r*Math.cos(t),r*Math.sin(t)]}}}
+if(!/[y=]/.test(z))return null
+if(!/[xy]/.test(z))throw Error('方程中需要变量 x 或 y。')
+let sides=z.split('=')
+if(sides.length>2||sides.some(q=>!q))throw Error('请填写等号两侧的表达式。')
+let left=parse(sides[0],true),right=parse(sides[1]||'0',true)
+return {kind:'隐式',axis:'x',field:(x,y)=>left(x,y)-right(x,y)}}
+function curveSolutions(it,isX,value){
+let x0=cx-w/2/s,x1=cx+w/2/s,y0=cy-h/2/sy,y1=cy+h/2/sy
+let pts=[]
+if(it.field){
+if(isX&&(value<it.lo||value>it.hi))return pts
+let lo=isX?y0:Math.max(x0,it.lo),hi=isX?y1:Math.min(x1,it.hi)
+if(lo>hi)return pts
+let f=isX?y=>it.field(value,y):x=>it.field(x,value)
+pts=roots(f,lo,hi).map(q=>isX?[value,q]:[q,value])
+}else{
+let j=isX?0:1
+pts=roots(t=>it.at(t)[j]-value,it.lo,it.hi).map(t=>it.at(t))}
+let out=[]
+for(let [x,y] of pts)if(Number.isFinite(x)&&Number.isFinite(y)&&!out.some(p=>Math.hypot(p.x-x,p.y-y)<1e-7))out.push({x,y})
+return out.sort((a,b)=>isX?a.y-b.y:a.x-b.x)}
+function segmentsFor(it,X,Y){
+let id=[w,h,X,Y,s,sy,it.lo,it.hi].join('/')
+if(it.view===id)return it.segs
+let segs=[]
+function line(a,b){
+if(!a||!b||Math.max(a[0],b[0])<0||Math.min(a[0],b[0])>w||Math.max(a[1],b[1])<0||Math.min(a[1],b[1])>h)return
+segs.push([a[0],a[1],b[0],b[1]])}
+if(it.at){
+let n=Math.max(1000,Math.min(12000,Math.ceil(w*2)))
+function at(t){let [x,y]=it.at(t);return [X+x*s,Y-y*sy]}
+function trace(l,a,r,b,depth){
+if(!a.every(Number.isFinite)||!b.every(Number.isFinite))return
+let m=(l+r)/2,p=at(m)
+if(!p.every(Number.isFinite))return
+if(Math.hypot(p[0]-(a[0]+b[0])/2,p[1]-(a[1]+b[1])/2)>.45){
+if(depth<8&&budget-->0){trace(l,a,m,p,depth+1);trace(m,p,r,b,depth+1)}
+}else line(a,b)}
+let budget=22000,t=it.lo,a=at(t)
+for(let i=1;i<=n;i++){let r=it.lo+(it.hi-it.lo)*i/n,b=at(r);trace(t,a,r,b,0);t=r;a=b}
+}else{
+// Marching squares. Refine crossings and reject jumps across poles.
+let left=Math.max(0,X+it.lo*s),right=Math.min(w,X+it.hi*s)
+let step=Math.max(2,Math.ceil(Math.sqrt(w*h/155000)))
+let nx=Math.max(1,Math.ceil((right-left)/step)),dx=(right-left)/nx
+let f=(u,v)=>it.field((u-X)/s,(Y-v)/sy)
+function row(v){let a=new Float64Array(nx+1);for(let i=0;i<=nx;i++)a[i]=f(left+i*dx,v);return a}
+function edge(u,v,du,dv,a,b){
+if(!a)return [u,v]
+if(!b)return [u+du,v+dv]
+let l=0,r=1,scale=Math.max(Math.abs(a),Math.abs(b))
+for(let i=0;i<8;i++){
+let m=(l+r)/2,z=f(u+m*du,v+m*dv)
+if(!Number.isFinite(z))return null
+if((z<0)===(a<0)){l=m;a=z}else{r=m;b=z}}
+if(Math.min(Math.abs(a),Math.abs(b))>scale*.12)return null
+let t=(l+r)/2
+return [u+t*du,v+t*dv]}
+if(right>left){
+let prev=row(0)
+for(let v=0;v<h;v+=step){
+let next=row(v+step)
+for(let i=0;i<nx;i++){
+let a=prev[i],b=prev[i+1],d=next[i],e=next[i+1]
+let mask=(a<0)+2*(b<0)+4*(e<0)+8*(d<0)
+if(!mask||mask===15||![a,b,d,e].every(Number.isFinite))continue
+let u=left+i*dx,p=[]
+if((a<0)!==(b<0))p.push(edge(u,v,dx,0,a,b))
+if((b<0)!==(e<0))p.push(edge(u+dx,v,0,step,b,e))
+if((d<0)!==(e<0))p.push(edge(u,v+step,dx,0,d,e))
+if((a<0)!==(d<0))p.push(edge(u,v,0,step,a,d))
+if(p.length===4){if((f(u+dx/2,v+step/2)<0)!==(a<0))p.push(p.shift());line(p[2],p[3])}
+line(p[0],p[1])}
+prev=next}}}
+it.view=id;it.segs=segs;return segs}
+function paintCurve(it,X,Y,color){
+c.save();c.setLineDash([]);c.strokeStyle=color;c.lineWidth=3;c.lineCap='round';c.beginPath()
+for(let [a,b,d,e] of segmentsFor(it,X,Y)){c.moveTo(a,b);c.lineTo(d,e)}
+c.stroke();c.restore()}
 function restrict(it,lo,hi){
 it.lo=lo;it.hi=hi;it.tails=null
+if(it.kind)return
 it.f=Object.assign(x=>x<lo||x>hi?NaN:it.base(x),{candidates:it.base.candidates})
 }
 function add(key,color,label=key){
+let curve=readCurve(key)
+if(curve){let it={...curve,label:key,color,poles:[]};restrict(it,it.at?0:-Infinity,it.at?2*Math.PI:Infinity);active.set(key,it);return}
 let it={base:parse(key),color,label};restrict(it,-Infinity,Infinity);active.set(key,it)}
 const short=v=>Number.isFinite(v)?String(+v.toPrecision(12)):''
 function bounds(text,lo,hi,where,color){
@@ -304,7 +410,7 @@ row.className='bounds'
 row.innerHTML='<b></b><input maxlength="60" placeholder="下限"><em>至</em><input maxlength="60" placeholder="上限">'
 let [title,left,,right]=row.children;title.textContent=text;title.title=text
 if(color)title.style.borderLeft='4px solid '+color
-left.value=short(lo);right.value=short(hi)
+left.value=short(lo);right.value=Math.abs(hi-2*Math.PI)<1e-10?'2π':short(hi)
 left.setAttribute('aria-label',text+' 下限');right.setAttribute('aria-label',text+' 上限')
 where.append(row)
 return [left,right]}
@@ -314,7 +420,7 @@ $('#axes').replaceChildren();$('#domains').replaceChildren();$('#warning').textC
 let scale=Math.min(w/10,h/6,108),a=clear?0:cx,b=clear?0:cy,dx=w/2/(clear?scale:s),dy=h/2/(clear?scale:sy)
 axisFields=[...bounds('x 轴',a-dx,a+dx,$('#axes')),...bounds('y 轴',b-dy,b+dy,$('#axes'))]
 ranges=[]
-for(let it of active.values())if(!it.parent)ranges.push([it,...bounds('y = '+it.label,clear?-Infinity:it.lo,clear?Infinity:it.hi,$('#domains'),it.color)])
+for(let it of active.values())if(!it.parent)ranges.push([it,...bounds((it.kind?it.axis+' · ':'y = ')+it.label,clear?(it.at?0:-Infinity):it.lo,clear?(it.at?2*Math.PI:Infinity):it.hi,$('#domains'),it.color)])
 if(!ranges.length)$('#domains').textContent='请先选择或绘制函数。'
 if(!$('#ranges').open)$('#ranges').showModal()}
 $('#rangeBtn').onclick=()=>openRanges()
@@ -335,8 +441,8 @@ let [l,r,b,t]=axisFields.map(el=>readBound(el))
 if(l>=r||b>=t)throw Error('坐标轴下限必须小于上限。')
 if(Math.min(r-l,t-b)<.0001)throw Error('每条坐标轴的显示跨度至少为 0.0001。')
 let next=ranges.map(([it,left,right])=>{
-let low=readBound(left,-Infinity),high=readBound(right,Infinity)
-if(low>=high)throw Error(it.label+' 的 x 下限必须小于上限。')
+let low=readBound(left,it.at?0:-Infinity),high=readBound(right,it.at?Math.PI*2:Infinity)
+if(low>=high)throw Error(it.label+' 的 '+(it.axis||'x')+' 下限必须小于上限。')
 return [it,low,high]})
 for(let args of next)restrict(...args);for(let it of active.values())if(it.parent){let par=active.get(it.parent);restrict(it,par.lo,par.hi)}
 cx=(l+r)/2;cy=(b+t)/2;s=w/(r-l);sy=h/(t-b)
@@ -346,7 +452,7 @@ $('#ranges').close();update()
 function update(){syncList();hover=null;
 $('#legend').replaceChildren()
 for(const [k,v] of active){
-let tag=document.createElement('div');tag.className='tag';tag.innerHTML='<i></i><span></span><button title="移除函数">×</button>';tag.firstChild.style.background=v.color;tag.children[1].textContent=(v.parent?'('+active.get(v.parent).label+')′ = ':'y = ')+v.label+(isFinite(v.lo)||isFinite(v.hi)?'   '+(isFinite(v.lo)?'['+short(v.lo):'(−∞')+', '+(isFinite(v.hi)?short(v.hi)+']':'∞)'):'');tag.title=k;
+let tag=document.createElement('div');tag.className='tag';tag.innerHTML='<i></i><span></span><button title="移除函数">×</button>';tag.firstChild.style.background=v.color;tag.children[1].textContent=(v.kind?v.kind+' · ':v.parent?'('+active.get(v.parent).label+')′ = ':'y = ')+v.label+(isFinite(v.lo)||isFinite(v.hi)?'   '+(isFinite(v.lo)?'['+short(v.lo):'(−∞')+', '+(isFinite(v.hi)?(v.at&&Math.abs(v.hi-2*Math.PI)<1e-10?'2π':short(v.hi))+']':'∞)'):'');tag.title=k;
 let eye=document.createElement('button')
 eye.className='eye';eye.style.setProperty('--line',v.color)
 eye.title=v.hidden?'显示曲线':'隐藏曲线'
@@ -356,8 +462,9 @@ eye.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z M
 eye.onclick=()=>{v.hidden=!v.hidden;update()}
 if(v.hidden)tag.className+=' muted'
 tag.firstChild.style.display='none';tag.insertBefore(eye,tag.firstChild)
-tag.lastChild.onclick=()=>{active.delete(k);update()};if(!v.parent){let d=document.createElement('button');d.className='derive';d.textContent=active.has('D:'+k)?'移除导数':'求导';d.setAttribute('aria-pressed',active.has('D:'+k));d.onclick=()=>toggleD(k);tag.insertBefore(d,tag.lastChild)}$('#legend').append(tag)}
+tag.lastChild.onclick=()=>{active.delete(k);update()};if(!v.parent&&!v.kind){let d=document.createElement('button');d.className='derive';d.textContent=active.has('D:'+k)?'移除导数':'求导';d.setAttribute('aria-pressed',active.has('D:'+k));d.onclick=()=>toggleD(k);tag.insertBefore(d,tag.lastChild)}$('#legend').append(tag)}
 for(let b of $('#choices').children)b.setAttribute('aria-pressed',active.has(b.value))
+for(let b of $('#curveList').children)b.setAttribute('aria-pressed',!!visible.get(b.value))
 $('#count').textContent='已显示 '+visible.size+' 个函数';draw()}
 for(let [name,k,label,color,path] of presets){
 let b=document.createElement('button');b.value=k;b.style.setProperty('--color',color)
@@ -373,16 +480,41 @@ for(let g of ['初等','三角','反三角','指数对数']){
 let b=document.createElement('button');b.textContent=g;b.onclick=()=>filterGroup(g);$('#cats').append(b)}
 filterGroup('初等')
 for(let k of ['sin(x)/x','exp(-x^2)','1/(x-1)']){
-let b=document.createElement('button');b.textContent=k;b.onclick=()=>{input.value=k;input.focus();input.select()};$('#choices').append(b);b.group='示例';b.hidden=true}
+let b=document.createElement('button');b.textContent=k;b.onclick=()=>{input.value=k;input.oninput();input.focus();input.select()};$('#choices').append(b);b.group='示例';b.hidden=true}
 {let b=document.createElement('button');b.textContent='示例';b.onclick=()=>filterGroup('示例');$('#cats').append(b)}
 for(let [label,v] of Object.entries({'x²':'x^2','xⁿ':'^','√':'sqrt()','π':'π','sin':'sin()','cos':'cos()','( )':'()'})){
 let b=document.createElement('button');b.textContent=label;b.onclick=()=>{input.setRangeText(v,input.selectionStart,input.selectionEnd,'end');input.focus();if(v.endsWith(')'))input.setSelectionRange(input.selectionEnd-1,input.selectionEnd-1)};$('#keys').append(b)}
-$('form').onsubmit=e=>{e.preventDefault();let k=input.value.trim().replace(/^(y|f\(x\))\s*=\s*/i,'')
+function frameSample(k){
+if(!w||!h||typeof innerWidth==='undefined')return
+let left=ed.hidden?0:ed.offsetLeft+ed.offsetWidth+14,right=w-66
+if(w<=720||right-left<285||ed.offsetLeft>w*.35){$('#hide').click();left=0;right=w}
+let [rx,ry,mid]=k==='r=1-sin(θ)'?[1.42,1.27,-.86]:k.startsWith('(x^2+y^2-1)')?[1.23,1.27,.13]:k.startsWith('x=')?[1.75,1.62,-.24]:[2.12,2.12,0]
+let top=70,bottom=h-(w<=720?119:72)
+if(bottom-top<120){top=36;bottom=h-40}
+s=sy=Math.max(1,Math.min((right-left-40)/(2*rx),(bottom-top-32)/(2*ry)))
+cx=(w-left-right)/(2*s);cy=mid+((top+bottom-h)/2)/sy
+draw()}
+const curveSamples=[
+['笛卡尔心形线','r=1-sin(θ)','#e64273','M24 11C5 -3 -6 24 24 38C54 24 43 -3 24 11Z'],
+['隐式爱心','(x^2+y^2-1)^3=x^2*y^3','#d33657','M24 10C7 -8 -9 14 24 36C57 14 41 -8 24 10Z'],
+['四叶玫瑰','r=2cos(2θ)','#9061d9','M24 20C4 3 4 37 24 20C41 0 7 0 24 20C44 37 44 3 24 20C7 40 41 40 24 20Z'],
+['双纽线','(x^2+y^2)^2=4(x^2-y^2)','#028f9a','M24 20C-3 -15 -3 55 24 20S51 55 24 20'],
+['椭圆','x^2/4+y^2=1','#3874e6','M4 20a20 12 0 1 0 40 0a20 12 0 1 0 -40 0'],
+['参数爱心','x=1.6sin(t)^3;y=1.3cos(t)-0.5cos(2t)-0.2cos(3t)-0.1cos(4t)','#c02b88','M24 10C7 -8 -9 14 24 36C57 14 41 -8 24 10Z']]
+for(let [name,k,color,path] of curveSamples){
+let b=document.createElement('button');b.value=k;b.title=k;b.style.setProperty('--color',color)
+b.innerHTML='<svg viewBox="0 0 48 40"><path d="'+path+'"/></svg><span>'+name+'</span>'
+b.onclick=()=>{input.value=k;input.oninput();if(!active.has(k))add(k,color);active.get(k).hidden=false;$('#special').hidden=true;update()
+frameSample(k)}
+$('#curveList').append(b)}
+$('#curveBtn').onclick=()=>{let p=$('#special');p.hidden=!p.hidden;$('#library').hidden=true;if(!p.hidden)p.scrollIntoView?.({block:'nearest'})}
+$('form').onsubmit=e=>{e.preventDefault();let k=input.value.trim().replace(/＝/g,'=')
+if(!/[;；,，]/.test(k)&&!/^y\s*=.*y/i.test(k))k=k.replace(/^(y|f\(x\))\s*=\s*/i,'')
 try{if(!k||k.length>180)throw Error('请输入 1 至 180 个字符的表达式')
-k=aliases(k).replace(/arc(sin|cos|tan)/gi,(_,t)=>"a"+t.toLowerCase());let p=presets.find(p=>p[1]==k)
-if(!active.has(k))add(k,p?.[3]||['#8841d7','#04957f','#d53e73','#137dc8','#b37800'][seq++%5],p?.[2]||k)
-input.select();$('#error').textContent='';update()}catch(err){$('#error').textContent=err.message}}
-input.oninput=()=>$('#error').textContent=''
+k=aliases(k).replace(/theta/gi,'θ').replace(/arc(sin|cos|tan)/gi,(_,t)=>"a"+t.toLowerCase());let p=presets.find(p=>p[1]==k)
+if(!active.has(k))add(k,p?.[3]||['#8841d7','#04957f','#d53e73','#137dc8','#b37800'][seq++%5],p?.[2]||k);else active.get(k).hidden=false
+input.select();$('#error').textContent='';update();if(curveSamples.some(row=>row[1]===k))frameSample(k)}catch(err){$('#error').textContent=err.message}}
+input.oninput=()=>{$('#error').textContent='';$('#prefix').textContent=/[=＝yθ]/i.test(input.value)?'':'y = '}
 $('#clear').onclick=()=>{active.clear();input.value='';input.oninput();reset();update()}
 $('#help').onclick=()=>$('#guide').showModal()
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),fmt=n=>+n.toFixed(6)
@@ -392,7 +524,7 @@ $('#ticks').onchange=()=>draw()
 function chooseAxes(){
 let mode=$('#ticks').value||'auto'
 if(mode!=='auto')return [mode.includes('x'),mode.includes('y')]
-let expr=aliases([...visible.keys()].join(';').toLowerCase()).replace(/\s/g,'').replace(/arc(sin|cos|tan)/g,'a$1')
+let expr=aliases([...visible.keys()].filter(k=>!visible.get(k).kind).join(';').toLowerCase()).replace(/\s/g,'').replace(/arc(sin|cos|tan)/g,'a$1')
 let basic=expr.replace(/a(sin|cos|tan|cot)\(/g,'(')
 return [/(sin|cos|tan|cot|sec|csc)\(/.test(basic),basic!==expr]}
 function piText(k,q){
@@ -449,7 +581,7 @@ if(b===0)accept(R);if(L<=0&&R>=0&&f(0)===0)accept(0)
 return out}
 function analyse(X,Y){
 nodes=[];guides=[]
-const L=-X/s,R=(w-X)/s,items=[...visible.values()]
+const L=-X/s,R=(w-X)/s,items=[...visible.values()].filter(it=>!it.kind)
 function guide(key,label,item,props){
 let g=guides.find(t=>t.key===key)
 if(!g){g={key,label,names:new Set(),...props};guides.push(g)}
@@ -492,6 +624,15 @@ let start=Math.max(L,a.lo,b.lo),end=Math.min(R,a.hi,b.hi);if(start>end)continue;
 for(let a of items){
 if(a.hi<L||a.lo>R)continue;for(let x of roots(a.f,Math.max(a.lo,L),Math.min(a.hi,R)))point(x,0,'横轴交点',a)
 point(0,a.f(0),'纵轴交点',a)}
+for(let it of visible.values())if(it.kind){
+for(let isX of [true,false])for(let {x,y} of curveSolutions(it,isX,0))point(x,y,isX?'纵轴交点':'横轴交点',it)
+for(let b of items){
+if(it.field){
+let l=Math.max(L,it.lo,b.lo),r=Math.min(R,it.hi,b.hi)
+if(r>l)for(let x of roots(x=>it.field(x,b.f(x)),l,r))point(x,b.f(x),'曲线交点',it,b)
+}else for(let t of roots(t=>{let [x,y]=it.at(t);return y-b.f(x)},it.lo,it.hi)){
+let [x,y]=it.at(t);point(x,y,'曲线交点',it,b)}
+}}
 nodes.sort((a,b)=>Number(b.kind==='曲线交点')-Number(a.kind==='曲线交点')||Math.abs(a.x)-Math.abs(b.x))}
 function paint(X,Y,front){
 c.save();c.font='600 13px Arial';c.textAlign='left';c.textBaseline='middle'
@@ -549,7 +690,7 @@ $('#limitForm').oninput=()=>answer.textContent=''
 formula.oninput=()=>pick.value=''
 $('#limitBtn').onclick=()=>{
 pick.replaceChildren(new Option('选用画板上的函数…',''))
-for(let [k,v] of active)if(!v.parent)pick.append(new Option('y = '+v.label,k))
+for(let [k,v] of active)if(!v.parent&&!v.kind)pick.append(new Option('y = '+v.label,k))
 if(input.value.trim()){formula.value=input.value.trim();pick.value=''}
 refreshLimit();$('#limitDialog').showModal()}
 pick.onchange=()=>{if(pick.value)formula.value=pick.value;refreshLimit()}
@@ -735,6 +876,7 @@ for(let a of [-1,1]){line(w-2,Y,w-10,Y+a*4,ink,1.6);line(X,2,X+a*4,10,ink,1.6)}
 c.textAlign='right';c.fillText('0',X-8,Y+18);c.font='italic 18px Georgia';c.fillStyle=ink;c.fillText('x',w-10,Y-10);c.fillText('y',X+21,19)
 analyse(X,Y);paint(X,Y,false);for(let [key,{f,color,lo,hi}] of visible){
 if(dark)color='#'+color.slice(1).match(/../g).map(t=>Math.round(70+parseInt(t,16)*.725).toString(16)).join('')
+if(visible.get(key).kind){paintCurve(visible.get(key),X,Y,color);continue}
 inverseOverlay(key,lo,hi,X,Y,color)
 if(lo>hi)continue
 c.setLineDash(key.startsWith('D:')?[10,5]:[]);c.beginPath();c.strokeStyle=color;c.lineWidth=3;c.lineJoin='round'
@@ -852,10 +994,10 @@ update()}
 function syncList(){
 for(let [key,it] of active)if(it.parent&&!active.has(it.parent))active.delete(key)
 visible=new Map([...active].filter(([,it])=>!it.hidden))
-pins=pins.filter(p=>active.get(p.key)===p.it&&Number.isFinite(p.it.f(p.x)))
+pins=pins.filter(p=>active.get(p.key)===p.it&&(p.it.kind?(p.it.at?p.lo===p.it.lo&&p.hi===p.it.hi:p.x>=p.it.lo&&p.x<=p.it.hi):Number.isFinite(p.it.f(p.x))))
 let q=$('#which'),old=q.value
 q.replaceChildren()
-for(let [key,it] of visible)q.append(new Option('y = '+it.label,key))
+for(let [key,it] of visible)q.append(new Option(it.kind?it.label:'y = '+it.label,key))
 if(visible.has(old))q.value=old
 $('#found').replaceChildren()
 $('#lookup').disabled=!visible.size}
@@ -868,7 +1010,8 @@ e.preventDefault()
 let out=$('#found');out.replaceChildren()
 try{
 let key=$('#which').value,it=active.get(key),value=readBound($('#given')),answers=[]
-if($('#known').value==='x'){
+if(it.kind)answers=curveSolutions(it,$('#known').value==='x',value)
+else if($('#known').value==='x'){
 let y=it.f(value)
 if(Number.isFinite(y)&&!it.poles?.some(p=>Math.abs(p-value)<1e-12))answers=[{x:value,y}]
 else throw Error('该点无定义或超出函数取值范围。')}
@@ -877,13 +1020,14 @@ let L=Math.max(it.lo,cx-w/2/s),R=Math.min(it.hi,cx+w/2/s)
 if(L>R)throw Error('函数与当前横轴范围没有重叠。')
 if(R>L&&Array.from({length:25},(_,i)=>it.f(L+(R-L)*i/24)).every(y=>y===value))throw Error('当前区间内采样点均满足条件，可能有无穷多解。')
 answers=roots(x=>it.f(x)-value,L,R).filter(x=>Math.abs(it.f(x)-value)<1e-7).sort((a,b)=>a-b).map(x=>({x,y:value}))}
-out.textContent=answers.length?'找到 '+answers.length+' 个点，点击定位并固定':'当前横轴范围内未找到孤立解。'
+out.textContent=answers.length?'找到 '+answers.length+' 个点，点击定位并固定':'当前范围内未找到孤立解。'
 for(let p of answers){
 let b=document.createElement('button');b.type='button';b.textContent=coord(p,8)
 b.onclick=()=>{$('#query').close();if(Math.abs(p.x-cx)*s>w*.43||Math.abs(p.y-cy)*sy>h*.4){cx=p.x;cy=p.y}if(!ed.hidden&&w/2+(p.x-cx)*s<ed.offsetLeft+ed.offsetWidth+40&&h/2+(cy-p.y)*sy<ed.offsetTop-$("#plane").offsetTop+ed.offsetHeight+40)ed.hidden=true;pinPoint({...p,it,key},false)}
 out.append(b)}
 }catch(err){out.textContent=err.message}}
 function pinPoint(p,toggle=true){
+if(p?.it?.at){p.lo=p.it.lo;p.hi=p.it.hi}
 if(!p)return
 let i=pins.findIndex(q=>q.it===p.it&&Math.hypot((p.x-q.x)*s,(p.y-q.y)*sy)<7)
 if(i<0)pins.push(p);else if(toggle)pins.splice(i,1)
@@ -905,6 +1049,11 @@ function inspect(u,v){
 tip.hidden=true;$('#dot').hidden=true;hover=null
 let best=13
 for(let [key,it] of visible){
+if(it.kind){
+for(let [a,b,d,e] of it.segs||[]){
+let dx=d-a,dy=e-b,t=clamp(((u-a)*dx+(v-b)*dy)/(dx*dx+dy*dy||1),0,1),px=a+t*dx,py=b+t*dy,dist=Math.hypot(px-u,py-v)
+if(dist<best){best=dist;hover={key,it,u:px,v:py,x:cx+(px-w/2)/s,y:cy+(h/2-py)/sy}}}
+continue}
 function sample(px){
 let x=cx+(px-w/2)/s,y=it.f(x),py=h/2+(cy-y)*sy,d=Math.hypot(px-u,py-v)
 if(d<best){best=d;hover={key,it,x,y,u:px,v:py}}return d}
@@ -914,7 +1063,7 @@ let step=.5
 for(let i=0;i<16;i++){let a=sample(at-step),b=sample(at+step);if(a<score||b<score){score=Math.min(a,b);at+=a<b?-step:step}step/=2}
 }
 if(!hover)return
-for(let p of nodes)if(Math.hypot(p.u-u,p.v-v)<6&&Math.abs(hover.it.f(p.x)-p.y)<1e-7){Object.assign(hover,{x:p.x,y:p.y,u:p.u,v:p.v});break}
+for(let p of nodes)if(Math.hypot(p.u-u,p.v-v)<6&&(hover.it.kind?p.names.has(hover.it.label):Math.abs(hover.it.f(p.x)-p.y)<1e-7)){Object.assign(hover,{x:p.x,y:p.y,u:p.u,v:p.v});break}
 let dot=$('#dot')
 dot.hidden=false;dot.style.left=hover.u+'px';dot.style.top=hover.v+'px';dot.style.background=hover.it.color
 tip.textContent=hover.it.label+'   '+coord(hover,6)+' · 双击固定'
@@ -932,7 +1081,7 @@ canvas.onpointerup=canvas.onpointercancel=e=>points.delete(e.pointerId)
 canvas.onpointerleave=e=>{if(e.pointerType=='mouse'){tip.hidden=true;$('#dot').hidden=true}}
 $('#save').onclick=()=>{let a=document.createElement('a');a.download='函数图像.png';a.href=canvas.toDataURL();a.click()}
 const ed=$('#editor'),panel=$('#library'),handle=$('#editor h2')
-$('#baseBtn').onclick=()=>{panel.hidden=!panel.hidden;draw()}
+$('#baseBtn').onclick=()=>{$('#special').hidden=true;panel.hidden=!panel.hidden;draw()}
 $('#editBtn').onclick=()=>{ed.hidden=!ed.hidden;panel.hidden=true;draw()}
 $('#hide').onclick=()=>{ed.hidden=true;draw()}
 $('#back').onclick=()=>panel.hidden=true
