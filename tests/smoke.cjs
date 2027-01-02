@@ -50,6 +50,11 @@ vm.createContext(sandbox);
 const run = code => vm.runInContext(code, sandbox, { timeout: 5000 });
 run(script);
 resize();
+assert.equal(run('active.size'), 0, 'Open with an empty canvas');
+assert.equal(run('visible.size'), 0);
+assert.equal(run('pins.length'), 0);
+assert.equal(run("$('#lookup').disabled"), true);
+
 
 const { parse, differentiate, estimate, active, add, update, $, pins, guides } =
   run('({parse, differentiate, estimate, active, add, update, $, pins, guides})');
