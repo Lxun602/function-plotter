@@ -273,6 +273,12 @@ body button:disabled{opacity:.52;cursor:not-allowed}
 body #editor{padding-bottom:28px}
 @media(max-width:720px){body #editor{padding-bottom:34px}}
 @media(max-width:360px){body #editor>h2{gap:2px}body #editor h2 button{padding-inline:4px}}
+/* Keep the hotspot visible over grid lines and both canvas palettes. */
+#plane canvas{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke%3D%22white%22%20stroke-width%3D%224%22%20d%3D%22M14%203v6m0%2010v6M3%2014h6m10%200h6%22%2F%3E%3Cpath%20stroke%3D%22%23102541%22%20stroke-width%3D%222%22%20d%3D%22M14%203v6m0%2010v6M3%2014h6m10%200h6%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.5%22%20fill%3D%22%231256ef%22%20stroke%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 14 14,crosshair}
+#plane #dot{width:15px;height:15px;border:3px solid #fff;box-shadow:0 0 0 2px #142b49,0 0 0 5px #5184ff38}
+input:not([type=checkbox]){caret-color:#104bc9}
+.dark input:not([type=checkbox]){caret-color:#a8d4ff}
+input::selection{color:#fff;background:#2854be}
 </style></head><body>
 <header><div class="island"><svg viewBox="0 0 28 28"><path d="M2 16Q8 -3 14 14T26 12"/></svg><strong>函数画板</strong><button id="editBtn">工作台</button></div><nav class="island"><select id="theme" aria-label="外观主题"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button id="rangeBtn" data-i="range" title="范围设置" aria-label="范围设置">范围设置</button><button id="help" data-i="help" title="使用说明" aria-label="使用说明">使用说明</button><button id="save" class="primary" data-i="save" title="导出图片" aria-label="导出图片">导出图片</button></nav></header>
 <main><aside>
@@ -1210,5 +1216,5 @@ $('#paper').onchange=setTheme
 try{$('#paper').value=localStorage.getItem('plot-paper')||'sync'}catch{}
 
 
-setTheme();for(let j of [4,1]){let [,k,l,col]=presets[j];add(k,col,l)}update()
+setTheme();update()
 </script></body></html>
